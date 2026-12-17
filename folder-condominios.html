@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Folder Institucional para Condomínios — CLARA | Fisioterapia Domiciliar</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles/tokens.css" />
+  <style>
+    @page {
+      size: 297mm 210mm;
+      margin: 0;
+    }
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #DED6CA;
+      font-family: var(--font-sans);
+      color: var(--clara-graphite);
+    }
+
+    /* Screen toolbar (hidden on print) */
+    .screen-bar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(247, 244, 239, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--clara-border);
+      padding: 14px 32px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .screen-bar a {
+      font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--clara-olive-deep); text-decoration: none;
+    }
+    .screen-bar-actions { display: flex; gap: 12px; align-items: center; }
+    .btn-print {
+      padding: 9px 18px; border-radius: 999px; border: 0;
+      background: var(--clara-olive-deep); color: var(--clara-ivory);
+      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      font-weight: 500; cursor: pointer;
+    }
+    .sheet-caption {
+      width: 297mm;
+      margin: 26px auto 10px;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--clara-olive-deep);
+      display: flex; justify-content: space-between; gap: 24px;
+    }
+
+    /* A4 Landscape Trifold Sheet */
+    .trifold-sheet {
+      width: 297mm;
+      height: 210mm;
+      margin: 0 auto 32px;
+      display: grid;
+      grid-template-columns: repeat(3, 99mm);
+      background: #F7F4EF;
+      box-shadow: 0 24px 60px rgba(38, 51, 41, 0.18);
+      overflow: hidden;
+      page-break-after: always;
+      position: relative;
+    }
+    .trifold-sheet:last-of-type {
+      page-break-after: auto;
+    }
+
+    .panel {
+      width: 99mm;
+      height: 210mm;
+      padding: 15mm 11mm 13mm;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .panel + .panel {
+      border-left: 0.35mm dashed rgba(184, 155, 106, 0.38);
+    }
+
+    .panel-ivory { background: #F7F4EF; color: #2B2A28; }
+    .panel-offwhite { background: #FDFBF7; color: #2B2A28; }
+    .panel-sand { background: #EDE5D8; color: #2B2A28; }
+    .panel-olive { background: #344437; color: #F7F4EF; }
+
+    .p-eyebrow {
+      font-size: 7.5pt;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #5B6B5A;
+      font-weight: 500;
+      margin-bottom: 4mm;
+    }
+    .panel-olive .p-eyebrow { color: #D4BF99; }
+
+    .p-title {
+      font-family: var(--font-serif);
+      font-size: 21pt;
+      line-height: 1.12;
+      font-weight: 400;
+      margin: 0 0 4.5mm;
+      color: #2B2A28;
+    }
+    .panel-olive .p-title { color: #F7F4EF; }
+
+    .p-lead {
+      font-size: 8.6pt;
+      line-height: 1.62;
+      color: #5F5B55;
+      margin: 0 0 4.5mm;
+    }
+    .panel-olive .p-lead { color: rgba(247, 244, 239, 0.84); }
+
+    .p-hairline {
+      width: 14mm;
+      height: 0.4mm;
+      background: #B89B6A;
+      border: 0;
+      margin: 0 0 4.5mm;
+    }
+    .panel-olive .p-hairline { background: #D4BF99; }
+
+    .p-photo {
+      width: 100%;
+      height: 54mm;
+      object-fit: cover;
+      border-radius: 2.5mm;
+      display: block;
+      margin-bottom: 5mm;
+      border: 0.25mm solid rgba(184, 155, 106, 0.3);
+    }
+
+    .p-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 3.2mm;
+    }
+    .p-list li {
+      position: relative;
+      padding-left: 5mm;
+      font-size: 8.3pt;
+      line-height: 1.5;
+      color: #2B2A28;
+    }
+    .panel-olive .p-list li { color: rgba(247, 244, 239, 0.9); }
+    .p-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 2.4mm;
+      width: 2.6mm;
+      height: 0.35mm;
+      background: #B89B6A;
+    }
+    .panel-olive .p-list li::before { background: #D4BF99; }
+
+    .p-box {
+      background: #FDFBF7;
+      border: 0.25mm solid rgba(184, 155, 106, 0.45);
+      border-radius: 2.5mm;
+      padding: 4.5mm 5mm;
+    }
+    .p-box-dark {
+      background: rgba(247, 244, 239, 0.08);
+      border: 0.25mm solid rgba(212, 191, 153, 0.35);
+      border-radius: 2.5mm;
+      padding: 4.5mm 5mm;
+    }
+
+    .p-footer {
+      border-top: 0.25mm solid rgba(184, 155, 106, 0.35);
+      padding-top: 3.5mm;
+      font-size: 7.2pt;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8A847B;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .panel-olive .p-footer {
+      border-top-color: rgba(212, 191, 153, 0.3);
+      color: #D4BF99;
+    }
+
+    /* Front Cover Special Layout */
+    .cover-panel {
+      padding: 0;
+      background: #344437;
+      color: #F7F4EF;
+    }
+    .cover-photo-wrap {
+      height: 102mm;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover-photo-wrap img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .cover-photo-wrap::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(52,68,55,0.08) 45%, rgba(52,68,55,1) 100%);
+    }
+    .cover-bottom {
+      flex: 1;
+      padding: 6mm 11mm 13mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      align-items: center;
+    }
+    .cover-frame {
+      position: absolute;
+      inset: 5.5mm;
+      border: 0.25mm solid rgba(212, 191, 153, 0.35);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .region-pills {
+      display: flex; flex-wrap: wrap; gap: 2mm; margin-top: 3mm;
+    }
+    .region-pill {
+      font-size: 7.4pt;
+      padding: 1.5mm 3.5mm;
+      border-radius: 999px;
+      border: 0.25mm solid rgba(52, 68, 55, 0.25);
+      color: #344437;
+      background: #F7F4EF;
+    }
+
+    .contact-row {
+      display: grid;
+      gap: 2.8mm;
+      font-size: 8.4pt;
+      color: #2B2A28;
+    }
+    .contact-row div strong {
+      display: block;
+      font-size: 6.8pt;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #B89B6A;
+      margin-bottom: 0.6mm;
+    }
+
+    @media print {
+      body { background: none; }
+      .screen-bar, .sheet-caption { display: none !important; }
+      .trifold-sheet {
+        margin: 0;
+        box-shadow: none;
+      }
+      .panel + .panel {
+        border-left: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="screen-bar">
+    <a href="index.html">← Voltar ao Brand Book</a>
+    <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--clara-stone);">
+      Aplicação 05 · Folder Trifold A4 Paisagem (297 × 210 mm) · Papel sugerido: Couchê Fosco 240g ou Markatto 250g
+    </span>
+    <div class="screen-bar-actions">
+      <button class="btn-print" onclick="window.print()">Imprimir / Salvar PDF</button>
+    </div>
+  </div>
+
+  <!-- LADO EXTERNO (Frente da Folha) -->
+  <div class="sheet-caption">
+    <span>Lado Externo — Contracapa · Aba Dobrável · Capa Principal</span>
+    <span>297 × 210 mm · 3 Dobras (99 mm cada face)</span>
+  </div>
+
+  <section class="trifold-sheet" aria-label="Lado Externo do Folder Institucional">
+    <!-- FACE 5: CONTRACAPA (Esquerda) -->
+    <div class="panel panel-sand">
+      <div>
+        <div class="p-eyebrow">Atendimento Particular · São Paulo</div>
+        <h2 class="p-title">Agendamento &amp; Contato Direto</h2>
+        <hr class="p-hairline" />
+        <p class="p-lead">
+          Para moradores, familiares ou indicações médicas. O primeiro contato é realizado diretamente com a fisioterapeuta para compreender as necessidades do paciente e alinhar o melhor horário na residência.
+        </p>
+
+        <div class="p-box" style="margin-bottom: 5mm;">
+          <div class="contact-row">
+            <div>
+              <strong>WhatsApp Business</strong>
+              (11) 99999-0000
+            </div>
+            <div>
+              <strong>Instagram</strong>
+              @clara.fisiodomiciliar
+            </div>
+            <div>
+              <strong>E-mail</strong>
+              contato@clarafisioterapia.com.br
+            </div>
+            <div>
+              <strong>Registro Profissional</strong>
+              Fisioterapeuta · CREFITO-3/000000-F
+            </div>
+          </div>
+        </div>
+
+        <div style="font-size: 7.4pt; color: #5F5B55; line-height: 1.55;">
+          <strong style="display:block; font-size: 7pt; letter-spacing: 0.18em; text-transform: uppercase; color: #344437; margin-bottom: 1.5mm;">Nota de Ética Clínica</strong>
+          Todo acompanhamento fisioterapêutico é definido individualmente após avaliação presencial. Não oferecemos promessas de resultado garantido ou cura definitiva, priorizando conduta ética e transparente.
+        </div>
+      </div>
+
+      <div style="text-align: center; padding-top: 5mm; border-top: 0.25mm solid rgba(184,155,106,0.4);">
+        <img src="assets/logos/clara-logo-horizontal-dark.svg" alt="CLARA | FISIOTERAPIA DOMICILIAR" style="height: 12mm; width: auto;" />
+        <div style="font-family: var(--font-serif); font-style: italic; font-size: 10.5pt; color: #344437; margin-top: 2mm;">
+          Movimento, autonomia e qualidade de vida.
+        </div>
+      </div>
+    </div>
+
+    <!-- FACE 6: ABA INTERNA (Centro) -->
+    <div class="panel panel-ivory">
+      <div>
+        <div class="p-eyebrow">Para Condomínios &amp; Famílias</div>
+        <h2 class="p-title">Discrição, pontualidade e tranquilidade no dia a dia</h2>
+        <hr class="p-hairline" />
+        <p class="p-lead">
+          Idealizado para atender adultos e idosos em condomínios residenciais de alto padrão em São Paulo, sem deslocamentos no trânsito, sem espera em clínicas e com total respeito à privacidade do lar.
+        </p>
+
+        <ul class="p-list" style="margin-bottom: 6mm;">
+          <li><strong>Sem precisar sair de casa:</strong> conforto real em pós-operatórios, quadros de dor ou rotinas com mobilidade reduzida.</li>
+          <li><strong>Zero preparo para a família:</strong> a Clara leva maca portátil, aparelho de pressão, oxímetro e todos os materiais higienizados.</li>
+          <li><strong>Segurança condominial:</strong> identificação profissional prévia e pontualidade rigorosa nos horários agendados.</li>
+          <li><strong>Diálogo com médicos e familiares:</strong> relatórios objetivos de evolução clínica sempre que solicitados.</li>
+        </ul>
+
+        <div class="p-box">
+          <div class="p-eyebrow" style="margin-bottom: 1.5mm;">Regiões Atendidas</div>
+          <p style="font-size: 8pt; color: #5F5B55; margin: 0 0 2mm; line-height: 1.5;">
+            Atendimento domiciliar particular em condomínios e residências nas regiões:
+          </p>
+          <div class="region-pills">
+            <span class="region-pill">Jardins</span>
+            <span class="region-pill">Vila Nova Conceição</span>
+            <span class="region-pill">Moema</span>
+            <span class="region-pill">Higienópolis</span>
+            <span class="region-pill">Morumbi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-footer">
+        <span>Fisioterapia Particular</span>
+        <span>São Paulo · SP</span>
+      </div>
+    </div>
+
+    <!-- FACE 1: CAPA PRINCIPAL (Direita) -->
+    <div class="panel cover-panel">
+      <div class="cover-frame"></div>
+      <div class="cover-photo-wrap">
+        <img src="assets/photos/hero-atendimento-domiciliar.jpg" alt="Atendimento domiciliar particular Clara" />
+      </div>
+      <div class="cover-bottom">
+        <div style="font-size: 7.2pt; letter-spacing: 0.28em; text-transform: uppercase; color: #D4BF99;">
+          Atendimento Particular · São Paulo
+        </div>
+
+        <div>
+          <img src="assets/logos/clara-logo-vertical-light.svg" alt="CLARA | FISIOTERAPIA DOMICILIAR" style="height: 36mm; width: auto; margin-bottom: 3mm;" />
+          <p style="font-family: var(--font-serif); font-size: 16.5pt; font-style: italic; color: #F7F4EF; line-height: 1.25; margin: 0;">
+            “Cuidado especializado,<br />no conforto do seu lar.”
+          </p>
+        </div>
+
+        <div style="width: 100%; border-top: 0.25mm solid rgba(212,191,153,0.35); padding-top: 3.5mm; font-size: 7.5pt; color: rgba(247,244,239,0.85); letter-spacing: 0.08em;">
+          ORTOPEDIA · GERIATRIA<br />
+          <span style="color: #D4BF99; font-size: 7pt;">Estrutura clínica completa levada até você</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LADO INTERNO (Verso da Folha) -->
+  <div class="sheet-caption">
+    <span>Lado Interno — Fisioterapia Ortopédica · Fisioterapia Geriátrica · Estrutura Completa Levada pela Clara</span>
+    <span>Abertura Completa · 3 Faces Integradas</span>
+  </div>
+
+  <section class="trifold-sheet" aria-label="Lado Interno do Folder Institucional">
+    <!-- FACE 2: ORTOPEDIA -->
+    <div class="panel panel-offwhite">
+      <div>
+        <div class="p-eyebrow">Especialidade 01</div>
+        <h2 class="p-title">Fisioterapia Ortopédica</h2>
+        <hr class="p-hairline" />
+        <img class="p-photo" src="assets/photos/hero-atendimento-domiciliar.jpg" alt="Fisioterapia Ortopédica domiciliar" />
+        <p class="p-lead">
+          Atenção técnica dedicada à reabilitação musculoesquelética de adultos e idosos, com condução cuidadosa e respeitando o ritmo biológico de cada organismo.
+        </p>
+        <ul class="p-list">
+          <li><strong>Reabilitação funcional:</strong> retorno progressivo às atividades do cotidiano e ao bem-estar físico.</li>
+          <li><strong>Recuperação de movimentos:</strong> ganho gradual de mobilidade articular, força e controle motor.</li>
+          <li><strong>Condições musculoesqueléticas:</strong> manejo fisioterapêutico de dores na coluna, ombros, quadris, joelhos e pós-operatórios.</li>
+          <li><strong>Acompanhamento individualizado:</strong> sessões exclusivas com reavaliação contínua de metas.</li>
+        </ul>
+      </div>
+
+      <div class="p-footer">
+        <span>01 · Ortopedia</span>
+        <span>Atendimento Individual</span>
+      </div>
+    </div>
+
+    <!-- FACE 3: GERIATRIA -->
+    <div class="panel panel-ivory">
+      <div>
+        <div class="p-eyebrow">Especialidade 02</div>
+        <h2 class="p-title">Fisioterapia Geriátrica</h2>
+        <hr class="p-hairline" />
+        <img class="p-photo" src="assets/photos/fisioterapia-geriatrica.jpg" alt="Fisioterapia Geriátrica domiciliar" />
+        <p class="p-lead">
+          Cuidado especializado voltado a preservar a independência e a segurança no envelhecimento, treinando o corpo dentro do ambiente real em que o paciente vive.
+        </p>
+        <ul class="p-list">
+          <li><strong>Mobilidade e autonomia:</strong> estímulo seguro para manter a independência nas atividades diárias.</li>
+          <li><strong>Treinamento de equilíbrio:</strong> fortalecimento funcional, marcha e estratégias de prevenção de quedas.</li>
+          <li><strong>Capacidade funcional:</strong> preservação de força, postura, flexibilidade e confiança nos movimentos.</li>
+          <li><strong>Qualidade de vida:</strong> cuidado respeitoso, acolhedor e adaptado a cada etapa da vida.</li>
+        </ul>
+      </div>
+
+      <div class="p-footer">
+        <span>02 · Geriatria</span>
+        <span>Autonomia &amp; Segurança</span>
+      </div>
+    </div>
+
+    <!-- FACE 4: ESTRUTURA COMPLETA LEVADA PELA CLARA -->
+    <div class="panel panel-olive">
+      <div>
+        <div class="p-eyebrow">Consultório na Sua Residência</div>
+        <h2 class="p-title">Todos os equipamentos vão até você</h2>
+        <hr class="p-hairline" />
+        <img class="p-photo" src="assets/photos/estrutura-equipamentos.jpg" alt="Equipamentos portáteis levados pela Clara" style="border-color: rgba(212,191,153,0.35);" />
+        <p class="p-lead">
+          A família não precisa comprar nem montar nada: a Clara leva toda a estrutura clínica portátil e higienizada para cada sessão.
+        </p>
+
+        <div class="p-box-dark">
+          <ul class="p-list">
+            <li><strong style="color:#D4BF99;">Maca portátil ergonômica</strong> e enxoval exclusivo higienizado.</li>
+            <li><strong style="color:#D4BF99;">Monitoramento de sinais vitais:</strong> aparelho de pressão arterial, oxímetro de pulso e estetoscópio.</li>
+            <li><strong style="color:#D4BF99;">Cinesioterapia e equilíbrio:</strong> faixas elásticas, halteres, discos proprioceptivos e bolas terapêuticas.</li>
+            <li><strong style="color:#D4BF99;">Recursos terapêuticos portáteis</strong> conforme indicação da avaliação clínica.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="p-footer">
+        <span>Estrutura Completa</span>
+        <span>Biossegurança</span>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

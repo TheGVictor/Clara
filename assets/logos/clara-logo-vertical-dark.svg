@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 240" width="380" height="240" fill="none" role="img" aria-label="CLARA — Fisioterapia Domiciliar (Vertical)">
+  <title>CLARA | FISIOTERAPIA DOMICILIAR — Logotipo Vertical</title>
+  <style>
+    .brand-name {
+      font-family: 'Cormorant Garamond', 'Didot', 'Bodoni 72', 'Baskerville', Georgia, serif;
+      font-size: 42px;
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      fill: #2B2A28;
+    }
+    .brand-sub {
+      font-family: 'Plus Jakarta Sans', 'Avenir Next', 'Helvetica Neue', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.30em;
+      fill: #5B6B5A;
+    }
+  </style>
+  <!-- Símbolo Monograma Opticamente Centralizado -->
+  <g transform="translate(141, 14) scale(0.9)">
+    <path d="M 86 27.5 C 76.5 18.5, 63.5 15.5, 50.5 17.5 C 29.5 20.8, 17 38.8, 17 60 C 17 81.2, 29.5 99.2, 50.5 102.5 C 63.5 104.5, 76.5 101.5, 86 92.5" stroke="#344437" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M 52 89 C 52 67, 53 47.5, 61.5 37.5 C 69 29, 80.5 29.5, 93 33.5" stroke="#344437" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 41 61 C 54.5 57.5, 68.5 57.5, 82 60.5" stroke="#B89B6A" stroke-width="1.9" stroke-linecap="round"/>
+  </g>
+  <text x="196" y="168" text-anchor="middle" class="brand-name">CLARA</text>
+  <line x1="158" y1="186" x2="222" y2="186" stroke="#B89B6A" stroke-width="1"/>
+  <text x="192" y="212" text-anchor="middle" class="brand-sub">FISIOTERAPIA DOMICILIAR</text>
+</svg>

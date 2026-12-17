@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instagram &amp; Templates — CLARA | Fisioterapia Domiciliar</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles/tokens.css" />
+  <style>
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(247, 244, 239, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--clara-border);
+      padding: 16px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .topbar a {
+      font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--clara-olive-deep); text-decoration: none;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 56px 32px 96px; }
+    .block-head { max-width: 720px; margin-bottom: 44px; }
+    .block-head h1, .block-head h2 {
+      font-size: clamp(32px, 4vw, 48px);
+      margin: 10px 0 12px;
+      color: var(--clara-graphite);
+    }
+    .block-head p { color: var(--clara-stone); margin: 0; font-size: 15.5px; }
+
+    /* Section 1: Instagram Profile Layout */
+    .ig-showcase {
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 48px;
+      align-items: start;
+      margin-bottom: 96px;
+    }
+
+    /* Realistic iPhone Frame */
+    .phone-frame {
+      background: #FDFBF7;
+      border-radius: 40px;
+      border: 8px solid #262523;
+      box-shadow: 0 28px 70px rgba(38, 51, 41, 0.16);
+      overflow: hidden;
+      font-family: var(--font-sans);
+    }
+    .phone-status {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 24px 8px;
+      font-size: 11px; font-weight: 600; color: var(--clara-graphite);
+    }
+    .ig-header-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 18px 12px;
+      border-bottom: 1px solid rgba(43,42,40,0.06);
+      font-weight: 600; font-size: 14px; color: var(--clara-graphite);
+    }
+    .ig-profile-top {
+      padding: 16px 18px 10px;
+      display: flex; align-items: center; gap: 18px;
+    }
+    .ig-avatar {
+      width: 78px; height: 78px; border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--clara-champagne), var(--clara-olive-deep));
+      flex-shrink: 0;
+    }
+    .ig-avatar img {
+      width: 100%; height: 100%; border-radius: 50%;
+      display: block; object-fit: cover;
+      border: 2px solid #FDFBF7;
+    }
+    .ig-stats {
+      display: flex; justify-content: space-around; flex: 1; text-align: center;
+    }
+    .ig-stats div strong { display: block; font-size: 15px; color: var(--clara-graphite); }
+    .ig-stats div span { font-size: 11px; color: var(--clara-stone); }
+
+    .ig-bio {
+      padding: 4px 18px 14px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--clara-graphite);
+    }
+    .ig-bio .name { font-weight: 600; font-size: 12.5px; }
+    .ig-bio .cat { color: var(--clara-sage); font-size: 11.5px; margin-bottom: 4px; }
+    .ig-bio .bio-link {
+      color: var(--clara-olive-deep); font-weight: 500; text-decoration: none;
+      display: inline-block; margin-top: 5px;
+    }
+    .ig-btns {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      padding: 0 18px 16px;
+    }
+    .ig-btn {
+      text-align: center; padding: 7px 10px; border-radius: 8px;
+      font-size: 11.5px; font-weight: 500;
+    }
+    .ig-btn.primary { background: var(--clara-olive-deep); color: var(--clara-ivory); }
+    .ig-btn.secondary { background: #EFE9DF; color: var(--clara-graphite); }
+
+    /* Highlights */
+    .ig-highlights {
+      display: flex; gap: 12px; padding: 4px 16px 16px;
+      overflow-x: auto;
+    }
+    .hl-item { text-align: center; width: 58px; flex-shrink: 0; }
+    .hl-circle {
+      width: 54px; height: 54px; border-radius: 50%;
+      margin: 0 auto 5px;
+      padding: 2px;
+      border: 1px solid rgba(184, 155, 106, 0.75);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hl-inner {
+      width: 100%; height: 100%; border-radius: 50%;
+      background: var(--clara-olive-deep);
+      color: var(--clara-champagne-light);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 18px;
+    }
+    .hl-inner.sand { background: #E8DFD3; color: var(--clara-olive-deep); }
+    .hl-item span { font-size: 10px; color: var(--clara-stone); display: block; }
+
+    /* 9-post Grid */
+    .ig-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: #E8DFD3;
+      border-top: 1px solid rgba(43,42,40,0.08);
+    }
+    .ig-cell {
+      aspect-ratio: 4/5;
+      position: relative;
+      overflow: hidden;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      padding: 10px; text-align: center;
+    }
+    .ig-cell img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    }
+    .ig-cell.photo-tint::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(38,51,41,0.08) 40%, rgba(38,51,41,0.68) 100%);
+    }
+    .ig-cell-text {
+      position: relative; z-index: 2;
+      font-family: var(--font-serif);
+      font-size: 12.5px; line-height: 1.25;
+    }
+    .ig-cell-sub {
+      position: relative; z-index: 2;
+      font-size: 7px; letter-spacing: 0.16em; text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    /* Strategy Specs Side */
+    .spec-stack { display: grid; gap: 22px; }
+    .spec-card {
+      background: var(--clara-offwhite);
+      border: 1px solid var(--clara-border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-subtle);
+    }
+    .spec-card h3 { font-size: 26px; margin: 6px 0 12px; }
+    .bio-copy-box {
+      background: var(--clara-ivory);
+      border: 1px solid var(--clara-border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-size: 13.5px;
+      line-height: 1.7;
+      white-space: pre-line;
+      color: var(--clara-graphite);
+      margin-bottom: 12px;
+    }
+    .copy-btn {
+      font-family: var(--font-sans);
+      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      padding: 8px 16px; border-radius: 999px;
+      background: var(--clara-olive-deep); color: var(--clara-ivory);
+      border: 0; cursor: pointer; font-weight: 500;
+    }
+    .copy-btn:hover { background: var(--clara-olive-dark); }
+
+    /* Highlight Covers Large Preview */
+    .hl-large-row {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px;
+      margin-top: 14px;
+    }
+    .hl-large-card {
+      text-align: center;
+      background: var(--clara-ivory);
+      padding: 16px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--clara-border);
+    }
+    .hl-large-disc {
+      width: 68px; height: 68px; border-radius: 50%;
+      margin: 0 auto 10px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .hl-large-disc::after {
+      content: ""; position: absolute; inset: 4px; border-radius: 50%;
+      border: 1px solid rgba(212, 191, 153, 0.45);
+    }
+    .hl-large-card strong { display: block; font-size: 12.5px; color: var(--clara-graphite); }
+    .hl-large-card span { font-size: 11px; color: var(--clara-stone); }
+
+    /* Section 2: Templates Gallery */
+    .templates-section {
+      padding-top: 72px;
+      border-top: 1px solid var(--clara-border);
+    }
+    .tpl-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-bottom: 56px;
+    }
+    .tpl-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-bottom: 56px;
+    }
+
+    /* Post Artboards (4:5 Feed) */
+    .artboard-wrap { display: flex; flex-direction: column; gap: 10px; }
+    .artboard-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--clara-stone);
+    }
+    .post-45 {
+      aspect-ratio: 4 / 5;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--clara-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 26px 24px;
+    }
+    .post-ivory { background: #F7F4EF; color: #2B2A28; }
+    .post-sand { background: #E8DFD3; color: #2B2A28; }
+    .post-olive { background: #344437; color: #F7F4EF; }
+    .post-photo {
+      padding: 0;
+      background: #263329;
+      color: #F7F4EF;
+    }
+    .post-photo img.bg {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    }
+    .post-photo .scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(38,51,41,0.38) 0%, rgba(38,51,41,0.28) 38%, rgba(38,51,41,0.88) 100%);
+    }
+    .post-photo .content {
+      position: relative; z-index: 2; height: 100%;
+      padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .post-eyebrow {
+      font-size: 9px; letter-spacing: 0.24em; text-transform: uppercase;
+      font-weight: 500;
+    }
+    .post-title {
+      font-family: var(--font-serif);
+      font-size: 27px; line-height: 1.15; font-weight: 400; margin: 10px 0;
+    }
+    .post-body {
+      font-size: 12px; line-height: 1.6; opacity: 0.86; margin: 0;
+    }
+    .post-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid rgba(184, 155, 106, 0.35);
+      font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    .post-list {
+      list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 9px;
+      font-size: 12px;
+    }
+    .post-list li {
+      padding-left: 16px; position: relative; line-height: 1.45;
+    }
+    .post-list li::before {
+      content: ""; position: absolute; left: 0; top: 8px;
+      width: 7px; height: 1px; background: var(--clara-champagne);
+    }
+
+    /* Stories 9:16 */
+    .story-916 {
+      aspect-ratio: 9 / 16;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--clara-border);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 28px 24px;
+    }
+    .story-frame-inner {
+      position: absolute; inset: 14px;
+      border: 1px solid rgba(184, 155, 106, 0.35);
+      border-radius: 10px;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .toast {
+      position: fixed; bottom: 28px; right: 28px;
+      background: var(--clara-olive-deep); color: var(--clara-ivory);
+      padding: 12px 22px; border-radius: 999px; font-size: 13px;
+      opacity: 0; transform: translateY(10px); pointer-events: none;
+      transition: all 0.25s; z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1024px) {
+      .ig-showcase, .tpl-grid-4, .tpl-grid-3 { grid-template-columns: 1fr; }
+      .phone-frame { max-width: 400px; margin: 0 auto; }
+      .hl-large-row { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="index.html">← Voltar ao Brand Book</a>
+    <img src="assets/logos/clara-logo-horizontal-dark.svg" alt="CLARA" style="height: 30px;" />
+    <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--clara-stone);">Aplicações 03 &amp; 04</span>
+  </header>
+
+  <main class="wrap">
+    <!-- APLICAÇÃO 03: PERFIL PROFISSIONAL INSTAGRAM -->
+    <section id="perfil">
+      <div class="block-head">
+        <div class="eyebrow">Aplicação 03 · Presença Digital</div>
+        <h1>Perfil Profissional do Instagram</h1>
+        <p>Direção completa para o perfil <strong>@clara.fisiodomiciliar</strong>: bio concisa que destaca a estrutura levada até o paciente, capas de Destaques unificadas e ritmo visual calmo no feed (alternando fotografia editorial natural e tipografia marfim/oliva).</p>
+      </div>
+
+      <div class="ig-showcase">
+        <!-- Phone Mockup -->
+        <div class="phone-frame">
+          <div class="phone-status">
+            <span>09:41</span>
+            <span>5G · 100%</span>
+          </div>
+          <div class="ig-header-bar">
+            <span>clara.fisiodomiciliar</span>
+            <span style="font-size: 16px; opacity: 0.6;">···</span>
+          </div>
+
+          <div class="ig-profile-top">
+            <div class="ig-avatar">
+              <img src="assets/logos/clara-monograma-badge.svg" alt="Avatar Clara" />
+            </div>
+            <div class="ig-stats">
+              <div><strong>48</strong><span>publicações</span></div>
+              <div><strong>1.420</strong><span>seguidores</span></div>
+              <div><strong>210</strong><span>seguindo</span></div>
+            </div>
+          </div>
+
+          <div class="ig-bio">
+            <div class="name">Clara | Fisioterapia Domiciliar</div>
+            <div class="cat">Saúde / Fisioterapeuta · CREFITO-3/000000-F</div>
+            Cuidado especializado, no conforto do seu lar.<br />
+            Ortopedia &amp; Geriatria particular em São Paulo.<br />
+            Levo toda a estrutura clínica até você (maca, sinais vitais e materiais).<br />
+            Jardins · Moema · Morumbi · Higienópolis · Vila Nova Conceição
+            <br />
+            <a href="cartao-digital.html" class="bio-link">clara.fisio/cartao-digital</a>
+          </div>
+
+          <div class="ig-btns">
+            <div class="ig-btn primary">Agendar Avaliação</div>
+            <div class="ig-btn secondary">WhatsApp</div>
+          </div>
+
+          <!-- Highlights -->
+          <div class="ig-highlights">
+            <div class="hl-item">
+              <div class="hl-circle"><div class="hl-inner">C</div></div>
+              <span>Sobre</span>
+            </div>
+            <div class="hl-item">
+              <div class="hl-circle"><div class="hl-inner sand">✦</div></div>
+              <span>Estrutura</span>
+            </div>
+            <div class="hl-item">
+              <div class="hl-circle"><div class="hl-inner">I</div></div>
+              <span>Ortopedia</span>
+            </div>
+            <div class="hl-item">
+              <div class="hl-circle"><div class="hl-inner sand">II</div></div>
+              <span>Geriatria</span>
+            </div>
+            <div class="hl-item">
+              <div class="hl-circle"><div class="hl-inner">↗</div></div>
+              <span>Agendar</span>
+            </div>
+          </div>
+
+          <!-- 9-post Harmonic Grid -->
+          <div class="ig-grid">
+            <!-- 1 -->
+            <div class="ig-cell photo-tint">
+              <img src="assets/photos/hero-atendimento-domiciliar.jpg" alt="Post 1" />
+              <div class="ig-cell-sub" style="color: #D4BF99; margin-top: auto;">Atendimento</div>
+              <div class="ig-cell-text" style="color: #F7F4EF;">No conforto do seu lar</div>
+            </div>
+            <!-- 2 -->
+            <div class="ig-cell" style="background: #F7F4EF; color: #2B2A28;">
+              <div class="ig-cell-sub" style="color: #B89B6A;">Estrutura</div>
+              <div class="ig-cell-text">Levo maca, pressão e todo o material até você.</div>
+            </div>
+            <!-- 3 -->
+            <div class="ig-cell photo-tint">
+              <img src="assets/photos/estrutura-equipamentos.jpg" alt="Post 3" />
+              <div class="ig-cell-sub" style="color: #D4BF99; margin-top: auto;">Carrossel</div>
+              <div class="ig-cell-text" style="color: #F7F4EF;">O que vai comigo</div>
+            </div>
+            <!-- 4 -->
+            <div class="ig-cell" style="background: #344437; color: #F7F4EF;">
+              <div class="ig-cell-sub" style="color: #D4BF99;">Geriatria</div>
+              <div class="ig-cell-text">Equilíbrio e autonomia no envelhecimento</div>
+            </div>
+            <!-- 5 -->
+            <div class="ig-cell photo-tint">
+              <img src="assets/photos/fisioterapia-geriatrica.jpg" alt="Post 5" />
+            </div>
+            <!-- 6 -->
+            <div class="ig-cell" style="background: #E8DFD3; color: #2B2A28;">
+              <div class="ig-cell-sub" style="color: #5B6B5A;">Ortopedia</div>
+              <div class="ig-cell-text">Reabilitação funcional individualizada</div>
+            </div>
+            <!-- 7 -->
+            <div class="ig-cell photo-tint">
+              <img src="assets/photos/retrato-clara.jpg" alt="Post 7" style="object-position: center 20%;" />
+              <div class="ig-cell-sub" style="color: #D4BF99; margin-top: auto;">Apresentação</div>
+              <div class="ig-cell-text" style="color: #F7F4EF;">Prazer, Clara</div>
+            </div>
+            <!-- 8 -->
+            <div class="ig-cell" style="background: #F7F4EF; color: #344437;">
+              <img src="assets/logos/clara-monograma-dark.svg" alt="Monograma" style="position: static; width: 42px; height: 42px; margin-bottom: 6px;" />
+              <div class="ig-cell-text" style="font-style: italic; font-size: 11px;">Movimento &amp; qualidade de vida</div>
+            </div>
+            <!-- 9 -->
+            <div class="ig-cell" style="background: #344437; color: #F7F4EF;">
+              <div class="ig-cell-sub" style="color: #D4BF99;">São Paulo</div>
+              <div class="ig-cell-text" style="font-size: 11px;">Jardins · Moema · Morumbi · Higienópolis</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Strategic Specs -->
+        <div class="spec-stack">
+          <div class="spec-card">
+            <div class="eyebrow">Biografia Otimizada (Pronta para Copiar)</div>
+            <h3>Clareza, credibilidade e estrutura em 150 caracteres</h3>
+            <div class="bio-copy-box" id="igBioText">Cuidado especializado, no conforto do seu lar.
+Ortopedia &amp; Geriatria particular · São Paulo
+Levo maca, sinais vitais e todos os equipamentos
+Jardins · Moema · Morumbi · Higienópolis · VNC</div>
+            <button class="copy-btn" onclick="copyText('igBioText', 'Bio do Instagram copiada!')">Copiar Bio</button>
+          </div>
+
+          <div class="spec-card">
+            <div class="eyebrow">Capas de Destaques Padronizadas</div>
+            <h3>Arquitetura de 5 destaques essenciais</h3>
+            <p style="font-size: 14px; color: var(--clara-stone); margin: 0 0 12px;">
+              Alternância elegante entre <strong>Verde Oliva Profundo</strong> e <strong>Bege Areia</strong> com filete fino em dourado champanhe, mantendo o topo do perfil calmo e organizado.
+            </p>
+            <div class="hl-large-row">
+              <div class="hl-large-card">
+                <div class="hl-large-disc" style="background: #344437; color: #F7F4EF; font-family: var(--font-serif); font-size: 26px;">C</div>
+                <strong>Sobre</strong>
+                <span>Formação &amp; CREFITO</span>
+              </div>
+              <div class="hl-large-card">
+                <div class="hl-large-disc" style="background: #E8DFD3; color: #344437; font-size: 22px;">✦</div>
+                <strong>Estrutura</strong>
+                <span>Maca &amp; equipamentos</span>
+              </div>
+              <div class="hl-large-card">
+                <div class="hl-large-disc" style="background: #344437; color: #D4BF99; font-family: var(--font-serif); font-size: 22px;">I</div>
+                <strong>Ortopedia</strong>
+                <span>Reabilitação</span>
+              </div>
+              <div class="hl-large-card">
+                <div class="hl-large-disc" style="background: #E8DFD3; color: #344437; font-family: var(--font-serif); font-size: 22px;">II</div>
+                <strong>Geriatria</strong>
+                <span>Autonomia</span>
+              </div>
+              <div class="hl-large-card">
+                <div class="hl-large-disc" style="background: #344437; color: #F7F4EF; font-size: 20px;">↗</div>
+                <strong>Agendar</strong>
+                <span>Como funciona</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec-card">
+            <div class="eyebrow">Direção de Foto de Perfil</div>
+            <h3>Duas opções recomendadas</h3>
+            <p style="font-size: 14px; color: var(--clara-stone); margin: 0;">
+              <strong>Opção A (Institucional — exibida no mockup):</strong> Selo Circular com o Monograma CF em fundo verde oliva profundo. Ideal para percepção imediata de marca consolidada.<br /><br />
+              <strong>Opção B (Humanizada):</strong> Retrato editorial de Clara (<code>retrato-clara.jpg</code>) em plano fechado com luz natural. Excelente para gerar conexão pessoal imediata com famílias e pacientes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APLICAÇÃO 04: CAPAS E TEMPLATES PARA PUBLICAÇÕES -->
+    <section id="templates" class="templates-section">
+      <div class="block-head">
+        <div class="eyebrow">Aplicação 04 · Sistema Editorial para Redes Sociais</div>
+        <h2>Capas &amp; Templates para Publicações</h2>
+        <p>Modelos coerentes com a hierarquia tipográfica, espaço em branco generoso e ética clínica. Abaixo: um <strong>Carrossel completo (4 lâminas 4:5)</strong> apresentando a estrutura que a Clara leva até a casa do paciente, seguido de <strong>Templates de Stories (9:16)</strong>.</p>
+      </div>
+
+      <!-- Carrossel 4 Lâminas (4:5) -->
+      <div class="eyebrow" style="margin-bottom: 18px;">Carrossel Editorial 4:5 — “Consultório Completo na Sua Residência”</div>
+      <div class="tpl-grid-4">
+        <!-- Slide 1: Capa -->
+        <div class="artboard-wrap">
+          <div class="post-45 post-photo">
+            <img class="bg" src="assets/photos/estrutura-equipamentos.jpg" alt="Estrutura portátil" />
+            <div class="scrim"></div>
+            <div class="content">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="post-eyebrow" style="color: #D4BF99;">Fisioterapia Domiciliar</span>
+                <span style="font-size: 10px; opacity: 0.85;">01 / 04</span>
+              </div>
+              <div>
+                <h3 class="post-title" style="color: #F7F4EF; font-size: 29px;">Você não precisa preparar nada: <em>eu levo toda a estrutura.</em></h3>
+                <p class="post-body" style="color: rgba(247,244,239,0.86);">Rigor técnico de consultório particular, na privacidade da sua casa.</p>
+                <div class="post-foot" style="margin-top: 16px; color: #D4BF99;">
+                  <span>CLARA · SP</span>
+                  <span>Deslize →</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="artboard-meta"><strong>Lâmina 01 · Capa com Fotografia</strong><span>1080 × 1350</span></div>
+        </div>
+
+        <!-- Slide 2: Miolo Marfim -->
+        <div class="artboard-wrap">
+          <div class="post-45 post-ivory">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="post-eyebrow" style="color: #5B6B5A;">Estrutura Portátil</span>
+              <span style="font-size: 10px; color: #8A847B;">02 / 04</span>
+            </div>
+            <div>
+              <hr class="hairline-left" style="margin-bottom: 14px;" />
+              <h3 class="post-title" style="color: #344437;">O que chega comigo a cada atendimento</h3>
+              <ul class="post-list" style="color: #2B2A28;">
+                <li><strong>Maca portátil ergonômica</strong> e enxoval exclusivo higienizado.</li>
+                <li><strong>Aparelho de pressão, estetoscópio e oxímetro</strong> para monitorar sinais vitais.</li>
+                <li><strong>Materiais de reabilitação:</strong> faixas, halteres, bolas e discos de equilíbrio.</li>
+              </ul>
+            </div>
+            <div class="post-foot" style="color: #5B6B5A;">
+              <span>CLARA | FISIOTERAPIA</span>
+              <span>→</span>
+            </div>
+          </div>
+          <div class="artboard-meta"><strong>Lâmina 02 · Informativo Marfim</strong><span>1080 × 1350</span></div>
+        </div>
+
+        <!-- Slide 3: Miolo Verde Oliva -->
+        <div class="artboard-wrap">
+          <div class="post-45 post-olive">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap: 8px;">
+              <span class="post-eyebrow" style="color: #D4BF99;">Segurança &amp; Biossegurança</span>
+              <span style="font-size: 10px; color: rgba(247,244,239,0.6); white-space: nowrap;">03 / 04</span>
+            </div>
+            <div>
+              <hr class="hairline-left" style="margin-bottom: 14px; background: #D4BF99;" />
+              <h3 class="post-title" style="color: #F7F4EF;">Atenção clínica em cada detalhe</h3>
+              <p class="post-body" style="color: rgba(247,244,239,0.84);">
+                Todos os equipamentos passam por protocolo rigoroso de higienização entre atendimentos. A verificação de pressão arterial e saturação garante acompanhamento seguro, especialmente para idosos e pacientes em pós-operatório.
+              </p>
+            </div>
+            <div class="post-foot" style="color: #D4BF99;">
+              <span>CUIDADO INDIVIDUALIZADO</span>
+              <span>→</span>
+            </div>
+          </div>
+          <div class="artboard-meta"><strong>Lâmina 03 · Autoridade Oliva</strong><span>1080 × 1350</span></div>
+        </div>
+
+        <!-- Slide 4: Fechamento / CTA -->
+        <div class="artboard-wrap">
+          <div class="post-45 post-sand" style="text-align: center; align-items: center;">
+            <span class="post-eyebrow" style="color: #5B6B5A;">Atendimento Particular · SP</span>
+            <div>
+              <img src="assets/logos/clara-monograma-dark.svg" alt="Monograma" style="width: 58px; height: 58px; margin-bottom: 14px;" />
+              <h3 class="post-title" style="color: #2B2A28; font-size: 25px;">Fisioterapia personalizada, <em>onde você está.</em></h3>
+              <p class="post-body" style="color: #5F5B55; margin-top: 8px;">
+                Jardins · Moema · Morumbi<br />Higienópolis · Vila Nova Conceição
+              </p>
+              <div style="margin-top: 16px; display: inline-block; padding: 8px 18px; border-radius: 999px; background: #344437; color: #F7F4EF; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;">
+                Agende pelo link da bio
+              </div>
+            </div>
+            <div class="post-foot" style="width: 100%; color: #5F5B55;">
+              <span>ORTOPEDIA &amp; GERIATRIA</span>
+              <span>04 / 04</span>
+            </div>
+          </div>
+          <div class="artboard-meta"><strong>Lâmina 04 · Fechamento Areia</strong><span>1080 × 1350</span></div>
+        </div>
+      </div>
+
+      <!-- Stories 9:16 -->
+      <div class="eyebrow" style="margin-bottom: 18px;">Templates para Stories 9:16 — Educativo, Geriatria &amp; Agenda</div>
+      <div class="tpl-grid-3">
+        <!-- Story 1: Geriatria -->
+        <div class="artboard-wrap">
+          <div class="story-916 post-photo">
+            <img class="bg" src="assets/photos/fisioterapia-geriatrica.jpg" alt="Fisioterapia Geriátrica" />
+            <div class="scrim"></div>
+            <div class="story-frame-inner"></div>
+            <div class="content" style="padding: 30px 26px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="post-eyebrow" style="color: #D4BF99;">Fisioterapia Geriátrica</span>
+                <img src="assets/logos/clara-monograma-badge.svg" alt="Selo" style="width: 34px; height: 34px;" />
+              </div>
+              <div>
+                <h3 class="post-title" style="font-size: 32px; color: #F7F4EF;">Treinar o equilíbrio no ambiente onde o paciente vive faz toda a diferença.</h3>
+                <p class="post-body" style="color: rgba(247,244,239,0.88); margin-bottom: 18px;">
+                  Adaptamos os exercícios ao mobiliário e à rotina real da casa, promovendo autonomia e segurança no envelhecimento.
+                </p>
+                <div style="display: inline-block; padding: 10px 18px; border: 1px solid rgba(212,191,153,0.7); border-radius: 999px; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #F7F4EF;">
+                  Conversar no WhatsApp →
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="artboard-meta"><strong>Story 01 · Geriatria Editorial</strong><span>1080 × 1920</span></div>
+        </div>
+
+        <!-- Story 2: Ortopedia / Nota Clínica -->
+        <div class="artboard-wrap">
+          <div class="story-916 post-ivory" style="padding: 36px 28px;">
+            <div class="story-frame-inner"></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; position: relative; z-index: 4;">
+              <span class="post-eyebrow" style="color: #5B6B5A;">Nota Clínica · Ortopedia</span>
+              <span style="font-family: var(--font-serif); font-style: italic; color: #B89B6A; font-size: 16px;">01</span>
+            </div>
+            <div style="position: relative; z-index: 4;">
+              <hr class="hairline-left" style="margin-bottom: 18px;" />
+              <h3 class="post-title" style="font-size: 33px; color: #344437;">Por que a avaliação inicial orienta cada etapa?</h3>
+              <p class="post-body" style="color: #5F5B55; font-size: 13.5px; line-height: 1.75; margin-top: 14px;">
+                Cada corpo tem um histórico único. Antes de iniciar qualquer conduta, realizo uma avaliação fisioterapêutica completa em domicílio — observando mobilidade, força, dor e rotina — para estruturar um acompanhamento seguro e individualizado.
+              </p>
+              <p style="font-size: 11px; color: #8A847B; margin-top: 18px; font-style: italic;">
+                Atendimento ético, individualizado e sem protocolos padronizados.
+              </p>
+            </div>
+            <div style="position: relative; z-index: 4; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(184,155,106,0.35); padding-top: 14px;">
+              <img src="assets/logos/clara-logo-horizontal-dark.svg" alt="Clara" style="height: 24px;" />
+            </div>
+          </div>
+          <div class="artboard-meta"><strong>Story 02 · Conteúdo Educativo</strong><span>1080 × 1920</span></div>
+        </div>
+
+        <!-- Story 3: Agenda / Boas-vindas -->
+        <div class="artboard-wrap">
+          <div class="story-916 post-olive" style="padding: 36px 28px; text-align: center; align-items: center;">
+            <div class="story-frame-inner"></div>
+            <span class="post-eyebrow" style="color: #D4BF99; position: relative; z-index: 4;">Agenda Particular · São Paulo</span>
+            <div style="position: relative; z-index: 4;">
+              <img src="assets/logos/clara-logo-vertical-light.svg" alt="CLARA" style="width: 170px; margin-bottom: 22px;" />
+              <p style="font-family: var(--font-serif); font-size: 26px; font-style: italic; color: #F7F4EF; line-height: 1.3; margin: 0 0 18px;">
+                “Cuidado especializado, no conforto do seu lar.”
+              </p>
+              <p style="font-size: 12.5px; color: rgba(247,244,239,0.8); line-height: 1.7; margin: 0 0 22px;">
+                Levo maca portátil, monitoramento de pressão arterial e todos os equipamentos necessários para sua sessão.
+              </p>
+              <div style="display: inline-block; padding: 11px 22px; background: #F7F4EF; color: #344437; border-radius: 999px; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600;">
+                Consultar Horários
+              </div>
+            </div>
+            <span style="position: relative; z-index: 4; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #D4BF99;">
+              Jardins · Moema · Morumbi · Higienópolis
+            </span>
+          </div>
+          <div class="artboard-meta"><strong>Story 03 · Convite &amp; Agenda</strong><span>1080 × 1920</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script>
+    function copyText(id, msg) {
+      const txt = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(txt).then(() => {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(window.__t);
+        window.__t = setTimeout(() => toast.classList.remove('show'), 2200);
+      });
+    }
+  </script>
+</body>
+</html>

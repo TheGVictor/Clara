@@ -1,0 +1,103 @@
+/* ==========================================================================
+   CLARA | FISIOTERAPIA DOMICILIAR
+   Design System & Brand Tokens
+   ========================================================================== */
+
+:root {
+  /* Paleta Principal - Bases */
+  --clara-ivory: #F7F4EF;          /* Marfim Mineral - fundo principal */
+  --clara-offwhite: #FDFBF7;       /* Off-White Puro - cartões e superfícies */
+  --clara-sand: #E8DFD3;           /* Bege Areia - blocos editoriais */
+  --clara-linen: #D6C9B8;          /* Linho Suave - bordas e superfícies neutras */
+  --clara-nude: #CBBBA6;           /* Nude Sofisticado - detalhes neutros */
+
+  /* Paleta Secundária - Institucional */
+  --clara-olive-deep: #344437;     /* Verde Oliva Profundo - cor assinatura */
+  --clara-olive-dark: #263329;     /* Verde Folha Escuro - hover / contraste */
+  --clara-sage: #5B6B5A;           /* Verde Sálvia - subtítulos e apoio */
+  --clara-sage-mist: #E7EBE5;      /* Névoa Sálvia - badges discretos */
+
+  /* Acento Precioso (uso controlado <= 5%) */
+  --clara-champagne: #B89B6A;      /* Dourado Champanhe */
+  --clara-champagne-light: #D4BF99;/* Champanhe Claro (em fundos escuros) */
+
+  /* Tipografia e Neutros */
+  --clara-graphite: #2B2A28;       /* Grafite Suave - textos principais */
+  --clara-stone: #5F5B55;          /* Pedra Escura - textos secundários */
+  --clara-stone-light: #8A847B;    /* Pedra Clara - legendas e metadados */
+  --clara-border: rgba(43, 42, 40, 0.10);
+  --clara-border-strong: rgba(52, 68, 55, 0.22);
+
+  /* Tipografia */
+  --font-serif: 'Cormorant Garamond', 'Didot', 'Baskerville', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Avenir Next', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Espaçamento e Grid */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* Sombras Sutis (Quiet Luxury) */
+  --shadow-subtle: 0 10px 30px rgba(43, 42, 40, 0.045);
+  --shadow-card: 0 18px 46px rgba(43, 42, 40, 0.065);
+  --shadow-deep: 0 24px 64px rgba(38, 51, 41, 0.14);
+
+  /* Transições */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--clara-ivory);
+  color: var(--clara-graphite);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.7;
+  font-size: 15.5px;
+}
+
+h1, h2, h3, h4, .font-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.18;
+  margin-top: 0;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--clara-sage);
+}
+
+.hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--clara-champagne), transparent);
+  opacity: 0.55;
+  border: 0;
+}
+
+.hairline-left {
+  width: 48px;
+  height: 1px;
+  background: var(--clara-champagne);
+  border: 0;
+  margin: 0;
+}

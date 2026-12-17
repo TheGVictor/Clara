@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kit WhatsApp Business — CLARA | Fisioterapia Domiciliar</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles/tokens.css" />
+  <style>
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(247, 244, 239, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--clara-border);
+      padding: 16px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .topbar a {
+      font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--clara-olive-deep); text-decoration: none;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 56px 32px 96px; }
+    .head { max-width: 720px; margin-bottom: 48px; }
+    .head h1 { font-size: clamp(34px, 4vw, 50px); margin: 10px 0 12px; }
+    .head p { color: var(--clara-stone); margin: 0; font-size: 15.5px; }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 44px;
+      align-items: start;
+      margin-bottom: 64px;
+    }
+
+    /* WhatsApp Chat Preview */
+    .wa-phone {
+      background: #EFEAE2;
+      border-radius: 34px;
+      border: 8px solid #262523;
+      overflow: hidden;
+      box-shadow: var(--shadow-deep);
+    }
+    .wa-header {
+      background: #2C3B2F;
+      color: #F7F4EF;
+      padding: 16px 18px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .wa-header img {
+      width: 42px; height: 42px; border-radius: 50%;
+    }
+    .wa-header strong { display: block; font-size: 14px; font-weight: 500; }
+    .wa-header span { font-size: 11px; color: #D4BF99; }
+
+    .wa-chat {
+      padding: 18px 14px 24px;
+      display: grid;
+      gap: 12px;
+      background-image: radial-gradient(rgba(52,68,55,0.06) 1px, transparent 0);
+      background-size: 18px 18px;
+    }
+    .wa-bubble {
+      max-width: 90%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 12.2px;
+      line-height: 1.55;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      position: relative;
+    }
+    .wa-bubble.in {
+      background: #FFFFFF;
+      color: #2B2A28;
+      justify-self: start;
+      border-top-left-radius: 2px;
+    }
+    .wa-bubble.out {
+      background: #E7F0E5;
+      color: #2B2A28;
+      justify-self: end;
+      border-top-right-radius: 2px;
+    }
+    .wa-time {
+      display: block;
+      text-align: right;
+      font-size: 9.5px;
+      color: #7D7870;
+      margin-top: 5px;
+    }
+    .wa-card-img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    /* Copyable Blocks */
+    .blocks-stack { display: grid; gap: 22px; }
+    .copy-card {
+      background: var(--clara-offwhite);
+      border: 1px solid var(--clara-border);
+      border-radius: var(--radius-md);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-subtle);
+    }
+    .copy-card-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; margin-bottom: 12px;
+    }
+    .copy-card h3 { font-size: 24px; margin: 4px 0 0; }
+    .pre-msg {
+      background: var(--clara-ivory);
+      border: 1px solid var(--clara-border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-size: 13.5px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      color: var(--clara-graphite);
+      font-family: var(--font-sans);
+    }
+    .btn-copy {
+      font-family: var(--font-sans);
+      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      padding: 9px 16px; border-radius: 999px;
+      background: var(--clara-olive-deep); color: var(--clara-ivory);
+      border: 0; cursor: pointer; font-weight: 500; white-space: nowrap;
+    }
+    .btn-copy:hover { background: var(--clara-olive-dark); }
+
+    /* Visual Welcome Card for WhatsApp */
+    .welcome-card-stage {
+      background: #E8DFD3;
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .wa-visual-card {
+      background: var(--clara-olive-deep);
+      color: var(--clara-ivory);
+      border-radius: 16px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      box-shadow: var(--shadow-deep);
+      border: 1px solid rgba(212,191,153,0.3);
+      min-height: 290px;
+    }
+    .wa-visual-left {
+      padding: 30px 28px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .wa-visual-right {
+      position: relative;
+      min-height: 260px;
+    }
+    .wa-visual-right img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    }
+
+    /* Catalog Grid */
+    .cat-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+      margin-top: 22px;
+    }
+    .cat-item {
+      background: var(--clara-offwhite);
+      border: 1px solid var(--clara-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .cat-item img {
+      width: 100%; height: 160px; object-fit: cover; display: block;
+    }
+    .cat-item-body { padding: 20px; }
+    .cat-item h4 { font-size: 22px; margin: 0 0 8px; color: var(--clara-olive-deep); }
+    .cat-item p { font-size: 13px; color: var(--clara-stone); margin: 0; line-height: 1.6; }
+
+    .toast {
+      position: fixed; bottom: 28px; right: 28px;
+      background: var(--clara-olive-deep); color: var(--clara-ivory);
+      padding: 12px 22px; border-radius: 999px; font-size: 13px;
+      opacity: 0; transform: translateY(10px); pointer-events: none;
+      transition: all 0.25s; z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 980px) {
+      .grid-main, .welcome-card-stage, .cat-grid, .wa-visual-card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="index.html">← Voltar ao Brand Book</a>
+    <img src="assets/logos/clara-logo-horizontal-dark.svg" alt="CLARA" style="height: 30px;" />
+    <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--clara-stone);">Aplicação 07 · WhatsApp Business</span>
+  </header>
+
+  <main class="wrap">
+    <div class="head">
+      <div class="eyebrow">Aplicação 07 · Comunicação Direta &amp; Assinatura</div>
+      <h1>Kit Completo de WhatsApp Business</h1>
+      <p>O WhatsApp é o principal canal de contato de pacientes particulares, familiares e médicos indicadores. Todas as mensagens abaixo seguem o tom de voz discreto, acolhedor e objetivo da marca — prontas para copiar com um clique.</p>
+    </div>
+
+    <div class="grid-main">
+      <!-- Simulated Conversation -->
+      <div class="wa-phone">
+        <div class="wa-header">
+          <img src="assets/logos/clara-monograma-badge.svg" alt="Clara WhatsApp" />
+          <div>
+            <strong>Clara | Fisioterapia Domiciliar</strong>
+            <span>Conta Comercial · Atendimento Particular</span>
+          </div>
+        </div>
+        <div class="wa-chat">
+          <div class="wa-bubble in">
+            Olá, Clara! Recebi sua indicação aqui no condomínio no Morumbi. Minha mãe precisa de fisioterapia para equilíbrio, mas não temos maca nem equipamentos em casa.
+            <span class="wa-time">10:12</span>
+          </div>
+          <div class="wa-bubble out">
+            Olá! Muito obrigada pelo contato, será um prazer cuidar da sua mãe.<br /><br />
+            Fique tranquila em relação aos equipamentos: <strong>eu levo toda a estrutura clínica até a residência</strong> — maca portátil higienizada, aparelho de pressão arterial, oxímetro, estetoscópio e os materiais de exercício e equilíbrio.<br /><br />
+            Podemos agendar uma avaliação inicial para conhecer o histórico dela e montar um plano individualizado. Qual período costuma ser mais confortável para vocês?
+            <br /><br />
+            —<br />
+            <strong>Clara</strong> | Fisioterapia Domiciliar<br />
+            <em>Ortopedia &amp; Geriatria Particular</em><br />
+            CREFITO-3/000000-F · São Paulo
+            <span class="wa-time">10:14 ✓✓</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Copyable Assets -->
+      <div class="blocks-stack">
+        <div class="copy-card">
+          <div class="copy-card-head">
+            <div>
+              <div class="eyebrow">Assinatura Oficial de Mensagem</div>
+              <h3>Assinatura de Encerramento (E-mail &amp; WhatsApp)</h3>
+            </div>
+            <button class="btn-copy" onclick="copyEl('sigText', 'Assinatura copiada!')">Copiar</button>
+          </div>
+          <div class="pre-msg" id="sigText">—
+*Clara | Fisioterapia Domiciliar*
+Ortopedia &amp; Geriatria Particular · São Paulo
+CREFITO-3/000000-F
+_Cuidado especializado, no conforto do seu lar._</div>
+        </div>
+
+        <div class="copy-card">
+          <div class="copy-card-head">
+            <div>
+              <div class="eyebrow">Configuração Comercial · Recado / Descrição</div>
+              <h3>Descrição do Perfil WhatsApp Business</h3>
+            </div>
+            <button class="btn-copy" onclick="copyEl('descText', 'Descrição do perfil copiada!')">Copiar</button>
+          </div>
+          <div class="pre-msg" id="descText">Fisioterapia Domiciliar Particular em São Paulo (Ortopedia e Geriatria). Atendimento individualizado com toda a estrutura clínica levada até a sua residência: maca portátil, monitoramento de sinais vitais (pressão arterial e oxímetro) e materiais de reabilitação higienizados.
+Regiões: Jardins, Vila Nova Conceição, Moema, Higienópolis e Morumbi.</div>
+        </div>
+
+        <div class="copy-card">
+          <div class="copy-card-head">
+            <div>
+              <div class="eyebrow">Automação · Primeiro Contato</div>
+              <h3>Mensagem de Saudação Automática</h3>
+            </div>
+            <button class="btn-copy" onclick="copyEl('greetText', 'Mensagem de saudação copiada!')">Copiar</button>
+          </div>
+          <div class="pre-msg" id="greetText">Olá! Obrigada por entrar em contato com *Clara | Fisioterapia Domiciliar*.
+
+Realizo atendimentos particulares de Fisioterapia Ortopédica e Geriátrica diretamente na residência do paciente, levando toda a estrutura necessária (maca portátil, aferição de pressão e sinais vitais, e materiais de reabilitação).
+
+Para agilizar nosso primeiro contato, poderia me informar o bairro e se o atendimento seria voltado para ortopedia ou geriatria? Retornarei pessoalmente em breve.</div>
+        </div>
+
+        <div class="copy-card">
+          <div class="copy-card-head">
+            <div>
+              <div class="eyebrow">Automação · Em Atendimento / Fora do Horário</div>
+              <h3>Mensagem de Ausência</h3>
+            </div>
+            <button class="btn-copy" onclick="copyEl('awayText', 'Mensagem de ausência copiada!')">Copiar</button>
+          </div>
+          <div class="pre-msg" id="awayText">Olá! No momento estou em atendimento domiciliar ou fora do horário de expediente, mas recebi sua mensagem.
+
+Assim que encerrar a sessão, retornarei pessoalmente com toda atenção.
+— *Clara | Fisioterapia Domiciliar*</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visual Welcome Card -->
+    <section style="margin-bottom: 64px;">
+      <div class="eyebrow" style="margin-bottom: 14px;">Peça Visual de Encaminhamento · WhatsApp</div>
+      <div class="welcome-card-stage">
+        <div class="wa-visual-card">
+          <div class="wa-visual-left">
+            <img src="assets/logos/clara-logo-horizontal-light.svg" alt="CLARA" style="height: 34px; width: auto; align-self: flex-start;" />
+            <div>
+              <p style="font-family: var(--font-serif); font-size: 25px; font-style: italic; color: #D4BF99; line-height: 1.25; margin: 18px 0 10px;">
+                “Cuidado especializado, no conforto do seu lar.”
+              </p>
+              <p style="font-size: 12px; color: rgba(247,244,239,0.82); line-height: 1.65; margin: 0;">
+                Fisioterapia Ortopédica e Geriátrica particular em São Paulo.<br />
+                <strong>Estrutura completa levada até você:</strong> maca portátil, aparelho de pressão, oxímetro e materiais higienizados.
+              </p>
+            </div>
+            <div style="font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #D4BF99; border-top: 1px solid rgba(212,191,153,0.3); padding-top: 12px;">
+              Jardins · Moema · Morumbi · Higienópolis · VNC
+            </div>
+          </div>
+          <div class="wa-visual-right">
+            <img src="assets/photos/estrutura-equipamentos.jpg" alt="Estrutura portátil Clara" />
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-size: 30px; margin-bottom: 10px;">Cartão Visual de Indicação</h3>
+          <p style="font-size: 14.5px; color: var(--clara-stone); line-height: 1.75; margin: 0 0 16px;">
+            Desenhado especialmente para ser compartilhado em grupos de família, recomendações entre vizinhos de condomínio ou envio por médicos ortopedistas e geriatras parceiros via WhatsApp.
+          </p>
+          <p style="font-size: 13px; color: var(--clara-olive-deep); margin: 0;">
+            <strong>Dica de uso:</strong> envie esta imagem acompanhada do link do Cartão de Visita Digital (<code>cartao-digital.html</code>) ou da Apresentação em PDF.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WhatsApp Business Catalog -->
+    <section>
+      <div class="eyebrow">Catálogo Sugerido · WhatsApp Business</div>
+      <h2 style="font-size: 36px; margin: 8px 0 8px;">3 Serviços Estruturados no Catálogo</h2>
+      <p style="color: var(--clara-stone); margin: 0; max-width: 680px;">Mantém discrição sobre valores (informados sob consulta após entender a necessidade e a região), transmitindo profissionalismo logo ao abrir o perfil.</p>
+
+      <div class="cat-grid">
+        <div class="cat-item">
+          <img src="assets/photos/estrutura-equipamentos.jpg" alt="Avaliação Inicial" />
+          <div class="cat-item-body">
+            <h4>Avaliação Domiciliar Inicial</h4>
+            <p>Anamnese completa, análise funcional, aferição de sinais vitais e definição do plano terapêutico individualizado. Toda a estrutura é levada até a residência.</p>
+          </div>
+        </div>
+        <div class="cat-item">
+          <img src="assets/photos/hero-atendimento-domiciliar.jpg" alt="Fisioterapia Ortopédica" />
+          <div class="cat-item-body">
+            <h4>Fisioterapia Ortopédica</h4>
+            <p>Reabilitação funcional, recuperação de movimentos e tratamento fisioterapêutico de condições musculoesqueléticas, com maca portátil e recursos clínicos inclusos.</p>
+          </div>
+        </div>
+        <div class="cat-item">
+          <img src="assets/photos/fisioterapia-geriatrica.jpg" alt="Fisioterapia Geriátrica" />
+          <div class="cat-item-body">
+            <h4>Fisioterapia Geriátrica</h4>
+            <p>Mobilidade, treinamento de equilíbrio, manutenção da capacidade funcional e cuidado com a qualidade de vida no envelhecimento, com monitoramento de pressão e oxigenação.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script>
+    function copyEl(id, msg) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(window.__t);
+        window.__t = setTimeout(() => toast.classList.remove('show'), 2200);
+      });
+    }
+  </script>
+</body>
+</html>
