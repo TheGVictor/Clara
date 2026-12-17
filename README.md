@@ -35,7 +35,8 @@ Identidade visual completa, sofisticada e clinicamente confiável desenvolvida p
 
 | # | Aplicação | Arquivos |
 |---|---|---|
-| **Hub** | **Brand Book Interativo Completo** | [`index.html`](index.html) |
+| **Site** | **Site Oficial Responsivo (Clara Fisioterapia Domiciliar)** | [`index.html`](index.html) |
+| **Hub** | **Brand Book Interativo Completo** | [`brand-book.html`](brand-book.html) |
 | **01** | **Logotipo Principal & Versão Reduzida (7 SVGs)** | [`assets/logos/`](assets/logos/) |
 | **02** | **Cartão de Visita Digital Interativo + vCard** | [`cartao-digital.html`](cartao-digital.html) · [`clara-fisioterapia.vcf`](clara-fisioterapia.vcf) |
 | **03** | **Perfil Profissional do Instagram (Mockup + Bio + Destaques)** | [`instagram-kit.html#perfil`](instagram-kit.html) |

@@ -1,3 +1,6 @@
 .DS_Store
 Thumbs.db
 *.tmp
+.env
+.env.*
+telegram-bot/

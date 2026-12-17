@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLARA | Fisioterapia Domiciliar — Identidade Visual & Brand Book</title>
+  <meta name="description" content="Manual de Identidade Visual e Aplicações de Marca — Clara | Fisioterapia Domiciliar Particular em São Paulo." />
+  <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles/tokens.css" />
+  <style>
+    /* Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 244, 239, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--clara-border);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--clara-graphite);
+    }
+    .topbar-brand img {
+      height: 36px;
+      width: auto;
+    }
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: nowrap;
+    }
+    .topbar-nav a {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--clara-stone);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.25s var(--ease-luxury);
+    }
+    .topbar-nav a:hover {
+      color: var(--clara-olive-deep);
+    }
+    .topbar-cta {
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--clara-olive-deep);
+      color: var(--clara-ivory) !important;
+      font-weight: 500;
+      letter-spacing: 0.12em !important;
+      transition: background 0.25s var(--ease-luxury) !important;
+    }
+    .topbar-cta:hover {
+      background: var(--clara-olive-dark);
+    }
+
+    /* Container & Sections */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    .section {
+      padding: 104px 0;
+      border-bottom: 1px solid var(--clara-border);
+    }
+    .section-alt {
+      background: var(--clara-offwhite);
+    }
+    .section-sand {
+      background: #EFE9DF;
+    }
+    .section-olive {
+      background: var(--clara-olive-deep);
+      color: var(--clara-ivory);
+    }
+    .section-header {
+      max-width: 720px;
+      margin-bottom: 56px;
+    }
+    .section-num {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--clara-champagne);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .section-num::after {
+      content: "";
+      display: inline-block;
+      width: 36px;
+      height: 1px;
+      background: var(--clara-champagne);
+      opacity: 0.7;
+    }
+    .section-title {
+      font-size: clamp(34px, 4.2vw, 52px);
+      font-weight: 400;
+      color: var(--clara-graphite);
+      margin-bottom: 18px;
+    }
+    .section-olive .section-title {
+      color: var(--clara-ivory);
+    }
+    .section-lead {
+      font-size: 16.5px;
+      color: var(--clara-stone);
+      line-height: 1.75;
+      margin: 0;
+    }
+    .section-olive .section-lead {
+      color: rgba(247, 244, 239, 0.80);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 96px;
+      border-bottom: 1px solid var(--clara-border);
+      background: linear-gradient(180deg, #FDFBF7 0%, #F7F4EF 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 1.18fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--clara-sage);
+      margin-bottom: 24px;
+    }
+    .hero-tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--clara-champagne);
+    }
+    .hero-title {
+      font-size: clamp(44px, 5.2vw, 68px);
+      line-height: 1.07;
+      font-weight: 400;
+      color: var(--clara-graphite);
+      margin-bottom: 24px;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--clara-olive-deep);
+    }
+    .hero-desc {
+      font-size: 16.5px;
+      color: var(--clara-stone);
+      line-height: 1.8;
+      margin-bottom: 32px;
+      max-width: 520px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.28s var(--ease-luxury);
+    }
+    .btn-primary {
+      background: var(--clara-olive-deep);
+      color: var(--clara-ivory);
+    }
+    .btn-primary:hover {
+      background: var(--clara-olive-dark);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--clara-olive-deep);
+      border-color: var(--clara-border-strong);
+    }
+    .btn-outline:hover {
+      background: var(--clara-offwhite);
+      border-color: var(--clara-olive-deep);
+    }
+    .btn-light {
+      background: var(--clara-ivory);
+      color: var(--clara-olive-deep);
+    }
+    .btn-light:hover {
+      background: #FFFFFF;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--clara-border);
+      font-size: 12.5px;
+      color: var(--clara-stone);
+    }
+    .hero-meta strong {
+      display: block;
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--clara-champagne);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .hero-visual {
+      position: relative;
+    }
+    .hero-image-frame {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(184, 155, 106, 0.22);
+      background: var(--clara-sand);
+    }
+    .hero-image-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16/10;
+      object-fit: cover;
+    }
+    .hero-caption-card {
+      position: relative;
+      margin: -42px 24px 0 auto;
+      max-width: 380px;
+      background: rgba(253, 251, 247, 0.96);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(184, 155, 106, 0.30);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-subtle);
+    }
+    .hero-caption-card .eyebrow {
+      font-size: 10px;
+      margin-bottom: 6px;
+    }
+    .hero-caption-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--clara-stone);
+      line-height: 1.6;
+    }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+
+    .card {
+      background: var(--clara-offwhite);
+      border: 1px solid var(--clara-border);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      box-shadow: var(--shadow-subtle);
+    }
+    .card-ivory {
+      background: var(--clara-ivory);
+      border: 1px solid var(--clara-border);
+      border-radius: var(--radius-md);
+      padding: 32px;
+    }
+    .card-dark {
+      background: var(--clara-olive-deep);
+      color: var(--clara-ivory);
+      border-radius: var(--radius-md);
+      padding: 32px;
+    }
+    .card h3 {
+      font-size: 26px;
+      margin-bottom: 12px;
+      color: var(--clara-graphite);
+    }
+    .card-dark h3 {
+      color: var(--clara-ivory);
+    }
+    .card p {
+      color: var(--clara-stone);
+      margin: 0;
+      font-size: 14.5px;
+    }
+
+    /* Pillar list */
+    .pillar-card {
+      background: var(--clara-offwhite);
+      border: 1px solid var(--clara-border);
+      border-radius: var(--radius-md);
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pillar-index {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      color: var(--clara-champagne);
+      font-style: italic;
+    }
+    .pillar-card h4 {
+      font-size: 22px;
+      margin: 0;
+      color: var(--clara-graphite);
+    }
+    .pillar-card p {
+      font-size: 13.5px;
+      color: var(--clara-stone);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    /* Neighborhood pills */
+    .neighborhoods {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(52, 68, 55, 0.22);
+      background: var(--clara-ivory);
+      font-size: 12.5px;
+      color: var(--clara-olive-deep);
+      letter-spacing: 0.04em;
+    }
+    .pill::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--clara-champagne);
+    }
+
+    /* Logo Showcase */
+    .logo-stage {
+      border-radius: var(--radius-md);
+      padding: 48px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 230px;
+      position: relative;
+      border: 1px solid var(--clara-border);
+    }
+    .logo-stage.light { background: var(--clara-offwhite); }
+    .logo-stage.ivory { background: var(--clara-ivory); }
+    .logo-stage.sand { background: var(--clara-sand); }
+    .logo-stage.dark { background: var(--clara-olive-deep); border-color: transparent; }
+    .logo-stage img {
+      max-width: 100%;
+      max-height: 135px;
+      width: auto;
+      height: auto;
+    }
+    .logo-stage-footer {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--clara-stone);
+    }
+    .download-link {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--clara-olive-deep);
+      text-decoration: none;
+      border-bottom: 1px solid var(--clara-champagne);
+      padding-bottom: 2px;
+      font-weight: 500;
+    }
+    .download-link:hover {
+      color: var(--clara-champagne);
+    }
+
+    /* Construction Grid Diagram */
+    .clearspace-box {
+      border: 1px dashed rgba(184, 155, 106, 0.8);
+      padding: 36px 48px;
+      position: relative;
+      background: var(--clara-offwhite);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .clearspace-label {
+      position: absolute;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--clara-champagne);
+      background: var(--clara-offwhite);
+      padding: 2px 6px;
+    }
+    .clearspace-label.top { top: -9px; left: 50%; transform: translateX(-50%); }
+    .clearspace-label.left { left: -12px; top: 50%; transform: translateY(-50%) rotate(-90deg); }
+
+    /* Color Swatches */
+    .swatch-card {
+      background: var(--clara-offwhite);
+      border: 1px solid var(--clara-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-luxury), box-shadow 0.25s var(--ease-luxury);
+    }
+    .swatch-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-card);
+    }
+    .swatch-color {
+      height: 126px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 14px 16px;
+    }
+    .swatch-copy-hint {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--clara-graphite);
+      backdrop-filter: blur(6px);
+    }
+    .swatch-ratio {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(43, 42, 40, 0.12);
+      color: inherit;
+    }
+    .swatch-body {
+      padding: 18px 20px 20px;
+    }
+    .swatch-name {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      margin: 0 0 4px;
+      color: var(--clara-graphite);
+    }
+    .swatch-hex {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--clara-sage);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    .swatch-role {
+      font-size: 12.5px;
+      color: var(--clara-stone);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Typography Specimen */
+    .type-specimen {
+      background: var(--clara-offwhite);
+      border: 1px solid var(--clara-border);
+      border-radius: var(--radius-md);
+      padding: 40px;
+    }
+    .type-giant {
+      font-size: 72px;
+      line-height: 1;
+      margin-bottom: 16px;
+      color: var(--clara-olive-deep);
+    }
+    .type-scale-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 18px 0;
+      border-top: 1px solid var(--clara-border);
+    }
+    .type-scale-meta {
+      font-size: 11.5px;
+      color: var(--clara-stone-light);
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    /* Equipment Spotlight */
+    .equipment-feature {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 52px;
+      align-items: center;
+      background: var(--clara-olive-deep);
+      color: var(--clara-ivory);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      box-shadow: var(--shadow-deep);
+    }
+    .equipment-feature img {
+      width: 100%;
+      border-radius: var(--radius-md);
+      display: block;
+      object-fit: cover;
+      aspect-ratio: 4/3;
+      border: 1px solid rgba(212, 191, 153, 0.25);
+    }
+    .equip-list {
+      list-style: none;
+      padding: 0;
+      margin: 24px 0 0;
+      display: grid;
+      gap: 14px;
+    }
+    .equip-list li {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 12px;
+      align-items: start;
+      font-size: 14.5px;
+      color: rgba(247, 244, 239, 0.88);
+      line-height: 1.6;
+    }
+    .equip-list li strong {
+      color: var(--clara-champagne-light);
+      font-weight: 500;
+    }
+    .equip-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 191, 153, 0.55);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--clara-champagne-light);
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    /* Service List */
+    .service-card {
+      background: var(--clara-offwhite);
+      border: 1px solid var(--clara-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .service-card img {
+      width: 100%;
+      aspect-ratio: 16/10;
+      object-fit: cover;
+      display: block;
+    }
+    .service-card-body {
+      padding: 34px 36px 38px;
+      flex: 1;
+    }
+    .service-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 0;
+      display: grid;
+      gap: 11px;
+    }
+    .service-bullets li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: var(--clara-stone);
+    }
+    .service-bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 8px;
+      height: 1px;
+      background: var(--clara-champagne);
+    }
+
+    /* Ethics Notice */
+    .ethics-banner {
+      margin-top: 32px;
+      padding: 26px 32px;
+      border-radius: var(--radius-md);
+      background: var(--clara-sage-mist);
+      border-left: 3px solid var(--clara-olive-deep);
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .ethics-banner strong {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--clara-olive-deep);
+      margin-bottom: 6px;
+    }
+    .ethics-banner p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--clara-graphite);
+      line-height: 1.65;
+    }
+
+    /* Photo Gallery */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+    }
+    .photo-item {
+      background: var(--clara-offwhite);
+      border: 1px solid var(--clara-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .photo-item img {
+      width: 100%;
+      height: 310px;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-item.span-7 { grid-column: span 7; }
+    .photo-item.span-5 { grid-column: span 5; }
+    .photo-item.span-6 { grid-column: span 6; }
+    .photo-meta {
+      padding: 18px 22px;
+    }
+    .photo-meta h4 {
+      font-size: 21px;
+      margin: 0 0 4px;
+    }
+    .photo-meta p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--clara-stone);
+    }
+
+    /* Voice Table */
+    .voice-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--clara-offwhite);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--clara-border);
+    }
+    .voice-table th {
+      text-align: left;
+      padding: 18px 24px;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 600;
+      background: #EFE9DF;
+      color: var(--clara-olive-deep);
+      border-bottom: 1px solid var(--clara-border);
+    }
+    .voice-table td {
+      padding: 20px 24px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--clara-border);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .voice-table tr:last-child td {
+      border-bottom: 0;
+    }
+    .voice-do { color: var(--clara-olive-deep); }
+    .voice-dont { color: var(--clara-stone-light); text-decoration: line-through; text-decoration-color: rgba(140, 82, 74, 0.45); }
+
+    /* Taglines */
+    .tagline-card {
+      background: var(--clara-offwhite);
+      border: 1px solid var(--clara-border);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      position: relative;
+    }
+    .tagline-card.primary {
+      background: var(--clara-olive-deep);
+      color: var(--clara-ivory);
+      border-color: transparent;
+    }
+    .tagline-badge {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(184, 155, 106, 0.16);
+      color: var(--clara-champagne);
+      margin-bottom: 18px;
+    }
+    .tagline-card.primary .tagline-badge {
+      background: rgba(212, 191, 153, 0.18);
+      color: var(--clara-champagne-light);
+    }
+    .tagline-quote {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-style: italic;
+      line-height: 1.28;
+      margin: 0 0 14px;
+    }
+    .tagline-context {
+      font-size: 13px;
+      color: var(--clara-stone);
+      margin: 0;
+    }
+    .tagline-card.primary .tagline-context {
+      color: rgba(247, 244, 239, 0.78);
+    }
+
+    /* Applications Hub */
+    .app-card {
+      background: var(--clara-offwhite);
+      border: 1px solid var(--clara-border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: transform 0.25s var(--ease-luxury), box-shadow 0.25s var(--ease-luxury), border-color 0.25s;
+    }
+    .app-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card);
+      border-color: rgba(184, 155, 106, 0.55);
+    }
+    .app-num {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      color: var(--clara-champagne);
+      letter-spacing: 0.16em;
+    }
+    .app-card h3 {
+      font-size: 25px;
+      margin: 8px 0 10px;
+    }
+    .app-card p {
+      font-size: 13.5px;
+      color: var(--clara-stone);
+      margin: 0;
+      line-height: 1.65;
+    }
+    .app-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--clara-border);
+    }
+    .app-link-btn {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--clara-olive-deep);
+      color: var(--clara-ivory);
+      transition: background 0.2s;
+    }
+    .app-link-btn:hover { background: var(--clara-olive-dark); }
+    .app-link-btn.secondary {
+      background: transparent;
+      color: var(--clara-olive-deep);
+      border: 1px solid var(--clara-border-strong);
+    }
+    .app-link-btn.secondary:hover {
+      background: var(--clara-ivory);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--clara-olive-dark);
+      color: rgba(247, 244, 239, 0.78);
+      padding: 64px 0;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+    .footer-inner img {
+      height: 46px;
+      width: auto;
+    }
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: var(--clara-olive-deep);
+      color: var(--clara-ivory);
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      box-shadow: var(--shadow-deep);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.3s var(--ease-luxury);
+      z-index: 999;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .equipment-feature, .grid-2, .grid-3, .grid-4, .grid-5 {
+        grid-template-columns: 1fr;
+      }
+      .photo-item.span-7, .photo-item.span-5, .photo-item.span-6 {
+        grid-column: span 12;
+      }
+      .topbar-nav { display: none; }
+      .section { padding: 72px 0; }
+      .equipment-feature { padding: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#topo" class="topbar-brand" aria-label="CLARA Fisioterapia Domiciliar">
+        <img src="assets/logos/clara-logo-horizontal-dark.svg" alt="CLARA | FISIOTERAPIA DOMICILIAR" />
+      </a>
+      <nav class="topbar-nav" aria-label="Navegação do Brand Book">
+        <a href="#posicionamento">Posicionamento</a>
+        <a href="#logotipo">Logotipo</a>
+        <a href="#cores">Cores &amp; Tipo</a>
+        <a href="#servicos">Estrutura &amp; Serviços</a>
+        <a href="#fotografia">Fotografia</a>
+        <a href="#tom-de-voz">Voz &amp; Assinatura</a>
+        <a href="#aplicacoes" class="topbar-cta">8 Aplicações</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Editorial -->
+  <section id="topo" class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-tag">
+            <span class="hero-tag-dot"></span>
+            Manual de Identidade Visual · Edição 2026
+          </div>
+          <h1 class="hero-title">
+            Cuidado especializado, <em>no conforto do seu lar.</em>
+          </h1>
+          <p class="hero-desc">
+            Sistema completo de marca para <strong>Clara | Fisioterapia Domiciliar</strong> — atendimento particular ortopédico e geriátrico em São Paulo, desenhado com sofisticação serena, credibilidade clínica e toda a estrutura terapêutica levada até a residência do paciente.
+          </p>
+          <div class="hero-actions">
+            <a href="index.html" class="btn btn-primary">Abrir Site Oficial</a>
+            <a href="#aplicacoes" class="btn btn-outline">Explorar as 8 Aplicações</a>
+            <a href="assets/pdf/Clara-Apresentacao-Profissional.pdf" class="btn btn-outline" target="_blank">Apresentação PDF</a>
+          </div>
+          <div class="hero-meta">
+            <div>
+              <strong>Atuação Particular</strong>
+              Ortopedia &amp; Geriatria Domiciliar
+            </div>
+            <div>
+              <strong>Regiões de São Paulo</strong>
+              Jardins · Moema · Morumbi · Higienópolis · Vila Nova Conceição
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-frame">
+            <img src="assets/photos/hero-atendimento-domiciliar.jpg" alt="Atendimento domiciliar particular de fisioterapia por Clara em residência de alto padrão em São Paulo" />
+          </div>
+          <div class="hero-caption-card">
+            <div class="eyebrow">Estrutura Completa em Domicílio</div>
+            <p>A Clara leva todos os equipamentos necessários — maca portátil ergonômica, monitoramento de pressão arterial e sinais vitais, e materiais de reabilitação higienizados a cada sessão.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01. Posicionamento -->
+  <section id="posicionamento" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">01 · Posicionamento de Marca</div>
+        <h2 class="section-title">Sofisticação silenciosa aliada à seriedade clínica</h2>
+        <p class="section-lead">
+          Uma identidade pensada para adultos, idosos e famílias que valorizam excelência técnica, privacidade e cuidado humano individualizado — sem ostentação, exageros estéticos ou frieza hospitalar.
+        </p>
+      </div>
+
+      <div class="grid-5" style="margin-bottom: 40px;">
+        <div class="pillar-card">
+          <span class="pillar-index">I.</span>
+          <h4>Elegância Discreta</h4>
+          <p>Presença serena e atemporal que harmoniza com residências e condomínios de alto padrão sem parecer elitista.</p>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-index">II.</span>
+          <h4>Atendimento Exclusivo</h4>
+          <p>Sessões individuais, pontuais e moldadas à rotina, história clínica e objetivos funcionais de cada paciente.</p>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-index">III.</span>
+          <h4>Credibilidade Clínica</h4>
+          <p>Conduta baseada em avaliação fisioterapêutica criteriosa, ética profissional e comunicação transparente.</p>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-index">IV.</span>
+          <h4>Cuidado Humanizado</h4>
+          <p>Escuta ativa, respeito à autonomia — especialmente no envelhecimento — e vínculo de confiança com a família.</p>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-index">V.</span>
+          <h4>Comodidade Total</h4>
+          <p>Sem deslocamentos ou espera: Clara leva maca, monitoramento de sinais vitais e todo o material terapêutico.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="eyebrow" style="margin-bottom: 10px;">Público-Alvo &amp; Território</div>
+          <h3>Residências &amp; Condomínios de Alto Padrão</h3>
+          <p>
+            Adultos em reabilitação musculoesquelética, idosos ativos que priorizam autonomia e famílias que buscam acompanhamento fisioterapêutico seguro e confiável para seus pais no próprio domicílio.
+          </p>
+          <div class="neighborhoods">
+            <span class="pill">Jardins</span>
+            <span class="pill">Vila Nova Conceição</span>
+            <span class="pill">Moema</span>
+            <span class="pill">Higienópolis</span>
+            <span class="pill">Morumbi</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="eyebrow" style="margin-bottom: 10px;">Território Estético</div>
+          <h3>Hospitalidade de Luxo + Saúde Contemporânea</h3>
+          <p>
+            A estética bebe da arquitetura residencial contemporânea paulistana, de marcas de bem-estar autorais e de hotelaria silenciosa: materiais minerais (marfim, linho, areia), verde oliva profundo como âncora institucional, espaço em branco generoso e acentos de dourado champanhe aplicados com extrema contenção.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Logotipo & Monograma -->
+  <section id="logotipo" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">02 · Logotipo &amp; Monograma</div>
+        <h2 class="section-title">Fluidez, equilíbrio e acolhimento em três traços</h2>
+        <p class="section-lead">
+          O símbolo funde de maneira sutil e orgânica as iniciais <strong>C</strong> (Clara) e <strong>F</strong> (Fisioterapia), evocando o arco acolhedor do lar, a continuidade do movimento humano e um eixo delicado de equilíbrio em dourado champanhe — livre de clichês hospitalares como colunas, ossos ou cruzes médicas.
+        </p>
+      </div>
+
+      <!-- Primary Horizontal Logos -->
+      <div class="grid-2" style="margin-bottom: 28px;">
+        <div>
+          <div class="logo-stage ivory">
+            <img src="assets/logos/clara-logo-horizontal-dark.svg" alt="Logotipo Principal Horizontal Fundo Claro" />
+          </div>
+          <div class="logo-stage-footer">
+            <span><strong>Versão Principal Horizontal</strong> · Fundos Marfim / Off-White</span>
+            <a class="download-link" href="assets/logos/clara-logo-horizontal-dark.svg" download>Baixar SVG</a>
+          </div>
+        </div>
+        <div>
+          <div class="logo-stage dark">
+            <img src="assets/logos/clara-logo-horizontal-light.svg" alt="Logotipo Principal Horizontal Fundo Escuro" />
+          </div>
+          <div class="logo-stage-footer">
+            <span><strong>Versão Principal Negativa</strong> · Fundo Verde Oliva Profundo</span>
+            <a class="download-link" href="assets/logos/clara-logo-horizontal-light.svg" download>Baixar SVG</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vertical + Reduced + Badge + Monochrome -->
+      <div class="grid-4" style="margin-bottom: 44px;">
+        <div>
+          <div class="logo-stage ivory" style="min-height: 220px;">
+            <img src="assets/logos/clara-logo-vertical-dark.svg" alt="Logotipo Vertical Claro" style="max-height: 150px;" />
+          </div>
+          <div class="logo-stage-footer">
+            <span>Vertical Institucional</span>
+            <a class="download-link" href="assets/logos/clara-logo-vertical-dark.svg" download>SVG</a>
+          </div>
+        </div>
+        <div>
+          <div class="logo-stage dark" style="min-height: 220px;">
+            <img src="assets/logos/clara-logo-vertical-light.svg" alt="Logotipo Vertical Escuro" style="max-height: 150px;" />
+          </div>
+          <div class="logo-stage-footer">
+            <span>Vertical Fundo Escuro</span>
+            <a class="download-link" href="assets/logos/clara-logo-vertical-light.svg" download>SVG</a>
+          </div>
+        </div>
+        <div>
+          <div class="logo-stage ivory" style="min-height: 220px;">
+            <img src="assets/logos/clara-monograma-dark.svg" alt="Monograma Reduzido" style="max-height: 120px;" />
+          </div>
+          <div class="logo-stage-footer">
+            <span>Versão Reduzida (Símbolo)</span>
+            <a class="download-link" href="assets/logos/clara-monograma-dark.svg" download>SVG</a>
+          </div>
+        </div>
+        <div>
+          <div class="logo-stage sand" style="min-height: 220px;">
+            <img src="assets/logos/clara-monograma-badge.svg" alt="Selo Monograma Circular" style="max-height: 126px;" />
+          </div>
+          <div class="logo-stage-footer">
+            <span>Selo Avatar (IG / WhatsApp)</span>
+            <a class="download-link" href="assets/logos/clara-monograma-badge.svg" download>SVG</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Technical Rules -->
+      <div class="grid-2">
+        <div class="card-ivory">
+          <div class="eyebrow" style="margin-bottom: 14px;">Área de Proteção &amp; Redução Mínima</div>
+          <div style="text-align: center; padding: 18px 0 22px;">
+            <div class="clearspace-box">
+              <span class="clearspace-label top">Respiro mínimo = altura da letra “C”</span>
+              <span class="clearspace-label left">1x</span>
+              <img src="assets/logos/clara-logo-horizontal-dark.svg" alt="Área de respiro do logotipo" style="height: 54px; width: auto;" />
+            </div>
+          </div>
+          <p style="font-size: 13.5px; color: var(--clara-stone); margin: 0;">
+            <strong>Largura mínima recomendada:</strong> 140 px (digital) ou 38 mm (impresso) para a assinatura completa horizontal. Abaixo dessas medidas — como favicons, bordado de jaleco ou avatar de perfil — utilize exclusivamente o <strong>Monograma CF</strong> ou o <strong>Selo Circular</strong> (mínimo de 24 px / 10 mm).
+          </p>
+        </div>
+
+        <div class="card-ivory">
+          <div class="eyebrow" style="margin-bottom: 14px;">Versão Monocromática &amp; Boas Práticas</div>
+          <div style="padding: 20px; background: var(--clara-offwhite); border-radius: 10px; border: 1px solid var(--clara-border); text-align: center; margin-bottom: 18px;">
+            <img src="assets/logos/clara-logo-horizontal-mono.svg" alt="Logotipo Monocromático Grafite" style="height: 50px; width: auto;" />
+            <div style="margin-top: 8px;">
+              <a class="download-link" href="assets/logos/clara-logo-horizontal-mono.svg" download>Baixar SVG Monocromático (Impressão P&amp;B / Carimbos)</a>
+            </div>
+          </div>
+          <ul class="service-bullets" style="margin-top: 0;">
+            <li>Nunca aplicar o logotipo sobre fotografias carregadas sem véu de contraste adequado.</li>
+            <li>Não distorcer proporções, alterar o espaçamento tipográfico ou adicionar sombras projetadas.</li>
+            <li>Não substituir o dourado champanhe por amarelo vibrante, gradientes metálicos exagerados ou azul clínico.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Paleta de Cores & Tipografia -->
+  <section id="cores" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">03 · Sistema Cromático &amp; Tipografia</div>
+        <h2 class="section-title">Tons minerais, presença botânica e clareza editorial</h2>
+        <p class="section-lead">
+          Clique em qualquer cor abaixo para copiar o código hexadecimal. A proporção cromática privilegia amplas superfícies claras em marfim e off-white (65%), acolhimento em areia e linho (20%), autoridade em verde oliva profundo (10%) e dourado champanhe apenas em detalhes finos (≤ 5%).
+        </p>
+      </div>
+
+      <!-- Color Swatches -->
+      <div class="grid-4" style="margin-bottom: 24px;">
+        <div class="swatch-card" onclick="copyHex('#F7F4EF', 'Marfim Mineral')">
+          <div class="swatch-color" style="background: #F7F4EF; color: #2B2A28; border-bottom: 1px solid rgba(43,42,40,0.08);">
+            <span class="swatch-ratio">40%</span>
+            <span class="swatch-copy-hint">Copiar HEX</span>
+          </div>
+          <div class="swatch-body">
+            <h4 class="swatch-name">Marfim Mineral</h4>
+            <div class="swatch-hex">#F7F4EF · RGB 247, 244, 239</div>
+            <p class="swatch-role">Base primária. Substitui o branco clínico frio por calor arquitetônico.</p>
+          </div>
+        </div>
+
+        <div class="swatch-card" onclick="copyHex('#FDFBF7', 'Off-White Puro')">
+          <div class="swatch-color" style="background: #FDFBF7; color: #2B2A28; border-bottom: 1px solid rgba(43,42,40,0.08);">
+            <span class="swatch-ratio">25%</span>
+            <span class="swatch-copy-hint">Copiar HEX</span>
+          </div>
+          <div class="swatch-body">
+            <h4 class="swatch-name">Off-White Puro</h4>
+            <p class="swatch-hex">#FDFBF7 · RGB 253, 251, 247</p>
+            <p class="swatch-role">Superfícies elevadas, papelaria clínica, respiro e leitura confortável.</p>
+          </div>
+        </div>
+
+        <div class="swatch-card" onclick="copyHex('#E8DFD3', 'Bege Areia')">
+          <div class="swatch-color" style="background: #E8DFD3; color: #2B2A28;">
+            <span class="swatch-ratio">12%</span>
+            <span class="swatch-copy-hint">Copiar HEX</span>
+          </div>
+          <div class="swatch-body">
+            <h4 class="swatch-name">Bege Areia</h4>
+            <div class="swatch-hex">#E8DFD3 · RGB 232, 223, 211</div>
+            <p class="swatch-role">Blocos editoriais, fundos de posts informativos e separação suave.</p>
+          </div>
+        </div>
+
+        <div class="swatch-card" onclick="copyHex('#CBBBA6', 'Nude Linho')">
+          <div class="swatch-color" style="background: #CBBBA6; color: #2B2A28;">
+            <span class="swatch-ratio">8%</span>
+            <span class="swatch-copy-hint">Copiar HEX</span>
+          </div>
+          <div class="swatch-body">
+            <h4 class="swatch-name">Nude Linho</h4>
+            <div class="swatch-hex">#CBBBA6 · RGB 203, 187, 166</div>
+            <p class="swatch-role">Acentos neutros, bordas sutis, envelopes e capas secundárias.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom: 64px;">
+        <div class="swatch-card" onclick="copyHex('#344437', 'Verde Oliva Profundo')">
+          <div class="swatch-color" style="background: #344437; color: #F7F4EF;">
+            <span class="swatch-ratio" style="background: rgba(255,255,255,0.16);">8%</span>
+            <span class="swatch-copy-hint">Copiar HEX</span>
+          </div>
+          <div class="swatch-body">
+            <h4 class="swatch-name">Verde Oliva Profundo</h4>
+            <div class="swatch-hex">#344437 · RGB 52, 68, 55</div>
+            <p class="swatch-role">Cor institucional secundária. Credibilidade, vitalidade e calma.</p>
+          </div>
+        </div>
+
+        <div class="swatch-card" onclick="copyHex('#5B6B5A', 'Verde Sálvia')">
+          <div class="swatch-color" style="background: #5B6B5A; color: #F7F4EF;">
+            <span class="swatch-ratio" style="background: rgba(255,255,255,0.16);">2%</span>
+            <span class="swatch-copy-hint">Copiar HEX</span>
+          </div>
+          <div class="swatch-body">
+            <h4 class="swatch-name">Verde Sálvia</h4>
+            <div class="swatch-hex">#5B6B5A · RGB 91, 107, 90</div>
+            <p class="swatch-role">Subtítulos, categorias clínicas, sobrelinhas e ícones finos.</p>
+          </div>
+        </div>
+
+        <div class="swatch-card" onclick="copyHex('#B89B6A', 'Dourado Champanhe')">
+          <div class="swatch-color" style="background: #B89B6A; color: #FDFBF7;">
+            <span class="swatch-ratio" style="background: rgba(255,255,255,0.18);">≤ 3%</span>
+            <span class="swatch-copy-hint">Copiar HEX</span>
+          </div>
+          <div class="swatch-body">
+            <h4 class="swatch-name">Dourado Champanhe</h4>
+            <div class="swatch-hex">#B89B6A · RGB 184, 155, 106</div>
+            <p class="swatch-role">Apenas fios (1px), eixo do monograma e pequenos selos — nunca blocos extensos.</p>
+          </div>
+        </div>
+
+        <div class="swatch-card" onclick="copyHex('#2B2A28', 'Grafite Suave')">
+          <div class="swatch-color" style="background: #2B2A28; color: #F7F4EF;">
+            <span class="swatch-ratio" style="background: rgba(255,255,255,0.16);">Texto</span>
+            <span class="swatch-copy-hint">Copiar HEX</span>
+          </div>
+          <div class="swatch-body">
+            <h4 class="swatch-name">Grafite Suave</h4>
+            <div class="swatch-hex">#2B2A28 · RGB 43, 42, 40</div>
+            <p class="swatch-role">Tipografia principal com contraste elevado e leitura menos dura que o preto puro.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Typography Specimen -->
+      <div class="grid-2">
+        <div class="type-specimen">
+          <div class="eyebrow" style="margin-bottom: 12px;">Tipografia Institucional &amp; Títulos</div>
+          <div class="type-giant font-serif">Aa Bb Cc</div>
+          <h3 style="font-size: 32px; margin-bottom: 8px;">Cormorant Garamond</h3>
+          <p style="font-size: 14px; color: var(--clara-stone); margin-bottom: 24px;">
+            Serifada de inspiração clássica contemporânea com contrastes refinados. Empregada no nome da marca, títulos editoriais, citações e destaques em itálico suave.
+          </p>
+          <div class="type-scale-row">
+            <span class="font-serif" style="font-size: 34px;">Movimento &amp; autonomia</span>
+            <span class="type-scale-meta">Regular 400 · Display</span>
+          </div>
+          <div class="type-scale-row">
+            <span class="font-serif" style="font-size: 26px; font-style: italic; color: var(--clara-olive-deep);">no conforto do seu lar.</span>
+            <span class="type-scale-meta">Italic 400 · Ênfase</span>
+          </div>
+          <div class="type-scale-row">
+            <span class="font-serif" style="font-size: 19px; letter-spacing: 0.22em;">CLARA</span>
+            <span class="type-scale-meta">Tracking +0.24em · Marca</span>
+          </div>
+        </div>
+
+        <div class="type-specimen">
+          <div class="eyebrow" style="margin-bottom: 12px;">Tipografia Informativa &amp; Documentos</div>
+          <div class="type-giant" style="font-family: var(--font-sans); font-weight: 300; letter-spacing: -0.03em;">Aa Bb Cc</div>
+          <h3 style="font-family: var(--font-sans); font-size: 26px; font-weight: 500; margin-bottom: 8px;">Plus Jakarta Sans</h3>
+          <p style="font-size: 14px; color: var(--clara-stone); margin-bottom: 24px;">
+            Sans-serif geométrica humanista de alta legibilidade. Garante conforto de leitura em telas móveis, documentos clínicos e materiais impressos para adultos e idosos.
+          </p>
+          <div class="type-scale-row">
+            <span style="font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--clara-sage); font-weight: 500;">FISIOTERAPIA DOMICILIAR</span>
+            <span class="type-scale-meta">Medium 500 · Sobrelinha</span>
+          </div>
+          <div class="type-scale-row">
+            <span style="font-size: 15.5px; color: var(--clara-graphite);">Atendimento individualizado com avaliação criteriosa.</span>
+            <span class="type-scale-meta">Regular 400 · Corpo (15.5px)</span>
+          </div>
+          <div class="type-scale-row">
+            <span style="font-size: 13px; color: var(--clara-stone);">CREFITO-3/000000-F · São Paulo, SP</span>
+            <span class="type-scale-meta">Regular 400 · Metadados</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Serviços & Estrutura Domiciliar -->
+  <section id="servicos" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">04 · Serviços &amp; Estrutura Domiciliar</div>
+        <h2 class="section-title">Excelência técnica em casa, com toda a estrutura incluída</h2>
+        <p class="section-lead">
+          A comunicação deixa claro desde o primeiro contato que o paciente e a família não precisam providenciar nenhum aparelho ou mobiliário: a Clara chega preparada com todos os equipamentos clínicos higienizados para realizar um atendimento completo na residência.
+        </p>
+      </div>
+
+      <!-- Equipment Spotlight -->
+      <div class="equipment-feature" style="margin-bottom: 48px;">
+        <div>
+          <img src="assets/photos/estrutura-equipamentos.jpg" alt="Estrutura portátil completa levada pela Clara: maca portátil, aparelho de pressão, estetoscópio, oxímetro e materiais de reabilitação" />
+        </div>
+        <div>
+          <div class="eyebrow" style="color: var(--clara-champagne-light); margin-bottom: 12px;">Diferencial Essencial da Marca</div>
+          <h3 style="font-size: 38px; color: var(--clara-ivory); margin-bottom: 16px;">A Clara leva toda a estrutura clínica até você</h3>
+          <p style="color: rgba(247, 244, 239, 0.82); font-size: 15px; line-height: 1.75; margin: 0;">
+            Para que cada atendimento tenha o mesmo rigor técnico de um consultório particular — aliado ao conforto e à privacidade do lar — todos os equipamentos necessários são levados, montados e higienizados pela própria fisioterapeuta.
+          </p>
+          <ul class="equip-list">
+            <li>
+              <span class="equip-icon">✓</span>
+              <div><strong>Maca portátil ergonômica:</strong> estrutura firme e confortável com enxoval exclusivo higienizado para cada paciente.</div>
+            </li>
+            <li>
+              <span class="equip-icon">✓</span>
+              <div><strong>Monitoramento de sinais vitais:</strong> aparelho de pressão arterial (esfigmomanômetro), estetoscópio e oxímetro de pulso para segurança clínica antes, durante e após a sessão.</div>
+            </li>
+            <li>
+              <span class="equip-icon">✓</span>
+              <div><strong>Materiais de cinesioterapia e equilíbrio:</strong> faixas elásticas de resistência progressiva, halteres, discos de propriocepção, bolas terapêuticas e tapete de apoio.</div>
+            </li>
+            <li>
+              <span class="equip-icon">✓</span>
+              <div><strong>Recursos terapêuticos portáteis (conforme avaliação):</strong> eletroterapia analgésica/funcional, liberação miofascial e recursos de termoterapia ou crioterapia quando indicados.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Two Core Practice Areas -->
+      <div class="grid-2">
+        <div class="service-card">
+          <img src="assets/photos/hero-atendimento-domiciliar.jpg" alt="Fisioterapia Ortopédica domiciliar particular" />
+          <div class="service-card-body">
+            <div class="eyebrow" style="margin-bottom: 8px;">Área de Atuação 01</div>
+            <h3 style="font-size: 32px; margin-bottom: 12px;">Fisioterapia Ortopédica</h3>
+            <p style="font-size: 14.5px; color: var(--clara-stone); margin: 0;">
+              Acompanhamento individualizado voltado à reabilitação musculoesquelética, pós-operatórios ortopédicos, manejo de dores articulares e retorno seguro às atividades de rotina.
+            </p>
+            <ul class="service-bullets">
+              <li>Reabilitação funcional baseada em avaliação clínica detalhada.</li>
+              <li>Recuperação progressiva de amplitude e qualidade dos movimentos.</li>
+              <li>Tratamento fisioterapêutico de condições musculoesqueléticas.</li>
+              <li>Acompanhamento individualizado e reavaliação contínua de metas.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <img src="assets/photos/fisioterapia-geriatrica.jpg" alt="Fisioterapia Geriátrica domiciliar com foco em mobilidade e autonomia" />
+          <div class="service-card-body">
+            <div class="eyebrow" style="margin-bottom: 8px;">Área de Atuação 02</div>
+            <h3 style="font-size: 32px; margin-bottom: 12px;">Fisioterapia Geriátrica</h3>
+            <p style="font-size: 14.5px; color: var(--clara-stone); margin: 0;">
+              Cuidado respeitoso e especializado focado em preservar a independência, a segurança ao caminhar e o bem-estar no dia a dia, no ambiente real em que o paciente vive.
+            </p>
+            <ul class="service-bullets">
+              <li>Promoção de mobilidade, força e autonomia nas atividades diárias.</li>
+              <li>Treinamento de equilíbrio, marcha e prevenção de quedas.</li>
+              <li>Manutenção da capacidade funcional com monitoramento de sinais vitais.</li>
+              <li>Cuidado atento à qualidade de vida durante o envelhecimento.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="ethics-banner">
+        <div>
+          <strong>Diretriz Ética &amp; Responsabilidade Clínica (COFFITO)</strong>
+          <p>
+            Toda a comunicação da marca — em apresentações, redes sociais, folders e mensagens — respeita rigorosamente o Código de Ética da Fisioterapia. <strong>Nunca</strong> prometemos resultados garantidos nem utilizamos expressões como <em>“cura definitiva”</em>, <em>“recuperação assegurada”</em> ou <em>“resultado imediato”</em>. Cada plano terapêutico é individualizado após avaliação presencial.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. Direção Fotográfica -->
+  <section id="fotografia" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">05 · Direção Fotográfica Editorial</div>
+        <h2 class="section-title">Luz natural, dignidade e verdade residencial</h2>
+        <p class="section-lead">
+          As imagens seguem estética editorial contemporânea — ambientes residenciais iluminados, paleta neutra coerente com a marca, vestimenta clínica discreta em off-white/oliva e pacientes retratados com naturalidade e autonomia.
+        </p>
+      </div>
+
+      <div class="photo-grid" style="margin-bottom: 32px;">
+        <div class="photo-item span-7">
+          <img src="assets/photos/hero-atendimento-domiciliar.jpg" alt="Sessão ortopédica em sala residencial iluminada" />
+          <div class="photo-meta">
+            <h4>Atendimento Ortopédico em Residência</h4>
+            <p>Luz natural difusa, maca portátil integrada à sala com naturalidade e foco técnico sereno.</p>
+          </div>
+        </div>
+        <div class="photo-item span-5">
+          <img src="assets/photos/retrato-clara.jpg" alt="Retrato editorial institucional de Clara" style="object-position: center 20%;" />
+          <div class="photo-meta">
+            <h4>Retrato Institucional</h4>
+            <p>Vestimenta minimalista em corte alfaiatado, expressão segura e acolhedora sem artifícios.</p>
+          </div>
+        </div>
+        <div class="photo-item span-6">
+          <img src="assets/photos/fisioterapia-geriatrica.jpg" alt="Treinamento de equilíbrio na fisioterapia geriátrica" />
+          <div class="photo-meta">
+            <h4>Envelhecimento Ativo &amp; Autonomia</h4>
+            <p>Idosos retratados em movimento real e confiante — sem estereótipos de fragilidade.</p>
+          </div>
+        </div>
+        <div class="photo-item span-6">
+          <img src="assets/photos/estrutura-equipamentos.jpg" alt="Equipamentos portáteis levados pela Clara" />
+          <div class="photo-meta">
+            <h4>Estrutura Portátil Completa</h4>
+            <p>Maca, esfigmomanômetro, estetoscópio, oxímetro e acessórios em composição limpa e higienizada.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="eyebrow" style="margin-bottom: 8px;">Iluminação &amp; Cor</div>
+          <h4 style="font-size: 22px; margin-bottom: 8px;">Luz natural da manhã</h4>
+          <p>Cortinas translúcidas, sombras suaves e temperatura de cor quente-neutra. Evitar flashes duros, luz azulada ou filtros artificiais saturados.</p>
+        </div>
+        <div class="card">
+          <div class="eyebrow" style="margin-bottom: 8px;">Vestimenta &amp; Postura</div>
+          <h4 style="font-size: 22px; margin-bottom: 8px;">Minimalismo impecável</h4>
+          <p>Túnica/jaleco estruturado em marfim, off-white ou verde oliva suave, sem estampas. Cabelo preso com discrição e acessórios mínimos.</p>
+        </div>
+        <div class="card">
+          <div class="eyebrow" style="margin-bottom: 8px;">O que evitar</div>
+          <h4 style="font-size: 22px; margin-bottom: 8px;">Zero banco de imagem clínico</h4>
+          <p>Nunca usar fundos brancos chapados, estética de hospital, sorrisos forçados para a câmera ou retratos que infantilizem pacientes idosos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. Tom de Voz & Assinatura -->
+  <section id="tom-de-voz" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">06 · Tom de Voz &amp; Assinatura da Marca</div>
+        <h2 class="section-title">Clareza acolhedora, com postura segura e discreta</h2>
+        <p class="section-lead">
+          A voz de Clara equilibra autoridade clínica e hospitalidade humana: explica com transparência, acolhe familiares com objetividade e jamais recorre a urgência comercial agressiva ou jargão hermético.
+        </p>
+      </div>
+
+      <div style="overflow-x: auto; margin-bottom: 52px;">
+        <table class="voice-table">
+          <thead>
+            <tr>
+              <th style="width: 22%;">Dimensão</th>
+              <th style="width: 39%;">Como a Clara comunica</th>
+              <th style="width: 39%;">O que a marca evita</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Estrutura domiciliar</strong></td>
+              <td class="voice-do">“Levo toda a estrutura clínica até a sua residência — maca portátil, aferição de pressão e sinais vitais e materiais de reabilitação higienizados.”</td>
+              <td class="voice-dont">“Não se preocupe, eu dou um jeitinho na sua cama ou sofá!”</td>
+            </tr>
+            <tr>
+              <td><strong>Ética &amp; resultados</strong></td>
+              <td class="voice-do">“Cada plano terapêutico é individualizado após avaliação, com foco em promover mobilidade, alívio funcional e maior segurança no dia a dia.”</td>
+              <td class="voice-dont">“Cura definitiva para suas dores e recuperação 100% garantida já nas primeiras sessões!”</td>
+            </tr>
+            <tr>
+              <td><strong>Cuidado geriátrico</strong></td>
+              <td class="voice-do">“Treinamento de equilíbrio e força voltado à preservação da autonomia e da qualidade de vida no ambiente em que você vive.”</td>
+              <td class="voice-dont">“Tratamento especial para vovôs e idosos frágeis que não conseguem mais sair de casa.”</td>
+            </tr>
+            <tr>
+              <td><strong>Agendamento</strong></td>
+              <td class="voice-do">“Será um prazer conversar sobre as necessidades do paciente e verificar a disponibilidade de horário para a avaliação inicial.”</td>
+              <td class="voice-dont">“Agende agora!! Últimas vagas com super desconto no pacote fechado!!”</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Brand Taglines -->
+      <div class="eyebrow" style="margin-bottom: 18px;">Sistema de Assinaturas da Marca</div>
+      <div class="grid-2">
+        <div class="tagline-card primary">
+          <span class="tagline-badge">Assinatura Principal Recomendada</span>
+          <p class="tagline-quote">“Cuidado especializado, no conforto do seu lar.”</p>
+          <p class="tagline-context">Uso institucional prioritário: capa da apresentação PDF, bio do Instagram, cartão digital e cabeçalho do folder de condomínios.</p>
+        </div>
+
+        <div class="tagline-card">
+          <span class="tagline-badge">Ortopedia &amp; Institucional</span>
+          <p class="tagline-quote">“Movimento, autonomia e qualidade de vida.”</p>
+          <p class="tagline-context">Ideal para rodapés editoriais, assinaturas de documentos, posts educativos sobre funcionalidade e fechamento de apresentações.</p>
+        </div>
+
+        <div class="tagline-card">
+          <span class="tagline-badge">Condomínios &amp; Comodidade</span>
+          <p class="tagline-quote">“Fisioterapia personalizada, onde você está.”</p>
+          <p class="tagline-context">Excelente para materiais direcionados a condomínios residenciais e comunicação sobre praticidade com estrutura portátil completa.</p>
+        </div>
+
+        <div class="tagline-card">
+          <span class="tagline-badge">Geriatria &amp; Famílias</span>
+          <p class="tagline-quote">“Cuidado individualizado em cada etapa da vida.”</p>
+          <p class="tagline-context">Indicada para conteúdos voltados a filhos e familiares que buscam fisioterapia geriátrica respeitosa e contínua.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07. As 8 Aplicações da Identidade Visual -->
+  <section id="aplicacoes" class="section section-sand">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-num">07 · Aplicações da Identidade Visual</div>
+        <h2 class="section-title">Todas as 8 entregas prontas para visualizar, usar e imprimir</h2>
+        <p class="section-lead">
+          Cada peça abaixo foi desenhada dentro do mesmo sistema cromático, tipográfico e editorial — pronta para apresentação à cliente, envio digital ou impressão em gráfica de alto padrão.
+        </p>
+      </div>
+
+      <div class="grid-4">
+        <div class="app-card">
+          <div>
+            <span class="app-num">APLICAÇÃO 01</span>
+            <h3>Logotipo &amp; Versão Reduzida</h3>
+            <p>7 arquivos vetoriais SVG prontos para digital e impressão: horizontal, vertical, negativo, monocromático, monograma e selo circular.</p>
+          </div>
+          <div class="app-links">
+            <a class="app-link-btn" href="#logotipo">Ver Galeria</a>
+            <a class="app-link-btn secondary" href="assets/logos/clara-logo-horizontal-dark.svg" download>Baixar SVG</a>
+          </div>
+        </div>
+
+        <div class="app-card">
+          <div>
+            <span class="app-num">APLICAÇÃO 02</span>
+            <h3>Cartão de Visita Digital</h3>
+            <p>Cartão interativo mobile-first com links diretos para WhatsApp, Instagram, bairros atendidos, estrutura levada pela Clara e botão Salvar Contato (.vcf).</p>
+          </div>
+          <div class="app-links">
+            <a class="app-link-btn" href="cartao-digital.html" target="_blank">Abrir Cartão</a>
+            <a class="app-link-btn secondary" href="clara-fisioterapia.vcf" download>vCard</a>
+          </div>
+        </div>
+
+        <div class="app-card">
+          <div>
+            <span class="app-num">APLICAÇÃO 03</span>
+            <h3>Perfil Profissional Instagram</h3>
+            <p>Mockup completo do perfil @clara.fisiodomiciliar: foto de perfil, bio estratégica, 5 capas de Destaques e planejamento visual do grid de 9 posts.</p>
+          </div>
+          <div class="app-links">
+            <a class="app-link-btn" href="instagram-kit.html#perfil" target="_blank">Ver Perfil</a>
+          </div>
+        </div>
+
+        <div class="app-card">
+          <div>
+            <span class="app-num">APLICAÇÃO 04</span>
+            <h3>Capas &amp; Templates de Posts</h3>
+            <p>Templates editoriais para Feed 4:5, Carrossel completo (estrutura que a Clara leva) e Stories 9:16, com download individual em PNG de alta resolução.</p>
+          </div>
+          <div class="app-links">
+            <a class="app-link-btn" href="instagram-kit.html#templates" target="_blank">Abrir Templates</a>
+          </div>
+        </div>
+
+        <div class="app-card">
+          <div>
+            <span class="app-num">APLICAÇÃO 05</span>
+            <h3>Folder para Condomínios</h3>
+            <p>Folder institucional trifold (frente e verso A4 paisagem) para portarias, síndicos e moradores de condomínios de alto padrão em São Paulo.</p>
+          </div>
+          <div class="app-links">
+            <a class="app-link-btn" href="folder-condominios.html" target="_blank">Visualizar</a>
+            <a class="app-link-btn secondary" href="assets/pdf/Clara-Folder-Condominios.pdf" target="_blank">PDF</a>
+          </div>
+        </div>
+
+        <div class="app-card">
+          <div>
+            <span class="app-num">APLICAÇÃO 06</span>
+            <h3>Apresentação Profissional PDF</h3>
+            <p>Deck editorial completo de 8 lâminas widescreen pronto para envio por WhatsApp e e-mail a pacientes, famílias e médicos parceiros.</p>
+          </div>
+          <div class="app-links">
+            <a class="app-link-btn" href="apresentacao.html" target="_blank">Visualizar</a>
+            <a class="app-link-btn secondary" href="assets/pdf/Clara-Apresentacao-Profissional.pdf" target="_blank">PDF</a>
+          </div>
+        </div>
+
+        <div class="app-card">
+          <div>
+            <span class="app-num">APLICAÇÃO 07</span>
+            <h3>WhatsApp Business &amp; Assinatura</h3>
+            <p>Perfil comercial completo, mensagem de saudação e ausência, assinatura de texto refinada copiável em 1 clique, catálogo de serviços e cartão visual.</p>
+          </div>
+          <div class="app-links">
+            <a class="app-link-btn" href="whatsapp-kit.html" target="_blank">Abrir Kit</a>
+          </div>
+        </div>
+
+        <div class="app-card">
+          <div>
+            <span class="app-num">APLICAÇÃO 08</span>
+            <h3>Papel Timbrado &amp; Documentos</h3>
+            <p>Conjunto A4 pronto para impressão e edição: Papel Timbrado oficial, Plano Terapêutico / Evolução Clínica e Recibo de Atendimento Particular.</p>
+          </div>
+          <div class="app-links">
+            <a class="app-link-btn" href="papelaria.html" target="_blank">Visualizar</a>
+            <a class="app-link-btn secondary" href="assets/pdf/Clara-Papelaria-Documentos.pdf" target="_blank">PDF</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <img src="assets/logos/clara-logo-horizontal-light.svg" alt="CLARA | FISIOTERAPIA DOMICILIAR" />
+        <p style="margin: 12px 0 0; font-size: 13px; color: rgba(247, 244, 239, 0.65);">
+          Cuidado especializado, no conforto do seu lar. · São Paulo, SP
+        </p>
+      </div>
+      <div style="text-align: right; font-size: 12.5px; color: rgba(247, 244, 239, 0.65);">
+        <div>Manual de Identidade Visual &amp; Aplicações</div>
+        <div style="margin-top: 4px; color: var(--clara-champagne-light);">Ortopedia · Geriatria · Estrutura Domiciliar Completa</div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    function copyHex(hex, name) {
+      navigator.clipboard.writeText(hex).then(() => {
+        const toast = document.getElementById('toast');
+        toast.textContent = `${name} (${hex}) copiado`;
+        toast.classList.add('show');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      });
+    }
+  </script>
+</body>
+</html>
