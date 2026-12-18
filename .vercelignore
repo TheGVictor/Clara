@@ -1,0 +1,5 @@
+telegram-bot/
+.env
+.env.*
+README.md
+.DS_Store
