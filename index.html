@@ -4,18 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CLARA | Fisioterapia Domiciliar Particular em São Paulo</title>
-  <meta name="description" content="Fisioterapia Ortopédica e Geriátrica domiciliar particular em São Paulo (Jardins, Moema, Morumbi, Higienópolis e Vila Nova Conceição). Toda a estrutura clínica é levada até a sua residência: maca portátil, aferição de pressão arterial, oxímetro e materiais higienizados." />
+  <meta name="description" content="Fisioterapia ortopédica e geriátrica particular realizada em domicílio em São Paulo (Jardins, Moema, Morumbi, Higienópolis e Vila Nova Conceição). Atendimento individual conduzido pessoalmente por Clara, com os materiais necessários levados até a residência." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:title" content="CLARA | Fisioterapia Domiciliar Particular em São Paulo" />
-  <meta property="og:description" content="Cuidado especializado, no conforto do seu lar. Fisioterapia Ortopédica e Geriátrica particular com toda a estrutura clínica levada até você." />
+  <meta property="og:description" content="Fisioterapia ortopédica e geriátrica particular realizada pessoalmente na residência do paciente em São Paulo." />
   <meta property="og:image" content="assets/photos/hero-atendimento-domiciliar.jpg" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "MedicalBusiness",
     "name": "CLARA | Fisioterapia Domiciliar",
-    "description": "Atendimento domiciliar particular de Fisioterapia Ortopédica e Geriátrica em São Paulo, levando maca portátil, monitoramento de sinais vitais e equipamentos higienizados até a residência do paciente.",
+    "description": "Atendimento domiciliar particular de fisioterapia ortopédica e geriátrica em São Paulo, com maca portátil, aferição de sinais vitais quando indicado e materiais higienizados levados à residência.",
     "medicalSpecialty": ["Orthopedic", "Geriatric", "Physiotherapy"],
     "areaServed": [
       "Jardins, São Paulo",
@@ -35,1005 +35,180 @@
   <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/styles/tokens.css" />
+  <link rel="stylesheet" href="assets/styles/site.css" />
   <style>
-    html, body {
-      overflow-x: clip;
-      max-width: 100%;
-    }
-    .hero-grid > *,
-    .equip-layout > *,
-    .spec-grid > *,
-    .about-grid > *,
-    .contact-grid > *,
-    .footer-top > * {
-      min-width: 0;
-    }
-
-    /* Header */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(247, 244, 239, 0.93);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--clara-border);
-    }
-    .header-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 16px 32px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-    .brand-link {
-      display: inline-flex;
-      align-items: center;
-      text-decoration: none;
-      flex-shrink: 0;
-    }
-    .brand-link img {
-      height: 36px;
-      width: auto;
-      display: block;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      flex-wrap: nowrap;
-    }
-    .nav-links a {
-      font-size: 11.5px;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      color: var(--clara-stone);
-      text-decoration: none;
-      white-space: nowrap;
-      transition: color 0.25s var(--ease-luxury);
-    }
-    .nav-links a:hover {
-      color: var(--clara-olive-deep);
-    }
-    .nav-cta {
-      padding: 10px 20px;
-      border-radius: var(--radius-pill);
-      background: var(--clara-olive-deep);
-      color: var(--clara-ivory) !important;
-      font-weight: 500;
-      transition: background 0.25s var(--ease-luxury) !important;
-    }
-    .nav-cta:hover {
-      background: var(--clara-olive-dark);
-    }
-    .menu-toggle {
-      display: none;
-      background: transparent;
-      border: 1px solid var(--clara-border-strong);
-      border-radius: 10px;
-      padding: 8px 12px;
-      color: var(--clara-olive-deep);
-      font-family: var(--font-sans);
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-    .mobile-drawer {
-      display: none;
-      flex-direction: column;
-      gap: 14px;
-      padding: 18px 24px 26px;
+    /* Home-specific balanced proportions */
+    .hero-home {
+      padding: 68px 0 80px;
       background: var(--clara-offwhite);
-      border-top: 1px solid var(--clara-border);
-    }
-    .mobile-drawer.open {
-      display: flex;
-    }
-    .mobile-drawer a {
-      font-size: 12px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--clara-graphite);
-      text-decoration: none;
-      padding: 6px 0;
-    }
-
-    /* Layout Helpers */
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 32px;
-    }
-    .section {
-      padding: 100px 0;
-      border-bottom: 1px solid var(--clara-border);
-    }
-    .section-offwhite { background: var(--clara-offwhite); }
-    .section-sand { background: #EFE9DF; }
-    .section-olive {
-      background: var(--clara-olive-deep);
-      color: var(--clara-ivory);
-      border-bottom: 0;
-    }
-    .section-head {
-      max-width: 720px;
-      margin-bottom: 52px;
-    }
-    .section-kicker {
-      font-size: 11px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: #78603B;
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-      font-weight: 600;
-    }
-    .section-kicker::after {
-      content: "";
-      width: 34px;
-      height: 1px;
-      background: var(--clara-champagne);
-      opacity: 0.7;
-    }
-    .section-olive .section-kicker {
-      color: var(--clara-champagne-light);
-    }
-    .section-olive .section-kicker::after {
-      background: var(--clara-champagne-light);
-    }
-    .section-title {
-      font-size: clamp(34px, 4.1vw, 52px);
-      font-weight: 600;
-      line-height: 1.1;
-      color: var(--clara-heading);
-      margin-bottom: 18px;
-    }
-    .section-olive .section-title {
-      color: #FFFFFF;
-    }
-    .section-lead {
-      font-size: 16px;
-      line-height: 1.78;
-      color: var(--clara-stone);
-      margin: 0;
-    }
-    .section-olive .section-lead {
-      color: rgba(253, 251, 247, 0.90);
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 14px 26px;
-      border-radius: var(--radius-pill);
-      font-family: var(--font-sans);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.28s var(--ease-luxury);
-    }
-    .btn-primary {
-      background: var(--clara-olive-deep);
-      color: var(--clara-ivory);
-      box-shadow: 0 12px 28px rgba(52, 68, 55, 0.18);
-    }
-    .btn-primary:hover {
-      background: var(--clara-olive-dark);
-      transform: translateY(-1px);
-    }
-    .btn-outline {
-      background: transparent;
-      color: var(--clara-olive-deep);
-      border-color: var(--clara-border-strong);
-    }
-    .btn-outline:hover {
-      background: var(--clara-offwhite);
-      border-color: var(--clara-olive-deep);
-    }
-    .btn-light {
-      background: var(--clara-ivory);
-      color: var(--clara-olive-deep);
-    }
-    .btn-light:hover {
-      background: #FFFFFF;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 76px 0 92px;
-      background: linear-gradient(180deg, #FDFBF7 0%, #F7F4EF 100%);
       border-bottom: 1px solid var(--clara-border);
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.02fr 1.15fr;
-      gap: 64px;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 56px;
       align-items: center;
-    }
-    .hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 11px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--clara-sage);
-      margin-bottom: 22px;
-      font-weight: 500;
-    }
-    .hero-pill::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--clara-champagne);
     }
     .hero-title {
-      font-size: clamp(36px, 5.1vw, 66px);
+      font-size: clamp(38px, 4.6vw, 58px);
       font-weight: 600;
-      line-height: 1.06;
+      line-height: 1.07;
       color: var(--clara-heading);
-      margin-bottom: 22px;
-      overflow-wrap: break-word;
-    }
-    .hero-title em {
-      font-style: italic;
-      font-weight: 500;
-      color: var(--clara-olive-deep);
+      margin: 0 0 20px;
     }
     .hero-text {
-      font-size: 16.5px;
-      line-height: 1.8;
-      color: var(--clara-stone);
-      margin: 0 0 32px;
-      max-width: 530px;
-    }
-    .hero-cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 36px;
-    }
-    .hero-trust {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      padding-top: 24px;
-      border-top: 1px solid var(--clara-border);
-    }
-    .hero-trust div strong {
-      display: block;
-      font-size: 10px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #78603B;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-    .hero-trust div span {
-      font-size: 13px;
-      color: var(--clara-graphite);
-      line-height: 1.45;
-      display: block;
-    }
-    .hero-media {
-      position: relative;
-    }
-    .hero-photo {
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-card);
-      border: 1px solid rgba(184, 155, 106, 0.25);
-    }
-    .hero-photo img {
-      width: 100%;
-      display: block;
-      aspect-ratio: 16 / 10.5;
-      object-fit: cover;
-    }
-    .hero-badge-card {
-      position: relative;
-      margin: -46px 24px 0 auto;
-      max-width: 390px;
-      background: rgba(253, 251, 247, 0.96);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(184, 155, 106, 0.32);
-      border-radius: var(--radius-md);
-      padding: 20px 24px;
-      box-shadow: var(--shadow-subtle);
-    }
-    .hero-badge-card strong {
-      display: block;
-      font-size: 10.5px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--clara-olive-deep);
-      margin-bottom: 6px;
-    }
-    .hero-badge-card p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--clara-stone);
-      line-height: 1.6;
-    }
-
-    /* Trust Strip */
-    .trust-strip {
-      background: var(--clara-offwhite);
-      border-bottom: 1px solid var(--clara-border);
-      padding: 46px 0;
-    }
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 28px;
-    }
-    .trust-item {
-      padding-left: 18px;
-      border-left: 1px solid rgba(184, 155, 106, 0.55);
-    }
-    .trust-item h3 {
-      font-size: 23px;
-      font-weight: 600;
-      margin: 0 0 6px;
-      color: var(--clara-heading);
-    }
-    .trust-item p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--clara-stone);
-      line-height: 1.6;
-    }
-
-    /* Equipment Section (Dark Olive Signature Block) */
-    .equip-layout {
-      display: grid;
-      grid-template-columns: 1.02fr 1fr;
-      gap: 60px;
-      align-items: center;
-    }
-    .equip-photo {
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      border: 1px solid rgba(212, 191, 153, 0.3);
-      box-shadow: var(--shadow-deep);
-    }
-    .equip-photo img {
-      width: 100%;
-      display: block;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-    }
-    .equip-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-top: 28px;
-    }
-    .equip-card {
-      background: rgba(253, 251, 247, 0.08);
-      border: 1px solid rgba(226, 207, 168, 0.28);
-      border-radius: var(--radius-md);
-      padding: 20px 22px;
-    }
-    .equip-card h4 {
-      font-size: 21px;
-      font-weight: 600;
-      color: #FFFFFF;
-      margin: 0 0 6px;
-    }
-    .equip-card p {
-      margin: 0;
-      font-size: 13.8px;
-      color: rgba(253, 251, 247, 0.88);
-      line-height: 1.62;
-    }
-    .equip-note {
-      margin-top: 20px;
-      padding: 16px 20px;
-      border-radius: var(--radius-sm);
-      background: rgba(212, 191, 153, 0.11);
-      border-left: 2px solid var(--clara-champagne-light);
-      font-size: 13.5px;
-      color: rgba(247, 244, 239, 0.9);
-    }
-
-    /* Specialties */
-    .spec-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
-    }
-    .spec-card {
-      background: var(--clara-offwhite);
-      border: 1px solid var(--clara-border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-subtle);
-      display: flex;
-      flex-direction: column;
-    }
-    .spec-card img {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      display: block;
-    }
-    .spec-card-body {
-      padding: 36px 38px 40px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .spec-card h3 {
-      font-size: 34px;
-      font-weight: 600;
-      color: var(--clara-heading);
-      margin: 8px 0 12px;
-    }
-    .spec-card p {
-      color: var(--clara-stone);
-      font-size: 15px;
+      font-size: 17px;
       line-height: 1.75;
-      margin: 0 0 22px;
-    }
-    .spec-list {
-      list-style: none;
-      padding: 0;
+      color: var(--clara-stone);
       margin: 0 0 28px;
-      display: grid;
-      gap: 11px;
+      max-width: 52ch;
     }
-    .spec-list li {
-      position: relative;
-      padding-left: 20px;
-      font-size: 14.5px;
-      color: var(--clara-graphite);
-      line-height: 1.55;
-    }
-    .spec-list li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 10px;
-      width: 9px;
-      height: 1px;
-      background: var(--clara-champagne);
-    }
-    .ethics-note {
-      margin-top: 32px;
-      padding: 22px 28px;
-      border-radius: var(--radius-md);
-      background: var(--clara-sage-mist);
-      border-left: 3px solid var(--clara-olive-deep);
-      font-size: 14px;
-      color: var(--clara-graphite);
-      line-height: 1.7;
-    }
-
-    /* About Clara */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 0.88fr 1.12fr;
-      gap: 64px;
-      align-items: center;
-    }
-    .about-portrait {
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      border: 1px solid rgba(184, 155, 106, 0.3);
-      box-shadow: var(--shadow-card);
-    }
-    .about-portrait img {
-      width: 100%;
-      display: block;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      object-position: center 18%;
-    }
-    .about-quote {
-      font-family: var(--font-serif);
-      font-size: 28px;
-      font-style: italic;
-      color: var(--clara-olive-deep);
-      line-height: 1.3;
-      padding-left: 22px;
-      border-left: 2px solid var(--clara-champagne);
-      margin: 26px 0;
-    }
-    .about-credentials {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin: 24px 0 30px;
+      margin-bottom: 18px;
     }
-    .cred-chip {
-      padding: 8px 16px;
-      border-radius: var(--radius-pill);
-      background: var(--clara-ivory);
-      border: 1px solid var(--clara-border);
-      font-size: 12.5px;
-      color: var(--clara-olive-deep);
-    }
-
-    /* Steps */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-    }
-    .step-card {
-      background: var(--clara-offwhite);
-      border: 1px solid var(--clara-border);
-      border-radius: var(--radius-md);
-      padding: 32px 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-      box-shadow: var(--shadow-subtle);
-    }
-    .step-num {
-      font-family: var(--font-serif);
-      font-size: 36px;
-      font-style: italic;
-      color: var(--clara-champagne);
-      line-height: 1;
-    }
-    .step-card h3 {
-      font-size: 24px;
-      font-weight: 600;
-      color: var(--clara-heading);
-      margin: 10px 0 8px;
-    }
-    .step-card p {
+    .hero-next-step {
+      font-size: 13.8px;
+      color: var(--clara-stone);
+      line-height: 1.6;
       margin: 0;
-      font-size: 14px;
-      color: var(--clara-stone);
-      line-height: 1.65;
+      max-width: 48ch;
     }
 
-    /* Regions */
-    .regions-grid {
+    /* Conheça Clara */
+    .about-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 18px;
-      margin-bottom: 36px;
-    }
-    .region-tile {
-      background: var(--clara-offwhite);
-      border: 1px solid rgba(184, 155, 106, 0.38);
-      border-radius: var(--radius-md);
-      padding: 28px 18px;
-      text-align: center;
-      box-shadow: var(--shadow-subtle);
-      transition: transform 0.25s var(--ease-luxury), box-shadow 0.25s var(--ease-luxury), border-color 0.25s;
-    }
-    .region-tile:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-card);
-      border-color: var(--clara-olive-deep);
-    }
-    .region-tile span {
-      display: block;
-      font-size: 10px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: #78603B;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-    .region-tile strong {
-      font-family: var(--font-serif);
-      font-size: 25px;
-      font-weight: 600;
-      color: var(--clara-heading);
-    }
-    .condo-benefits {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-    .condo-card {
-      background: var(--clara-offwhite);
-      border: 1px solid var(--clara-border);
-      border-radius: var(--radius-md);
-      padding: 26px 28px;
-    }
-    .condo-card h4 {
-      font-size: 23px;
-      font-weight: 600;
-      color: var(--clara-heading);
-      margin: 0 0 8px;
-    }
-    .condo-card p {
-      margin: 0;
-      font-size: 14px;
-      color: var(--clara-stone);
-      line-height: 1.65;
-    }
-
-    /* FAQ Accordion */
-    .faq-list {
-      max-width: 880px;
-      display: grid;
-      gap: 14px;
-    }
-    .faq-item {
-      background: var(--clara-offwhite);
-      border: 1px solid var(--clara-border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      transition: border-color 0.25s;
-    }
-    .faq-item[open] {
-      border-color: rgba(184, 155, 106, 0.65);
-    }
-    .faq-item summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 22px 28px;
-      font-family: var(--font-serif);
-      font-size: 23px;
-      font-weight: 600;
-      color: var(--clara-heading);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-plus {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 1px solid rgba(184, 155, 106, 0.55);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-sans);
-      font-size: 16px;
-      color: var(--clara-olive-deep);
-      flex-shrink: 0;
-      transition: transform 0.25s;
-    }
-    .faq-item[open] .faq-plus {
-      transform: rotate(45deg);
-      background: var(--clara-olive-deep);
-      color: var(--clara-ivory);
-      border-color: var(--clara-olive-deep);
-    }
-    .faq-answer {
-      padding: 0 28px 24px;
-      font-size: 14.8px;
-      color: var(--clara-stone);
-      line-height: 1.75;
-    }
-
-    /* Contact / Booking Form */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 0.92fr 1.08fr;
-      gap: 56px;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 60px;
       align-items: start;
     }
-    .contact-info-list {
-      display: grid;
-      gap: 18px;
-      margin: 28px 0 32px;
+    .about-portrait img {
+      aspect-ratio: 4 / 5;
+      object-position: center 18%;
     }
-    .contact-info-item {
-      padding: 18px 22px;
-      border-radius: var(--radius-md);
-      background: var(--clara-offwhite);
-      border: 1px solid var(--clara-border);
-    }
-    .contact-info-item span {
-      display: block;
-      font-size: 10.5px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #78603B;
-      margin-bottom: 4px;
-      font-weight: 600;
+    .about-prose p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--clara-stone);
+      margin: 0 0 16px;
+      max-width: 60ch;
     }
 
-    /* Interactive Session Simulator (Quiet Luxury Tabs) */
-    .sim-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+    /* Especialidades (clean editorial columns, no heavy nested cards) */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+    .spec-col img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
       margin-bottom: 24px;
     }
-    .sim-tab {
-      font-family: var(--font-sans);
-      font-size: 12.5px;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      padding: 11px 22px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--clara-border-strong);
-      background: var(--clara-offwhite);
-      color: var(--clara-olive-deep);
-      cursor: pointer;
-      transition: all 0.22s var(--ease-luxury);
-    }
-    .sim-tab:hover {
-      border-color: var(--clara-olive-deep);
-    }
-    .sim-tab[aria-pressed="true"] {
-      background: var(--clara-olive-deep);
-      color: var(--clara-ivory);
-      border-color: var(--clara-olive-deep);
-      box-shadow: 0 8px 20px rgba(52, 68, 55, 0.16);
-    }
-    .sim-panel {
-      background: var(--clara-offwhite);
-      border: 1px solid rgba(184, 155, 106, 0.35);
-      border-radius: var(--radius-lg);
-      padding: 36px 40px;
-      box-shadow: var(--shadow-card);
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 40px;
-      align-items: start;
-    }
-    .sim-panel h3 {
+    .spec-col h3 {
       font-size: 32px;
       font-weight: 600;
       color: var(--clara-heading);
       margin: 0 0 10px;
     }
-    .sim-panel p {
-      margin: 0;
-      font-size: 15px;
-      color: var(--clara-stone);
-      line-height: 1.75;
-    }
-    .sim-specs {
-      display: grid;
-      gap: 16px;
-    }
-    .sim-spec-item {
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--clara-border);
-    }
-    .sim-spec-item:last-child {
-      border-bottom: 0;
-      padding-bottom: 0;
-    }
-    .sim-spec-item strong {
-      display: block;
-      font-size: 10.5px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #78603B;
-      margin-bottom: 4px;
-    }
-    .sim-spec-item span {
-      display: block;
-      font-size: 14.2px;
-      color: var(--clara-graphite);
-      line-height: 1.6;
-    }
-    @media (max-width: 900px) {
-      .sim-panel {
-        grid-template-columns: 1fr;
-        padding: 26px 22px;
-        gap: 24px;
-      }
-    }
-    .contact-info-item strong {
+    .spec-col > p {
       font-size: 15.5px;
-      color: var(--clara-graphite);
-      font-weight: 500;
-    }
-    .booking-card {
-      background: var(--clara-offwhite);
-      border: 1px solid rgba(184, 155, 106, 0.35);
-      border-radius: var(--radius-lg);
-      padding: 40px;
-      box-shadow: var(--shadow-card);
-    }
-    .booking-card h3 {
-      font-size: 30px;
-      font-weight: 600;
-      color: var(--clara-heading);
-      margin: 0 0 8px;
-    }
-    .booking-card > p {
-      font-size: 14px;
+      line-height: 1.72;
       color: var(--clara-stone);
-      margin: 0 0 26px;
-    }
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    .form-field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .form-field.full {
-      grid-column: span 2;
-    }
-    .form-field label {
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--clara-sage);
-      font-weight: 500;
-    }
-    .form-field input,
-    .form-field select,
-    .form-field textarea {
-      font-family: var(--font-sans);
-      font-size: 14.5px;
-      color: var(--clara-graphite);
-      background: var(--clara-ivory);
-      border: 1px solid var(--clara-border-strong);
-      border-radius: 10px;
-      padding: 12px 14px;
-      outline: none;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .form-field input:focus,
-    .form-field select:focus,
-    .form-field textarea:focus {
-      border-color: var(--clara-olive-deep);
-      background: #FFFFFF;
-    }
-    .form-field textarea {
-      min-height: 92px;
-      resize: vertical;
+      margin: 0 0 20px;
     }
 
-    /* Footer */
-    .site-footer {
-      background: var(--clara-olive-dark);
-      color: rgba(247, 244, 239, 0.78);
-      padding: 68px 0 42px;
-    }
-    .footer-top {
+    /* Como Funciona (4 clean top-ruled columns, zero card boxes) */
+    .steps-row {
       display: grid;
-      grid-template-columns: 1.3fr 1fr 1fr 1fr;
-      gap: 36px;
-      padding-bottom: 42px;
-      border-bottom: 1px solid rgba(212, 191, 153, 0.2);
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      margin-bottom: 36px;
     }
-    .footer-top img {
-      height: 42px;
-      width: auto;
-      margin-bottom: 14px;
+    .step-col {
+      padding-top: 20px;
+      border-top: 1.5px solid var(--clara-olive-deep);
     }
-    .footer-col h4 {
-      font-family: var(--font-sans);
-      font-size: 11px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--clara-champagne-light);
-      margin: 0 0 14px;
+    .step-col h3 {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--clara-heading);
+      margin: 0 0 10px;
     }
-    .footer-col ul {
-      list-style: none;
-      padding: 0;
+    .step-col p {
+      font-size: 14.8px;
+      line-height: 1.68;
+      color: var(--clara-stone);
       margin: 0;
-      display: grid;
-      gap: 9px;
-      font-size: 13.5px;
     }
-    .footer-col a {
-      color: rgba(247, 244, 239, 0.78);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .footer-col a:hover {
-      color: var(--clara-champagne-light);
-    }
-    .footer-bottom {
-      padding-top: 26px;
+    .commercial-note {
+      padding-top: 24px;
+      border-top: 1px solid var(--clara-border);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 16px;
-      font-size: 12px;
-      color: rgba(247, 244, 239, 0.58);
+      gap: 20px;
     }
-    .footer-bottom a {
-      color: var(--clara-champagne-light);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(212, 191, 153, 0.4);
-    }
-
-    /* Floating Discreet WhatsApp Button */
-    .wa-float {
-      position: fixed;
-      right: 24px;
-      bottom: 24px;
-      z-index: 90;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 20px;
-      border-radius: var(--radius-pill);
-      background: var(--clara-olive-deep);
-      color: var(--clara-ivory);
-      border: 1px solid rgba(212, 191, 153, 0.45);
-      box-shadow: 0 14px 36px rgba(38, 51, 41, 0.28);
-      text-decoration: none;
-      font-size: 12px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      font-weight: 500;
-      transition: transform 0.25s var(--ease-luxury), background 0.25s;
-    }
-    .wa-float:hover {
-      background: var(--clara-olive-dark);
-      transform: translateY(-2px);
+    .commercial-note p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--clara-graphite);
+      line-height: 1.7;
+      max-width: 68ch;
     }
 
-    /* Responsive */
-    @media (max-width: 1024px) {
-      .nav-links { display: none; }
-      .menu-toggle { display: inline-flex; }
+    /* Regiões (clean horizontal list, no box grid) */
+    .regions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 32px;
+      padding: 24px 0;
+      border-top: 1px solid var(--clara-border);
+      border-bottom: 1px solid var(--clara-border);
+      margin-bottom: 28px;
+    }
+    .regions-bar span {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--clara-heading);
+    }
+    .regions-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+    }
+    .regions-meta p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--clara-stone);
+      line-height: 1.72;
+    }
+
+    @media (max-width: 980px) {
       .hero-grid,
-      .equip-layout,
-      .spec-grid,
       .about-grid,
-      .contact-grid,
-      .footer-top {
+      .spec-grid,
+      .regions-meta {
         grid-template-columns: 1fr;
-        gap: 38px;
+        gap: 36px;
       }
-      .trust-grid,
-      .steps-grid,
-      .regions-grid,
-      .condo-benefits {
+      .steps-row {
         grid-template-columns: 1fr 1fr;
       }
     }
     @media (max-width: 680px) {
-      .container, .header-inner { padding-left: 20px; padding-right: 20px; }
-      .brand-link img { height: 28px; }
-      .section { padding: 68px 0; }
-      .hero { padding: 44px 0 64px; }
-      .hero-pill { letter-spacing: 0.14em; font-size: 10px; flex-wrap: wrap; }
-      .hero-title { font-size: 36px; }
-      .hero-trust,
-      .trust-grid,
-      .equip-grid,
-      .steps-grid,
-      .regions-grid,
-      .condo-benefits,
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-      .form-field.full { grid-column: span 1; }
-      .hero-badge-card { margin: -24px 10px 0 10px; max-width: none; }
-      .booking-card { padding: 24px 20px; }
-      .spec-card-body { padding: 26px 22px 30px; }
-      .faq-item summary { font-size: 20px; padding: 18px 20px; }
-      .faq-answer { padding: 0 20px 20px; }
-      .wa-float span { display: none; }
-      .wa-float { padding: 14px; border-radius: 50%; right: 16px; bottom: 16px; }
+      .hero-home { padding: 40px 0 56px; }
+      .steps-row { grid-template-columns: 1fr; gap: 24px; }
+      .regions-bar span { font-size: 24px; }
     }
   </style>
 </head>
@@ -1047,13 +222,13 @@
       </a>
 
       <nav class="nav-links" aria-label="Menu principal">
-        <a href="estrutura.html">Estrutura</a>
-        <a href="ortopedia.html">Ortopedia</a>
-        <a href="geriatria.html">Geriatria</a>
-        <a href="para-medicos.html">Médicos &amp; Condomínios</a>
+        <a href="#sobre">Sobre Clara</a>
+        <a href="#especialidades">Especialidades</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#estrutura">Estrutura</a>
         <a href="#regioes">Regiões</a>
         <a href="#duvidas">Dúvidas</a>
-        <a href="#contato" class="nav-cta">Agendar Avaliação</a>
+        <a href="#contato" class="nav-cta">Falar no WhatsApp</a>
       </nav>
 
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMenu(this)">
@@ -1062,486 +237,368 @@
     </div>
 
     <nav id="mobileDrawer" class="mobile-drawer" aria-label="Menu móvel">
-      <a href="estrutura.html" onclick="closeMenu()">Estrutura Completa</a>
-      <a href="ortopedia.html" onclick="closeMenu()">Fisioterapia Ortopédica</a>
-      <a href="geriatria.html" onclick="closeMenu()">Fisioterapia Geriátrica</a>
-      <a href="para-medicos.html" onclick="closeMenu()">Médicos &amp; Condomínios</a>
-      <a href="#regioes" onclick="closeMenu()">Regiões Atendidas</a>
-      <a href="#duvidas" onclick="closeMenu()">Perguntas Frequentes</a>
-      <a href="#contato" onclick="closeMenu()" style="color: var(--clara-olive-deep); font-weight: 600;">Agendar Avaliação →</a>
+      <a href="#sobre" onclick="closeMenu()">Sobre Clara</a>
+      <a href="#especialidades" onclick="closeMenu()">Especialidades</a>
+      <a href="#como-funciona" onclick="closeMenu()">Como funciona</a>
+      <a href="#estrutura" onclick="closeMenu()">Estrutura domiciliar</a>
+      <a href="#regioes" onclick="closeMenu()">Regiões atendidas</a>
+      <a href="#duvidas" onclick="closeMenu()">Perguntas frequentes</a>
+      <a href="#contato" onclick="closeMenu()" style="font-weight: 600; color: var(--clara-olive-deep);">Falar no WhatsApp</a>
     </nav>
   </header>
 
-  <!-- Hero -->
-  <section id="inicio" class="hero">
+  <!-- 01 — APRESENTAÇÃO -->
+  <section id="inicio" class="hero-home">
     <div class="container">
       <div class="hero-grid">
         <div>
-          <div class="hero-pill">Atendimento Particular em Domicílio · São Paulo</div>
-          <h1 class="hero-title">
-            Cuidado especializado, <em>no conforto do seu lar.</em>
-          </h1>
+          <span class="section-label">Fisioterapia Domiciliar Particular · São Paulo</span>
+          <h1 class="hero-title">Cuidado especializado, no conforto do seu lar.</h1>
           <p class="hero-text">
-            Fisioterapia Ortopédica e Geriátrica particular conduzida na privacidade residencial. Nossa equipe transporta <strong>infraestrutura clínica completa</strong> — maca portátil ergonômica, aferição de pressão arterial, oxímetro de pulso e materiais higienizados sob protocolo — aliando rigor técnico, discrição e acompanhamento individualizado.
+            Atendimento individual de fisioterapia ortopédica e geriátrica realizado pessoalmente na residência do paciente, com maca portátil e os materiais necessários levados para cada sessão.
           </p>
-          <div class="hero-cta-row">
-            <a href="#contato" class="btn btn-primary">Solicitar Avaliação Inicial</a>
-            <a href="#estrutura" class="btn btn-outline">Conhecer a Estrutura Clínica</a>
+          <div class="hero-actions">
+            <a
+              class="btn btn-primary"
+              data-wa-message="Olá, Clara! Gostaria de conversar sobre atendimento de fisioterapia domiciliar."
+              href="https://wa.me/5511999990000"
+              target="_blank"
+              rel="noopener"
+            >
+              Conversar pelo WhatsApp
+            </a>
+            <a href="#como-funciona" class="btn btn-outline">Como funciona</a>
           </div>
-
-          <div class="hero-trust">
-            <div>
-              <strong>Infraestrutura Inclusa</strong>
-              <span>Maca portátil, monitoramento vital e materiais clínicos</span>
-            </div>
-            <div>
-              <strong>Especialidades</strong>
-              <span>Fisioterapia Ortopédica &amp; Geriátrica</span>
-            </div>
-            <div>
-              <strong>Atuação em São Paulo</strong>
-              <span>Jardins, Moema, Morumbi, Higienópolis e VNC</span>
-            </div>
-          </div>
+          <p class="hero-next-step">
+            Você envia uma mensagem contando brevemente a necessidade e o bairro. Conversamos sobre a rotina do paciente, verificamos disponibilidade e combinamos a avaliação em casa.
+          </p>
         </div>
 
-        <div class="hero-media">
-          <div class="hero-photo">
-            <img src="assets/photos/hero-atendimento-domiciliar.jpg" alt="Atendimento domiciliar particular de fisioterapia em residência de alto padrão em São Paulo" />
-          </div>
-          <div class="hero-badge-card">
-            <strong>Infraestrutura Clínica em Domicílio</strong>
-            <p>O atendimento dispensa qualquer aquisição ou preparo de equipamentos pela família: toda a estrutura clínica chega higienizada a cada sessão.</p>
-          </div>
+        <div class="framed-photo">
+          <img
+            src="assets/photos/hero-atendimento-domiciliar.jpg"
+            alt="Sessão particular de fisioterapia domiciliar em residência iluminada em São Paulo"
+            style="aspect-ratio: 16 / 11;"
+          />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Trust Strip -->
-  <section class="trust-strip" aria-label="Pilares do atendimento">
+  <!-- 02 — CONHEÇA CLARA -->
+  <section id="sobre" class="section">
     <div class="container">
-      <div class="trust-grid">
-        <div class="trust-item">
-          <h3>Atendimento Exclusivo</h3>
-          <p>Dedicação integral durante toda a sessão, com plano terapêutico individualizado e sem protocolos padronizados.</p>
-        </div>
-        <div class="trust-item">
-          <h3>Comodidade Residencial</h3>
-          <p>Eliminação de deslocamentos e tempos de espera, preservando o conforto físico em quadros álgicos e pós-operatórios.</p>
-        </div>
-        <div class="trust-item">
-          <h3>Monitoramento Clínico</h3>
-          <p>Controle sistemático de parâmetros vitais, avaliação cinesiológico-funcional criteriosa e biossegurança rigorosa.</p>
-        </div>
-        <div class="trust-item">
-          <h3>Integração Médica</h3>
-          <p>Pontualidade em condomínios residenciais e comunicação técnica objetiva com médicos assistentes e familiares.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Estrutura Clínica Completa -->
-  <section id="estrutura" class="section section-olive">
-    <div class="container">
-      <div class="equip-layout">
-        <div class="equip-photo">
-          <img src="assets/photos/estrutura-equipamentos.jpg" alt="Maca portátil ergonômica, aparelho de pressão arterial, estetoscópio, oxímetro e materiais clínicos portáteis higienizados" />
+      <div class="about-grid">
+        <div class="framed-photo about-portrait">
+          <img src="assets/photos/retrato-clara.jpg" alt="Clara — Fisioterapeuta responsável pelos atendimentos domiciliares" />
         </div>
 
-        <div>
-          <div class="section-kicker">Infraestrutura Domiciliar</div>
-          <h2 class="section-title">Estrutura clínica completa levada à residência</h2>
-          <p class="section-lead">
-            O padrão técnico do atendimento domiciliar não exige que a residência possua mobiliário ou aparelhos próprios. Todos os equipamentos são transportados, montados e higienizados por nossa equipe a cada sessão, reproduzindo a segurança de um consultório particular no lar.
+        <div class="about-prose">
+          <span class="section-label">Conheça a fisioterapeuta</span>
+          <h2 class="section-title">Quem entra na sua casa para cuidar da sua família</h2>
+
+          <p>
+            Sou <strong data-clara-name>Clara [Sobrenome]</strong>, fisioterapeuta, e realizo pessoalmente os atendimentos domiciliares em São Paulo. Meu trabalho é voltado à reabilitação ortopédica e à preservação da mobilidade e autonomia de adultos e idosos.
+          </p>
+          <p>
+            Cada atendimento começa com uma avaliação individualizada em casa, considerando a condição clínica, os exames, a rotina e o ambiente real em que o paciente vive. Acredito em um cuidado calmo, pontual e claro — mantendo sempre diálogo aberto com os familiares e os médicos assistentes.
           </p>
 
-          <div class="equip-grid">
-            <div class="equip-card">
-              <h4>Maca Portátil Ergonômica</h4>
-              <p>Estrutura estável, confortável e silenciosa, instalada em poucos minutos com enxoval individualizado e higienizado.</p>
+          <dl class="facts-dl">
+            <div class="facts-row">
+              <dt>Profissional</dt>
+              <dd><span data-clara-name>Clara [Sobrenome]</span> — atendimentos realizados pessoalmente</dd>
             </div>
-            <div class="equip-card">
-              <h4>Parâmetros Hemodinâmicos</h4>
-              <p>Esfigmomanômetro calibrado, estetoscópio clínico e oxímetro de pulso para conferência de sinais vitais em toda sessão.</p>
+            <div class="facts-row">
+              <dt>Registro profissional</dt>
+              <dd data-clara-crefito>CREFITO-3/[inserir número]</dd>
             </div>
-            <div class="equip-card">
-              <h4>Cinesioterapia &amp; Propriocepção</h4>
-              <p>Faixas elásticas de resistência progressiva, halteres, discos de equilíbrio, bolas terapêuticas e tapete antiderrapante.</p>
+            <div class="facts-row">
+              <dt>Formação</dt>
+              <dd data-clara-education>Fisioterapia — [Instituição de formação]</dd>
             </div>
-            <div class="equip-card">
-              <h4>Recursos Eletrotermofototerápicos</h4>
-              <p>Equipamentos portáteis de eletroterapia analgésica/funcional e recursos miofasciais aplicados conforme indicação clínica.</p>
+            <div class="facts-row">
+              <dt>Atuação</dt>
+              <dd data-clara-experience>Atuação em fisioterapia ortopédica e geriátrica domiciliar particular</dd>
             </div>
-          </div>
+          </dl>
 
-          <div class="equip-note">
-            <strong>Protocolo de Biossegurança:</strong> higienização antisséptica rigorosa de todos os instrumentos e superfícies entre atendimentos. Requer apenas um espaço livre aproximado de 2 m × 2 m na residência.
-          </div>
-
-          <div style="margin-top: 24px;">
-            <a href="estrutura.html" class="btn btn-light">Consultar Inventário e Biossegurança →</a>
-          </div>
+          <p style="margin-top: 22px; margin-bottom: 0;">
+            <a href="assets/pdf/Clara-Apresentacao-Profissional.pdf" target="_blank" rel="noopener" class="inline-link">Ver apresentação profissional (PDF)</a>
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Especialidades -->
-  <section id="especialidades" class="section">
+  <!-- 03 — ESPECIALIDADES -->
+  <section id="especialidades" class="section section-offwhite">
     <div class="container">
       <div class="section-head">
-        <div class="section-kicker">Áreas de Atuação Clínica</div>
-        <h2 class="section-title">Fisioterapia especializada, conduzida onde você está</h2>
+        <span class="section-label">Especialidades</span>
+        <h2 class="section-title">Fisioterapia ortopédica e geriátrica em casa</h2>
         <p class="section-lead">
-          Condutas estruturadas após avaliação cinesiológico-funcional presencial, respeitando o histórico médico, os exames complementares e as metas funcionais de cada paciente.
+          Cada plano de tratamento é definido após a avaliação presencial, respeitando as condições de saúde, o ritmo e os objetivos reais de cada paciente.
         </p>
       </div>
 
       <div class="spec-grid">
-        <article class="spec-card">
-          <img src="assets/photos/hero-atendimento-domiciliar.jpg" alt="Sessão de Fisioterapia Ortopédica em domicílio" />
-          <div class="spec-card-body">
-            <div>
-              <div class="eyebrow">Especialidade 01</div>
-              <h3>Fisioterapia Ortopédica</h3>
-              <p>
-                Reabilitação musculoesquelética individualizada para adultos e idosos, com condução rigorosa em fases pré e pós-operatórias, manejo de quadros dolorosos e recuperação da funcionalidade articular.
-              </p>
-              <ul class="spec-list">
-                <li><strong>Reabilitação funcional</strong> orientada às demandas profissionais, domésticas e de lazer.</li>
-                <li><strong>Recuperação progressiva</strong> de amplitude articular, força muscular e controle motor.</li>
-                <li><strong>Tratamento fisioterapêutico</strong> de condições da coluna, ombro, quadril, joelho, tornozelo e pós-cirúrgicos.</li>
-                <li><strong>Alinhamento interdisciplinar</strong> com o médico ortopedista e reavaliação periódica de metas.</li>
-              </ul>
-            </div>
-            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-              <a href="ortopedia.html" class="btn btn-primary">Detalhamento de Ortopedia</a>
-              <a href="#contato" class="btn btn-outline" onclick="presetArea('Fisioterapia Ortopédica')">Agendar</a>
-            </div>
-          </div>
+        <article class="spec-col">
+          <img src="assets/photos/hero-atendimento-domiciliar.jpg" alt="Atendimento domiciliar de fisioterapia ortopédica" />
+          <h3>Fisioterapia Ortopédica</h3>
+          <p>
+            Acompanhamento individual para recuperação após cirurgias ortopédicas, tratamento de dores na coluna e nas articulações e retomada gradual dos movimentos sem o desgaste de deslocamentos.
+          </p>
+          <ul class="line-list" style="margin-bottom: 20px;">
+            <li>Pós-operatório de joelho, quadril, ombro, tornozelo e coluna</li>
+            <li>Dores musculares, lombares, cervicais e articulares</li>
+            <li>Recuperação de força, mobilidade e segurança nos movimentos</li>
+            <li>Alinhamento com as orientações do médico assistente</li>
+          </ul>
+          <a href="ortopedia.html" class="inline-link">Saiba mais sobre fisioterapia ortopédica</a>
         </article>
 
-        <article class="spec-card">
-          <img src="assets/photos/fisioterapia-geriatrica.jpg" alt="Sessão de Fisioterapia Geriátrica domiciliar com foco em equilíbrio e autonomia" />
-          <div class="spec-card-body">
-            <div>
-              <div class="eyebrow">Especialidade 02</div>
-              <h3>Fisioterapia Geriátrica</h3>
-              <p>
-                Acompanhamento especializado voltado à preservação da autonomia, segurança na marcha e manutenção da capacidade funcional — utilizando o ambiente residencial real como extensão terapêutica.
-              </p>
-              <ul class="spec-list">
-                <li><strong>Mobilidade e autonomia</strong> para sustentação da independência nas atividades de vida diária.</li>
-                <li><strong>Treinamento de equilíbrio,</strong> coordenação motora, marcha e estratégias de prevenção de quedas.</li>
-                <li><strong>Manutenção da capacidade funcional</strong> sob monitoramento constante de pressão arterial e oximetria.</li>
-                <li><strong>Qualidade de vida no envelhecimento</strong> com conduta respeitosa e relatórios aos familiares e geriatra.</li>
-              </ul>
-            </div>
-            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-              <a href="geriatria.html" class="btn btn-primary">Detalhamento de Geriatria</a>
-              <a href="#contato" class="btn btn-outline" onclick="presetArea('Fisioterapia Geriátrica')">Agendar</a>
-            </div>
-          </div>
+        <article class="spec-col">
+          <img src="assets/photos/fisioterapia-geriatrica.jpg" alt="Atendimento domiciliar de fisioterapia geriátrica focado em equilíbrio e autonomia" />
+          <h3>Fisioterapia Geriátrica</h3>
+          <p>
+            Cuidado voltado à independência, ao equilíbrio e à confiança ao caminhar durante o envelhecimento, utilizando o próprio ambiente da residência como apoio prático para o dia a dia.
+          </p>
+          <ul class="line-list" style="margin-bottom: 20px;">
+            <li>Preservação da mobilidade e da autonomia nas tarefas diárias</li>
+            <li>Treino de equilíbrio, marcha e orientações para prevenção de quedas</li>
+            <li>Fortalecimento adaptado após internações ou períodos de repouso</li>
+            <li>Acompanhamento dos sinais vitais quando indicado e retorno aos familiares</li>
+          </ul>
+          <a href="geriatria.html" class="inline-link">Saiba mais sobre fisioterapia geriátrica</a>
         </article>
       </div>
 
-      <div class="ethics-note">
-        <strong>Diretriz de Ética Profissional (COFFITO):</strong> A evolução fisioterapêutica depende de fatores clínicos individuais e da adesão ao plano terapêutico. Toda intervenção é definida após avaliação presencial, pautada por metas funcionais realistas e transparência — sem promessas de cura definitiva ou resultados assegurados.
+      <div class="quiet-note">
+        <strong>Compromisso ético (COFFITO):</strong> a evolução do tratamento depende das condições individuais de cada paciente. Não fazemos promessas de cura definitiva ou resultados garantidos; todo acompanhamento é baseado em avaliação presencial e reavaliações periódicas.
       </div>
     </div>
   </section>
 
-  <!-- Simulador Interativo de Sessão Domiciliar -->
-  <section id="simulador" class="section section-sand">
+  <!-- 04 — COMO FUNCIONA O ATENDIMENTO -->
+  <section id="como-funciona" class="section">
     <div class="container">
       <div class="section-head">
-        <div class="section-kicker">Protocolo por Indicação Clínica</div>
-        <h2 class="section-title">Especificação técnica por objetivo terapêutico</h2>
+        <span class="section-label">Passo a passo</span>
+        <h2 class="section-title">Como funciona o atendimento e a contratação</h2>
         <p class="section-lead">
-          Selecione a indicação clínica para consultar os equipamentos transportados à residência, os parâmetros vitais acompanhados e o preparo mínimo do ambiente.
+          Do primeiro contato no WhatsApp ao acompanhamento regular, tudo é combinado de forma direta e transparente.
         </p>
       </div>
 
-      <div class="sim-tabs" role="group" aria-label="Selecionar objetivo clínico">
-        <button type="button" class="sim-tab" data-session="posop" aria-pressed="true">Pós-operatório ortopédico</button>
-        <button type="button" class="sim-tab" data-session="geriatria" aria-pressed="false">Equilíbrio e geriatria</button>
-        <button type="button" class="sim-tab" data-session="coluna" aria-pressed="false">Coluna e quadros articulares</button>
+      <div class="steps-row">
+        <div class="step-col">
+          <h3>1. Mensagem no WhatsApp</h3>
+          <p>Você entra em contato informando o bairro, para quem é o atendimento e o motivo principal.</p>
+        </div>
+
+        <div class="step-col">
+          <h3>2. Conversa inicial</h3>
+          <p>Alinhamos a necessidade do paciente, verificamos os horários disponíveis e explicamos as condições de atendimento.</p>
+        </div>
+
+        <div class="step-col">
+          <h3>3. Avaliação em casa</h3>
+          <p>Na primeira visita, avalio o histórico clínico, os exames, a mobilidade e o espaço da residência para planejar as sessões.</p>
+        </div>
+
+        <div class="step-col">
+          <h3>4. Acompanhamento</h3>
+          <p>Seguimos com a frequência definida em conjunto, ajustando os exercícios à evolução e mantendo familiares e médicos informados.</p>
+        </div>
       </div>
 
-      <div class="sim-panel" aria-live="polite">
+      <div class="commercial-note">
+        <p>
+          <strong>Sobre contratação, valores e reagendamentos:</strong> como o atendimento domiciliar considera a região e a frequência semanal necessária, os valores, a forma de acompanhamento e as regras de reagendamento são apresentados claramente já na conversa inicial pelo WhatsApp, antes de qualquer compromisso.
+        </p>
+        <a
+          class="btn btn-primary"
+          data-wa-message="Olá, Clara! Gostaria de entender como funciona a avaliação inicial e a disponibilidade na minha região."
+          href="https://wa.me/5511999990000"
+          target="_blank"
+          rel="noopener"
+        >
+          Tirar dúvidas no WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 — ESTRUTURA DOMICILIAR -->
+  <section id="estrutura" class="section section-olive">
+    <div class="container">
+      <div class="split-grid">
+        <div class="framed-photo">
+          <img
+            src="assets/photos/estrutura-equipamentos.jpg"
+            alt="Maca portátil, aparelho de pressão arterial, estetoscópio, oxímetro e acessórios levados para a sessão domiciliar"
+            style="aspect-ratio: 4 / 3;"
+          />
+        </div>
+
         <div>
-          <h3 id="simTitle">Pós-operatório ortopédico</h3>
-          <p id="simSummary">
-            Reabilitação domiciliar após intervenções cirúrgicas em joelho, quadril, ombro ou coluna — eliminando deslocamentos desgastantes nas fases iniciais de proteção tecidual.
+          <span class="section-label">Estrutura levada até você</span>
+          <h2 class="section-title">Você não precisa ter equipamentos em casa</h2>
+          <p class="section-lead" style="margin-bottom: 22px;">
+            Levo os materiais adequados a cada sessão, higienizados entre um atendimento e outro. O objetivo é unir a praticidade de estar em casa aos recursos necessários para conduzir o tratamento com segurança e conforto.
           </p>
-        </div>
 
-        <div class="sim-specs">
-          <div class="sim-spec-item">
-            <strong>Equipamentos transportados</strong>
-            <span id="simEquip">Maca portátil ergonômica com enxoval higienizado, recursos portáteis de eletroterapia e crioterapia quando indicados, além de materiais para ganho gradual de mobilidade.</span>
-          </div>
-          <div class="sim-spec-item">
-            <strong>Parâmetros clínicos monitorados</strong>
-            <span id="simVitals">Aferição de pressão arterial, oximetria (SpO₂), monitoramento de edema, escala de dor e amplitudes articulares em rigorosa observância à prescrição cirúrgica.</span>
-          </div>
-          <div class="sim-spec-item">
-            <strong>Requisito ambiental</strong>
-            <span id="simPrep">Área livre aproximada de 2 m × 2 m, vestimenta confortável e disponibilização de laudos, exames de imagem ou resumo de alta na avaliação inicial.</span>
-          </div>
+          <ul class="line-list" style="margin-bottom: 24px;">
+            <li>Maca portátil estável com lençol higienizado a cada sessão</li>
+            <li>Aparelho de pressão arterial, estetoscópio e oxímetro para acompanhamento dos sinais vitais quando indicado</li>
+            <li>Faixas elásticas, halteres, discos de equilíbrio e acessórios selecionados para o plano do paciente</li>
+            <li>Recursos portáteis complementares (como eletroterapia) apenas quando há indicação clínica</li>
+          </ul>
+
+          <p style="font-size: 14.5px; color: rgba(253, 251, 247, 0.82); margin: 0 0 22px;">
+            Na residência, basta um espaço livre de aproximadamente 2 m × 2 m na sala ou no quarto.
+          </p>
+
+          <a href="estrutura.html" class="inline-link">Ver detalhes dos materiais e preparo por objetivo</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Sobre a Marca -->
-  <section id="sobre" class="section section-offwhite">
+  <!-- 06 — REGIÕES ATENDIDAS -->
+  <section id="regioes" class="section section-offwhite">
     <div class="container">
-      <div class="about-grid">
-        <div class="about-portrait">
-          <img src="assets/photos/retrato-clara.jpg" alt="Atendimento clínico especializado — CLARA Fisioterapia Domiciliar" />
-        </div>
-
-        <div>
-          <div class="section-kicker">Posicionamento Institucional</div>
-          <h2 class="section-title">Rigor clínico e atenção individualizada em ambiente domiciliar</h2>
-          <p class="section-lead" style="margin-bottom: 18px;">
-            <strong>CLARA | Fisioterapia Domiciliar</strong> é um serviço particular dedicado à <strong>Fisioterapia Ortopédica e Geriátrica</strong> em São Paulo, estruturado para atender adultos, idosos e famílias que priorizam critério técnico, privacidade e excelência assistencial no lar.
-          </p>
-          <p style="font-size: 15.5px; color: var(--clara-stone); line-height: 1.8; margin: 0;">
-            Nossa metodologia integra avaliação biomecânica detalhada à análise do ambiente residencial real — adequando prescrições de exercícios, segurança de circulação e ergonomia à rotina de cada paciente, com emissão de relatórios clínicos objetivos aos médicos assistentes sempre que solicitado.
-          </p>
-
-          <blockquote class="about-quote">
-            “Cuidado individualizado em cada etapa da vida.”
-          </blockquote>
-
-          <div class="about-credentials">
-            <span class="cred-chip">Registro Profissional · <span data-clara-crefito>CREFITO-3/000000-F</span></span>
-            <span class="cred-chip">Atendimento 100% Particular</span>
-            <span class="cred-chip">Recibo Clínico para Reembolso e IRPF</span>
-          </div>
-
-          <div style="display: flex; flex-wrap: wrap; gap: 14px;">
-            <a href="assets/pdf/Clara-Apresentacao-Profissional.pdf" target="_blank" class="btn btn-primary">Apresentação Institucional (PDF)</a>
-            <a href="cartao-digital.html" target="_blank" class="btn btn-outline">Cartão de Visita Digital</a>
-          </div>
-        </div>
+      <div class="section-head" style="margin-bottom: 28px;">
+        <span class="section-label">Onde atendo</span>
+        <h2 class="section-title">Regiões atendidas em São Paulo</h2>
       </div>
-    </div>
-  </section>
 
-  <!-- Como Funciona -->
-  <section id="como-funciona" class="section section-sand">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-kicker">Metodologia Assistencial</div>
-        <h2 class="section-title">Protocolo de atendimento em quatro etapas</h2>
-        <p class="section-lead">
-          Fluxo clínico objetivo e organizado para assegurar previsibilidade ao paciente, aos familiares e aos médicos indicadores.
+      <div class="regions-bar" aria-label="Principais bairros atendidos">
+        <span>Jardins</span>
+        <span>Vila Nova Conceição</span>
+        <span>Moema</span>
+        <span>Higienópolis</span>
+        <span>Morumbi</span>
+      </div>
+
+      <div class="regions-meta">
+        <p>
+          Os atendimentos acontecem com hora marcada em apartamentos, casas e condomínios dessas regiões. Bairros próximos — como Itaim Bibi, Pinheiros, Brooklin e Campo Belo — podem ser verificados conforme a disponibilidade da agenda.
+        </p>
+        <p>
+          Para condomínios com cadastro prévio na portaria, envio minha identificação profissional antecipadamente. Médicos assistentes que desejarem encaminhar pacientes podem acessar a página dedicada de <a href="para-medicos.html" class="inline-link">parceria médica e condomínios</a>.
         </p>
       </div>
-
-      <div class="steps-grid">
-        <div class="step-card">
-          <div>
-            <div class="step-num">01</div>
-            <h3>Triagem Inicial</h3>
-            <p>Alinhamento discreto via canal direto para compreensão da indicação clínica, localização residencial e disponibilidade de agenda.</p>
-          </div>
-          <span class="eyebrow">Coordenação direta</span>
-        </div>
-
-        <div class="step-card">
-          <div>
-            <div class="step-num">02</div>
-            <h3>Avaliação Presencial</h3>
-            <p>Anamnese completa em domicílio, testes cinesiológico-funcionais, análise do ambiente e aferição de sinais vitais com toda a estrutura portátil.</p>
-          </div>
-          <span class="eyebrow">Diagnóstico funcional</span>
-        </div>
-
-        <div class="step-card">
-          <div>
-            <div class="step-num">03</div>
-            <h3>Plano Terapêutico</h3>
-            <p>Definição formal de objetivos funcionais, frequência semanal recomendada e condutas individualizadas compatíveis com o quadro clínico.</p>
-          </div>
-          <span class="eyebrow">Prescrição sob medida</span>
-        </div>
-
-        <div class="step-card">
-          <div>
-            <div class="step-num">04</div>
-            <h3>Acompanhamento</h3>
-            <p>Sessões periódicas com progressão segura de carga, reavaliações documentadas e relatórios técnicos aos familiares e médicos assistentes.</p>
-          </div>
-          <span class="eyebrow">Continuidade clínica</span>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- Regiões Atendidas -->
-  <section id="regioes" class="section">
+  <!-- 07 — PERGUNTAS FREQUENTES -->
+  <section id="duvidas" class="section">
     <div class="container">
       <div class="section-head">
-        <div class="section-kicker">Abrangência · São Paulo</div>
-        <h2 class="section-title">Atendimento em residências e condomínios de alto padrão</h2>
-        <p class="section-lead">
-          Roteirização planejada por proximidade geográfica para assegurar pontualidade rigorosa e atendimento sem interrupções ou pressa entre sessões.
-        </p>
-      </div>
-
-      <div class="regions-grid">
-        <div class="region-tile"><span>Região</span><strong>Jardins</strong></div>
-        <div class="region-tile"><span>Região</span><strong>Vila Nova Conceição</strong></div>
-        <div class="region-tile"><span>Região</span><strong>Moema</strong></div>
-        <div class="region-tile"><span>Região</span><strong>Higienópolis</strong></div>
-        <div class="region-tile"><span>Região</span><strong>Morumbi</strong></div>
-      </div>
-
-      <div class="condo-benefits">
-        <div class="condo-card">
-          <h4>Protocolo Condominial</h4>
-          <p>Envio antecipado de documentação e registro profissional para cadastro em portaria, com postura discreta e rigorosa pontualidade.</p>
-        </div>
-        <div class="condo-card">
-          <h4>Regiões Adjacentes</h4>
-          <p>Disponibilidade mediante consulta para bairros próximos, incluindo Itaim Bibi, Pinheiros, Brooklin, Campo Belo e Alto de Pinheiros.</p>
-        </div>
-        <div class="condo-card">
-          <h4>Documentação &amp; Reembolso</h4>
-          <p>Emissão regular de recibo fisioterapêutico particular para fins de declaração de Imposto de Renda ou solicitação de reembolso assistencial.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="duvidas" class="section section-offwhite">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-kicker">Informações Práticas</div>
-        <h2 class="section-title">Orientações clínicas e administrativas</h2>
+        <span class="section-label">Dúvidas comuns</span>
+        <h2 class="section-title">Perguntas frequentes</h2>
       </div>
 
       <div class="faq-list">
         <details class="faq-item" open>
-          <summary>
-            É necessário possuir maca, aparelho de pressão ou equipamentos na residência?
-            <span class="faq-plus">+</span>
-          </summary>
+          <summary>Quem realiza os atendimentos na minha casa?</summary>
           <div class="faq-answer">
-            Não. <strong>Todos os equipamentos clínicos necessários são transportados por nossa equipe</strong> para cada atendimento: maca portátil ergonômica com enxoval higienizado, esfigmomanômetro calibrado (pressão arterial), estetoscópio, oxímetro de pulso, materiais de fortalecimento e propriocepção e recursos terapêuticos portáteis conforme indicação clínica.
+            Todos os atendimentos são realizados pessoalmente por Clara, desde a avaliação inicial até o acompanhamento contínuo, garantindo constância e vínculo de confiança com o paciente e a família.
           </div>
         </details>
 
         <details class="faq-item">
-          <summary>
-            Qual espaço físico mínimo é recomendado no apartamento ou casa?
-            <span class="faq-plus">+</span>
-          </summary>
+          <summary>Preciso comprar maca, aparelho de pressão ou algum material?</summary>
           <div class="faq-answer">
-            Uma área livre aproximada de 2 m × 2 m na sala de estar, escritório ou dormitório atende plenamente à instalação da maca portátil e à execução segura dos exercícios terapêuticos.
+            Não. Levo a maca portátil com lençol higienizado, aparelho de pressão, oxímetro e os acessórios de exercício e equilíbrio necessários para cada sessão. Basta separar um espaço livre de cerca de 2 m × 2 m.
           </div>
         </details>
 
         <details class="faq-item">
-          <summary>
-            Como é assegurada a segurança clínica no atendimento geriátrico?
-            <span class="faq-plus">+</span>
-          </summary>
+          <summary>Como funcionam valores, avaliação inicial e reagendamentos?</summary>
           <div class="faq-answer">
-            Realizamos aferição de parâmetros vitais (pressão arterial, frequência cardíaca e saturação de oxigênio) antes e após os estímulos motores. O treinamento de força, equilíbrio e marcha é adaptado ao mobiliário e aos trajetos reais da residência, promovendo segurança funcional e autonomia com respeito.
+            Os valores, a forma de contratação (avaliação inicial, frequência semanal e acompanhamento) e o prazo para cancelamento ou reagendamento são informados de maneira transparente logo na conversa inicial pelo WhatsApp, considerando a região de São Paulo e a necessidade do paciente.
           </div>
         </details>
 
         <details class="faq-item">
-          <summary>
-            O serviço atende planos de saúde ou emite recibo para reembolso?
-            <span class="faq-plus">+</span>
-          </summary>
+          <summary>Atende convênios ou emite recibo particular?</summary>
           <div class="faq-answer">
-            Operamos exclusivamente em regime particular, assegurando dedicação integral e tempo clínico adequado a cada caso. Emitimos recibo profissional regular com registro CREFITO, hábil para solicitação de reembolso junto ao convênio (conforme cobertura da apólice) e comprovação no Imposto de Renda.
+            O atendimento é particular. Emito recibo profissional com meu registro no CREFITO referente às sessões realizadas. A eventual cobertura e o valor de reembolso dependem exclusivamente das condições do plano de saúde de cada paciente, assim como a declaração fiscal segue as regras vigentes da Receita Federal.
           </div>
         </details>
 
         <details class="faq-item">
-          <summary>
-            Existe integração com o médico ortopedista ou geriatra do paciente?
-            <span class="faq-plus">+</span>
-          </summary>
+          <summary>Você conversa com o médico ortopedista ou geriatra do paciente?</summary>
           <div class="faq-answer">
-            Sim. Mediante autorização do paciente ou responsável, encaminhamos relatórios objetivos de evolução funcional ao médico assistente e seguimos rigorosamente as diretrizes cirúrgicas e clínicas estabelecidas.
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>
-            O que contempla a avaliação fisioterapêutica inicial?
-            <span class="faq-plus">+</span>
-          </summary>
-          <div class="faq-answer">
-            Conduzida presencialmente na residência, a avaliação reúne anamnese clínica, revisão de exames e laudos médicos, testes funcionais de mobilidade, força e equilíbrio, conferência de sinais vitais e análise ambiental — fundamentando o plano terapêutico e a frequência indicada.
+            Sim. Sempre que o paciente ou a família autorizam, envio relatórios objetivos sobre a evolução funcional e sigo rigorosamente as recomendações do médico assistente, especialmente em pós-operatórios e acompanhamentos geriátricos.
           </div>
         </details>
       </div>
     </div>
   </section>
 
-  <!-- Contato & Formulário WhatsApp -->
-  <section id="contato" class="section">
+  <!-- 08 — CONTATO -->
+  <section id="contato" class="section section-sand">
     <div class="container">
       <div class="contact-grid">
         <div>
-          <div class="section-kicker">Coordenação de Atendimento</div>
-          <h2 class="section-title">Solicitação de avaliação domiciliar</h2>
-          <p class="section-lead">
-            Para verificar disponibilidade de agenda, esclarecer detalhes técnicos ou encaminhar pacientes, utilize o formulário ao lado ou nossos canais diretos.
+          <span class="section-label">Contato direto</span>
+          <h2 class="section-title">Vamos conversar sobre o que o paciente precisa</h2>
+          <p class="section-lead" style="margin-bottom: 26px;">
+            O canal mais rápido é o WhatsApp. Você pode clicar diretamente no botão abaixo ou preencher o formulário ao lado para já iniciar a conversa com as informações principais.
           </p>
 
-          <div class="contact-info-list">
-            <div class="contact-info-item">
-              <span>WhatsApp Business</span>
-              <strong data-clara-phone>(11) 99999-0000</strong>
-            </div>
-            <div class="contact-info-item">
-              <span>Instagram Institucional</span>
-              <strong data-clara-instagram>@clara.fisiodomiciliar</strong>
-            </div>
-            <div class="contact-info-item">
-              <span>E-mail Corporativo</span>
-              <strong data-clara-email>contato@clarafisioterapia.com.br</strong>
-            </div>
-            <div class="contact-info-item">
-              <span>Horário de Atendimento</span>
-              <strong>Segunda a Sexta · 07h30 às 19h (mediante agendamento)</strong>
-            </div>
+          <div style="margin-bottom: 28px;">
+            <a
+              class="btn btn-primary"
+              data-wa-message="Olá, Clara! Gostaria de verificar disponibilidade para fisioterapia domiciliar."
+              href="https://wa.me/5511999990000"
+              target="_blank"
+              rel="noopener"
+            >
+              Chamar no WhatsApp · <span data-clara-phone>(11) 99999-0000</span>
+            </a>
           </div>
 
-          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-            <a href="clara-fisioterapia.vcf" download class="btn btn-outline">Salvar Contato (.vcf)</a>
-            <a href="assets/pdf/Clara-Folder-Condominios.pdf" target="_blank" class="btn btn-outline">Folder Institucional (PDF)</a>
-          </div>
+          <dl class="facts-dl" style="margin-top: 0;">
+            <div class="facts-row">
+              <dt>E-mail</dt>
+              <dd data-clara-email>contato@clarafisioterapia.com.br</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Instagram</dt>
+              <dd data-clara-instagram>@clara.fisiodomiciliar</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Horários</dt>
+              <dd>Segunda a sexta, 07h30 às 19h (com hora marcada)</dd>
+            </div>
+          </dl>
+
+          <p style="margin-top: 22px; margin-bottom: 0; font-size: 14.5px;">
+            <a href="cartao-digital.html" class="inline-link">Abrir cartão digital</a>
+            &nbsp;&nbsp;·&nbsp;&nbsp;
+            <a href="clara-fisioterapia.vcf" download class="inline-link">Salvar contato na agenda (.vcf)</a>
+          </p>
         </div>
 
-        <div class="booking-card">
-          <h3>Agendamento via WhatsApp</h3>
-          <p>Os dados informados estruturam automaticamente sua mensagem no canal oficial, sem armazenamento em servidores externos.</p>
+        <div class="booking-box">
+          <h3>Enviar mensagem pelo WhatsApp</h3>
+          <p>Preencha os campos abaixo para abrir sua mensagem já organizada no WhatsApp.</p>
 
           <form id="whatsappForm" onsubmit="sendWhatsApp(event)">
             <div class="form-grid">
               <div class="form-field">
                 <label for="nome">Seu nome</label>
-                <input id="nome" name="nome" type="text" placeholder="Como prefere ser chamado(a)?" required />
+                <input id="nome" name="nome" type="text" placeholder="Paciente ou familiar" required />
               </div>
 
               <div class="form-field">
-                <label for="bairro">Bairro / Região em SP</label>
-                <input id="bairro" name="bairro" type="text" placeholder="Ex.: Jardins, Moema, Morumbi..." required />
+                <label for="bairro">Bairro em São Paulo</label>
+                <input id="bairro" name="bairro" type="text" placeholder="Ex.: Jardins, Moema, Morumbi" required />
               </div>
 
               <div class="form-field">
@@ -1549,7 +606,7 @@
                 <select id="area" name="area">
                   <option value="Fisioterapia Ortopédica">Fisioterapia Ortopédica</option>
                   <option value="Fisioterapia Geriátrica">Fisioterapia Geriátrica</option>
-                  <option value="Avaliação Inicial (Definir em conjunto)">Avaliação Inicial (Definir em conjunto)</option>
+                  <option value="Ainda não tenho certeza">Ainda não tenho certeza</option>
                 </select>
               </div>
 
@@ -1563,14 +620,17 @@
               </div>
 
               <div class="form-field full">
-                <label for="detalhes">Breve relato (opcional)</label>
-                <textarea id="detalhes" name="detalhes" placeholder="Se desejar, conte brevemente para quem é o atendimento ou o objetivo principal."></textarea>
+                <label for="detalhes">Como posso ajudar? (opcional)</label>
+                <textarea id="detalhes" name="detalhes" placeholder="Se desejar, conte brevemente sobre o paciente ou o objetivo do atendimento."></textarea>
               </div>
 
-              <div class="form-field full" style="margin-top: 6px;">
+              <div class="form-field full">
                 <button type="submit" class="btn btn-primary" style="width: 100%;">
-                  Iniciar Conversa no WhatsApp →
+                  Iniciar conversa no WhatsApp
                 </button>
+                <p class="form-disclosure">
+                  Ao clicar, seu navegador apenas abre o aplicativo ou site oficial do WhatsApp com o texto preenchido. Este site não possui banco de dados próprio para armazenar suas mensagens.
+                </p>
               </div>
             </div>
           </form>
@@ -1585,105 +645,49 @@
       <div class="footer-top">
         <div>
           <img src="assets/logos/clara-logo-horizontal-light.svg" alt="CLARA | FISIOTERAPIA DOMICILIAR" />
-          <p style="margin: 0; font-size: 14px; max-width: 340px; line-height: 1.7;">
-            Movimento, autonomia e qualidade de vida. Atendimento particular de Fisioterapia Ortopédica e Geriátrica em São Paulo, com toda a estrutura clínica levada até o seu lar.
+          <p style="margin: 0; font-size: 14px; line-height: 1.7; max-width: 34ch;">
+            Movimento, autonomia e qualidade de vida. Fisioterapia ortopédica e geriátrica particular realizada em domicílio em São Paulo.
           </p>
         </div>
 
         <div class="footer-col">
           <h4>Páginas</h4>
           <ul>
-            <li><a href="estrutura.html">Estrutura Levada até Você</a></li>
             <li><a href="ortopedia.html">Fisioterapia Ortopédica</a></li>
             <li><a href="geriatria.html">Fisioterapia Geriátrica</a></li>
-            <li><a href="para-medicos.html">Para Médicos &amp; Condomínios</a></li>
+            <li><a href="estrutura.html">Estrutura domiciliar</a></li>
+            <li><a href="para-medicos.html">Médicos assistentes e condomínios</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h4>Materiais</h4>
           <ul>
-            <li><a href="cartao-digital.html">Cartão de Visita Digital</a></li>
-            <li><a href="assets/pdf/Clara-Apresentacao-Profissional.pdf" target="_blank">Apresentação (PDF)</a></li>
-            <li><a href="assets/pdf/Clara-Folder-Condominios.pdf" target="_blank">Folder Condomínios (PDF)</a></li>
-            <li><a href="brand-book.html">Identidade Visual &amp; Brand Book</a></li>
+            <li><a href="cartao-digital.html">Cartão de visita digital</a></li>
+            <li><a href="assets/pdf/Clara-Apresentacao-Profissional.pdf" target="_blank" rel="noopener">Apresentação (PDF)</a></li>
+            <li><a href="assets/pdf/Clara-Folder-Condominios.pdf" target="_blank" rel="noopener">Folder condomínios (PDF)</a></li>
+            <li><a href="brand-book.html">Identidade visual</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Contato &amp; Ética</h4>
+          <h4>Contato</h4>
           <ul>
             <li><span data-clara-phone>(11) 99999-0000</span></li>
             <li><span data-clara-instagram>@clara.fisiodomiciliar</span></li>
             <li><span data-clara-email>contato@clarafisioterapia.com.br</span></li>
-            <li><a href="politica-de-privacidade.html">Privacidade &amp; LGPD</a></li>
+            <li><a href="politica-de-privacidade.html">Privacidade e LGPD</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 CLARA | Fisioterapia Domiciliar · <span data-clara-crefito>CREFITO-3/000000-F</span> · São Paulo, SP</span>
-        <span>Atendimento ético e individualizado · <a href="politica-de-privacidade.html">Privacidade &amp; LGPD</a> · <a href="brand-book.html">Brand Book</a></span>
+        <span>CLARA | Fisioterapia Domiciliar · <span data-clara-crefito>CREFITO-3/[inserir número]</span> · São Paulo, SP</span>
+        <span><a href="politica-de-privacidade.html">Política de Privacidade</a></span>
       </div>
     </div>
   </footer>
 
-  <!-- Floating Discreet WhatsApp Button -->
-  <a
-    class="wa-float"
-    data-wa-message="Olá! Gostaria de mais informações sobre atendimento particular de fisioterapia domiciliar."
-    href="https://wa.me/5511999990000?text=Ol%C3%A1%21%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20atendimento%20particular%20de%20fisioterapia%20domiciliar."
-    target="_blank"
-    rel="noopener"
-    aria-label="Conversar pelo WhatsApp"
-  >
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-    </svg>
-    <span>WhatsApp</span>
-  </a>
-
   <script src="assets/scripts/site.js"></script>
-  <script>
-    (function () {
-      const profiles = {
-        posop: {
-          title: "Pós-operatório ortopédico",
-          summary: "Acompanhamento domiciliar após cirurgias de joelho, quadril, ombro ou coluna — evitando o desconforto de deslocamentos no trânsito nas fases mais sensíveis da reabilitação.",
-          equip: "Maca portátil ergonômica com enxoval higienizado, recursos portáteis de eletroterapia e crioterapia quando indicados e materiais de ganho progressivo de mobilidade.",
-          vitals: "Aferição de pressão arterial, oxigenação (SpO₂), controle de edema, dor e amplitudes respeitando rigorosamente o protocolo cirúrgico.",
-          prep: "Um espaço livre de cerca de 2 m × 2 m na sala ou dormitório, vestimenta confortável e exames ou resumo de alta médica na avaliação inicial."
-        },
-        geriatria: {
-          title: "Equilíbrio e geriatria",
-          summary: "Voltado à preservação da autonomia, fortalecimento funcional, segurança na marcha e prevenção de quedas no ambiente real em que o paciente vive.",
-          equip: "Maca portátil para mobilizações confortáveis, discos proprioceptivos, faixas elásticas de baixa a moderada resistência, halteres leves e tapete antiderrapante.",
-          vitals: "Aferição sistemática de pressão arterial (esfigmomanômetro), ausculta com estetoscópio e oxímetro de pulso antes e após os estímulos de movimento.",
-          prep: "Apenas vestimenta leve e calçado habitual seguro; avaliamos no próprio lar tapetes, iluminação e percursos do dia a dia."
-        },
-        coluna: {
-          title: "Coluna e dores articulares",
-          summary: "Manejo fisioterapêutico individualizado de lombalgias, cervicalgias, hérnias discais, tendinopatias e sobrecargas posturais ou musculoesqueléticas.",
-          equip: "Maca portátil ergonômica para terapia manual e mobilizações, materiais de controle motor e fortalecimento e recursos analgésicos portáteis quando indicados.",
-          vitals: "Aferição de sinais vitais de base, mapeamento de dor, testes de mobilidade articular e análise ergonômica da rotina residencial ou de trabalho.",
-          prep: "Pequeno espaço tranquilo na residência e laudos de exames de imagem, se houver, para enriquecer a avaliação inicial."
-        }
-      };
-
-      const tabs = document.querySelectorAll(".sim-tab[data-session]");
-      tabs.forEach((tab) => {
-        tab.addEventListener("click", () => {
-          const d = profiles[tab.dataset.session];
-          if (!d) return;
-          tabs.forEach((t) => t.setAttribute("aria-pressed", String(t === tab)));
-          document.getElementById("simTitle").textContent = d.title;
-          document.getElementById("simSummary").textContent = d.summary;
-          document.getElementById("simEquip").textContent = d.equip;
-          document.getElementById("simVitals").textContent = d.vitals;
-          document.getElementById("simPrep").textContent = d.prep;
-        });
-      });
-    })();
-  </script>
 </body>
 </html>

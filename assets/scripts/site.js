@@ -1,19 +1,24 @@
 /* ==========================================================================
    CLARA | FISIOTERAPIA DOMICILIAR
-   Configuração Centralizada & Interações do Site
+   Configuração Centralizada dos Dados Reais da Profissional
    --------------------------------------------------------------------------
-   Para atualizar WhatsApp, CREFITO, Instagram ou e-mail em TODO o site,
-   basta alterar o objeto CLARA_CONFIG abaixo.
+   IMPORTANTE ANTES DA PUBLICAÇÃO COMERCIAL:
+   Substitua os valores de demonstração abaixo pelos dados reais da Clara.
+   Todos os elementos marcados com data-clara-* no site são atualizados
+   automaticamente a partir deste arquivo.
    ========================================================================== */
 
 window.CLARA_CONFIG = {
   brandName: "CLARA | Fisioterapia Domiciliar",
+  professionalName: "Clara [Sobrenome]",
+  crefito: "CREFITO-3/[inserir número]",
+  education: "Fisioterapia — [Instituição de formação]",
+  experience: "Atuação em fisioterapia ortopédica e geriátrica domiciliar particular",
   whatsappNumber: "5511999990000",
   whatsappDisplay: "(11) 99999-0000",
   instagramHandle: "@clara.fisiodomiciliar",
   email: "contato@clarafisioterapia.com.br",
-  crefito: "CREFITO-3/000000-F",
-  regions: "Jardins · Vila Nova Conceição · Moema · Higienópolis · Morumbi",
+  regions: "Jardins, Vila Nova Conceição, Moema, Higienópolis e Morumbi",
 };
 
 function toggleMenu(btn) {
@@ -43,23 +48,21 @@ function sendWhatsApp(e) {
   const form = e.target;
   const nome = (form.querySelector('[name="nome"]')?.value || "").trim();
   const bairro = (form.querySelector('[name="bairro"]')?.value || "").trim();
-  const area = form.querySelector('[name="area"]')?.value || "Fisioterapia Domiciliar";
+  const area = form.querySelector('[name="area"]')?.value || "Fisioterapia domiciliar";
   const periodo = form.querySelector('[name="periodo"]')?.value || "Flexível";
   const detalhes = (form.querySelector('[name="detalhes"]')?.value || "").trim();
   const origem = form.dataset.origin || "";
 
-  let msg = `Olá! Meu nome é ${nome}.\n`;
+  let msg = `Olá, Clara! Meu nome é ${nome}.\n`;
   if (origem === "medico") {
-    msg += `Sou médico(a) / representante clínico e gostaria de encaminhar ou alinhar um acompanhamento domiciliar particular em *${bairro}*.\n`;
-  } else if (origem === "condominio") {
-    msg += `Entro em contato pelo condomínio em *${bairro}* sobre atendimento domiciliar particular.\n`;
+    msg += `Entro em contato sobre acompanhamento domiciliar em ${bairro} (${area}).\n`;
   } else {
-    msg += `Gostaria de informações sobre atendimento domiciliar particular da CLARA Fisioterapia em *${bairro}*.\n`;
+    msg += `Gostaria de saber sobre disponibilidade para fisioterapia domiciliar em ${bairro}.\n`;
+    msg += `• Área: ${area}\n`;
   }
-  msg += `• Interesse: ${area}\n`;
   msg += `• Período preferido: ${periodo}`;
   if (detalhes) {
-    msg += `\n• Observações: ${detalhes}`;
+    msg += `\n• Detalhes: ${detalhes}`;
   }
 
   window.open(buildWhatsAppUrl(msg), "_blank", "noopener");
@@ -69,18 +72,22 @@ document.addEventListener("DOMContentLoaded", () => {
   const cfg = window.CLARA_CONFIG;
   if (!cfg) return;
 
-  document.querySelectorAll("[data-clara-phone]").forEach((el) => {
-    el.textContent = cfg.whatsappDisplay;
+  const map = [
+    ["[data-clara-name]", cfg.professionalName],
+    ["[data-clara-crefito]", cfg.crefito],
+    ["[data-clara-education]", cfg.education],
+    ["[data-clara-experience]", cfg.experience],
+    ["[data-clara-phone]", cfg.whatsappDisplay],
+    ["[data-clara-email]", cfg.email],
+    ["[data-clara-instagram]", cfg.instagramHandle],
+  ];
+
+  map.forEach(([sel, val]) => {
+    document.querySelectorAll(sel).forEach((el) => {
+      el.textContent = val;
+    });
   });
-  document.querySelectorAll("[data-clara-email]").forEach((el) => {
-    el.textContent = cfg.email;
-  });
-  document.querySelectorAll("[data-clara-instagram]").forEach((el) => {
-    el.textContent = cfg.instagramHandle;
-  });
-  document.querySelectorAll("[data-clara-crefito]").forEach((el) => {
-    el.textContent = cfg.crefito;
-  });
+
   document.querySelectorAll("[data-wa-message]").forEach((el) => {
     el.setAttribute("href", buildWhatsAppUrl(el.getAttribute("data-wa-message")));
   });
