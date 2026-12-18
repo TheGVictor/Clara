@@ -12,19 +12,21 @@
   --clara-nude: #CBBBA6;           /* Nude Sofisticado - detalhes neutros */
 
   /* Paleta Secundária - Institucional */
-  --clara-olive-deep: #344437;     /* Verde Oliva Profundo - cor assinatura */
-  --clara-olive-dark: #263329;     /* Verde Folha Escuro - hover / contraste */
-  --clara-sage: #5B6B5A;           /* Verde Sálvia - subtítulos e apoio */
-  --clara-sage-mist: #E7EBE5;      /* Névoa Sálvia - badges discretos */
+  --clara-olive-deep: #243327;     /* Verde Oliva Profundo - maior contraste institucional */
+  --clara-olive-dark: #19241B;     /* Verde Folha Escuro - hover / rodapé */
+  --clara-sage: #445646;           /* Verde Sálvia Escuro - subtítulos legíveis */
+  --clara-sage-mist: #E7EBE5;      /* Névoa Sálvia - avisos éticos */
 
   /* Acento Precioso (uso controlado <= 5%) */
-  --clara-champagne: #B89B6A;      /* Dourado Champanhe */
-  --clara-champagne-light: #D4BF99;/* Champanhe Claro (em fundos escuros) */
+  --clara-champagne: #B89B6A;      /* Dourado Champanhe - filetes e monograma */
+  --clara-champagne-ink: #6D5632;  /* Bronze Escuro - contraste WCAG AA para rótulos */
+  --clara-champagne-light: #E2CFA8;/* Champanhe Luminoso (em fundos escuros) */
 
   /* Tipografia e Neutros */
-  --clara-graphite: #2B2A28;       /* Grafite Suave - textos principais */
-  --clara-stone: #5F5B55;          /* Pedra Escura - textos secundários */
-  --clara-stone-light: #8A847B;    /* Pedra Clara - legendas e metadados */
+  --clara-heading: #162219;        /* Verde-Grafite Profundo - alto contraste para títulos */
+  --clara-graphite: #22211F;       /* Grafite Denso - textos principais */
+  --clara-stone: #45423D;          /* Pedra Escura - textos secundários com alta nitidez */
+  --clara-stone-light: #6B665F;    /* Pedra Média - metadados */
   --clara-border: rgba(43, 42, 40, 0.10);
   --clara-border-strong: rgba(52, 68, 55, 0.22);
 
@@ -72,9 +74,10 @@ body {
 
 h1, h2, h3, h4, .font-serif {
   font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  line-height: 1.18;
+  font-weight: 600;
+  color: var(--clara-heading);
+  letter-spacing: -0.015em;
+  line-height: 1.14;
   margin-top: 0;
 }
 

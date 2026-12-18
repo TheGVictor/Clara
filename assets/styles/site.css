@@ -150,7 +150,7 @@ html, body {
   font-size: 11px;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: #78603B;
+  color: var(--clara-champagne-ink);
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -162,7 +162,7 @@ html, body {
   width: 34px;
   height: 1px;
   background: var(--clara-champagne);
-  opacity: 0.7;
+  opacity: 0.85;
 }
 .section-olive .section-kicker {
   color: var(--clara-champagne-light);
@@ -172,22 +172,23 @@ html, body {
 }
 .section-title {
   font-size: clamp(32px, 4vw, 50px);
-  line-height: 1.12;
-  color: var(--clara-graphite);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--clara-heading);
   margin-bottom: 18px;
 }
 .section-olive .section-title {
-  color: var(--clara-ivory);
+  color: #FFFFFF;
 }
 .section-lead {
-  font-size: 16.5px;
-  line-height: 1.8;
+  font-size: 16px;
+  line-height: 1.78;
   color: var(--clara-stone);
   margin: 0;
 }
 .section-olive .section-lead,
 .page-hero-dark .section-lead {
-  color: rgba(247, 244, 239, 0.86);
+  color: rgba(253, 251, 247, 0.90);
 }
 
 /* Subpage Editorial Hero */
@@ -227,15 +228,17 @@ html, body {
 }
 .page-hero-title {
   font-size: clamp(38px, 4.8vw, 60px);
+  font-weight: 600;
   line-height: 1.08;
   margin-bottom: 20px;
-  color: var(--clara-graphite);
+  color: var(--clara-heading);
 }
 .page-hero-dark .page-hero-title {
-  color: var(--clara-ivory);
+  color: #FFFFFF;
 }
 .page-hero-title em {
   font-style: italic;
+  font-weight: 500;
   color: var(--clara-olive-deep);
 }
 .page-hero-dark .page-hero-title em {
@@ -320,7 +323,8 @@ html, body {
 }
 .editorial-card h3 {
   font-size: 26px;
-  color: var(--clara-olive-deep);
+  font-weight: 600;
+  color: var(--clara-heading);
   margin: 0 0 10px;
 }
 .editorial-card p {
@@ -407,7 +411,8 @@ html, body {
 }
 .cta-band h2 {
   font-size: clamp(30px, 3.6vw, 44px);
-  color: var(--clara-ivory);
+  font-weight: 600;
+  color: #FFFFFF;
   margin: 8px 0 12px;
 }
 .cta-band p {
@@ -433,7 +438,8 @@ html, body {
 }
 .booking-card h3 {
   font-size: 30px;
-  color: var(--clara-olive-deep);
+  font-weight: 600;
+  color: var(--clara-heading);
   margin: 0 0 8px;
 }
 .booking-card > p {
