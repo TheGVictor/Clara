@@ -3,3 +3,4 @@ telegram-bot/
 .env.*
 README.md
 .DS_Store
+.taste-skill/

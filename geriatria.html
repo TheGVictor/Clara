@@ -11,278 +11,210 @@
   <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/styles/tokens.css" />
-  <link rel="stylesheet" href="assets/styles/site.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/taste/font.css" />
+  <link rel="stylesheet" href="assets/taste/menu.css" />
+  <link rel="stylesheet" href="assets/styles/editorial.css" />
 </head>
 <body>
 
-  <!-- Header -->
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="index.html" class="brand-link" aria-label="CLARA | Fisioterapia Domiciliar">
-        <img src="assets/logos/clara-logo-horizontal-dark.svg" alt="CLARA | FISIOTERAPIA DOMICILIAR" />
+  <header class="sub-header">
+    <nav class="sub-nav" data-ts-menu="Menu" aria-label="Navegação principal">
+      <a rel="home" href="index.html">
+        <img class="brand-mark-svg" src="assets/logos/clara-monograma-dark.svg" alt="" width="26" height="26" />
+        <span>CLARA</span>
       </a>
-
-      <nav class="nav-links" aria-label="Menu principal">
-        <a href="index.html">Início</a>
-        <a href="estrutura.html">Estrutura</a>
-        <a href="ortopedia.html">Ortopedia</a>
-        <a href="geriatria.html" class="active">Geriatria</a>
-        <a href="para-medicos.html">Médicos &amp; Condomínios</a>
-        <a href="index.html#contato" class="nav-cta">Agendar Avaliação</a>
-      </nav>
-
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMenu(this)">
-        Menu
-      </button>
-    </div>
-
-    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Menu móvel">
-      <a href="index.html" onclick="closeMenu()">Início</a>
-      <a href="estrutura.html" onclick="closeMenu()">Estrutura Completa</a>
-      <a href="ortopedia.html" onclick="closeMenu()">Fisioterapia Ortopédica</a>
-      <a href="geriatria.html" class="active" onclick="closeMenu()">Fisioterapia Geriátrica</a>
-      <a href="para-medicos.html" onclick="closeMenu()">Médicos &amp; Condomínios</a>
-      <a href="#agendar-geriatria" onclick="closeMenu()" style="color: var(--clara-olive-deep); font-weight: 600;">Agendar Avaliação →</a>
+      <a href="estrutura.html">Estrutura</a>
+      <a href="ortopedia.html">Ortopedia</a>
+      <a href="geriatria.html" aria-current="page">Geriatria</a>
+      <a href="para-medicos.html">Médicos e condomínios</a>
+      <a href="#agendar-geriatria" data-ts-keep>Agendar</a>
     </nav>
   </header>
 
-  <!-- Subpage Hero -->
-  <section class="page-hero">
-    <div class="container">
-      <div class="split-grid">
-        <div>
-          <div class="breadcrumb">
-            <a href="index.html">Início</a>
-            <span>·</span>
-            <span>Fisioterapia Geriátrica</span>
-          </div>
-          <h1 class="page-hero-title">
-            Mobilidade, equilíbrio e <em>autonomia em cada etapa da vida.</em>
-          </h1>
-          <p class="section-lead" style="margin-bottom: 28px;">
-            Cuidado fisioterapêutico domiciliar desenhado para preservar a independência, a segurança ao caminhar e a qualidade de vida durante o envelhecimento — respeitando o protagonismo do paciente, sem estereótipos de fragilidade e com monitoramento constante de sinais vitais.
-          </p>
-          <div style="display: flex; flex-wrap: wrap; gap: 14px;">
-            <a href="#agendar-geriatria" class="btn btn-primary">Agendar Avaliação Geriátrica</a>
-            <a href="estrutura.html" class="btn btn-outline">Ver Monitoramento &amp; Estrutura</a>
-          </div>
-        </div>
-
-        <div class="framed-photo">
-          <img src="assets/photos/fisioterapia-geriatrica.jpg" alt="Treinamento de equilíbrio e autonomia na Fisioterapia Geriátrica domiciliar" style="aspect-ratio: 4/3;" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Pilares da Fisioterapia Geriátrica -->
-  <section class="section section-offwhite">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-kicker">Envelhecimento Ativo &amp; Digno</div>
-        <h2 class="section-title">Por que o lar é o melhor cenário para treinar autonomia</h2>
-        <p class="section-lead">
-          Treinar equilíbrio, marcha e força dentro da própria residência permite trabalhar exatamente os percursos, móveis, degraus e gestos do dia a dia — trazendo segurança real para o paciente e tranquilidade para a família.
+  <section class="sub-hero">
+    <div class="sub-hero-grid">
+      <div>
+        <h1>Mobilidade e autonomia em cada etapa da vida</h1>
+        <p class="flow-prose" style="margin-bottom: 1.75rem;">
+          Fisioterapia geriátrica particular em domicílio focada em preservar independência, equilíbrio e segurança ao caminhar — respeitando o protagonismo do paciente idoso, sem estereótipos de fragilidade e com monitoramento constante de sinais vitais.
         </p>
-      </div>
-
-      <div class="grid-2">
-        <div class="editorial-card">
-          <span class="card-index">01</span>
-          <h3>Mobilidade e Autonomia</h3>
-          <p>Estímulo funcional progressivo para levantar-se com facilidade, caminhar com confiança, manter a independência em tarefas cotidianas e preservar a disposição física para atividades sociais e familiares.</p>
-        </div>
-
-        <div class="editorial-card">
-          <span class="card-index">02</span>
-          <h3>Treinamento de Equilíbrio &amp; Prevenção de Quedas</h3>
-          <p>Exercícios específicos de propriocepção, coordenação, reação postural e treino de marcha, acompanhados de orientações práticas e discretas sobre adaptação segura de tapetes, iluminação e apoios no lar.</p>
-        </div>
-
-        <div class="editorial-card">
-          <span class="card-index">03</span>
-          <h3>Manutenção da Capacidade Funcional</h3>
-          <p>Fortalecimento muscular orientado contra a perda natural de massa e força (sarcopenia), flexibilidade articular e resistência cardiovascular dosada individualmente.</p>
-        </div>
-
-        <div class="editorial-card">
-          <span class="card-index">04</span>
-          <h3>Recuperação Pós-Internação &amp; Cuidado Contínuo</h3>
-          <p>Retomada gradual da mobilidade após períodos de hospitalização, fraturas ou repouso prolongado, sempre respeitando o histórico médico e com relatórios objetivos para familiares e geriatras.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.9rem;">
+          <a class="ts-button" href="#agendar-geriatria">Agendar avaliação geriátrica</a>
+          <a class="ts-button ts-button-outline" href="estrutura.html">Ver monitoramento clínico</a>
         </div>
       </div>
 
-      <div class="ethics-note">
-        <strong>Compromisso Ético &amp; Respeito à Individualidade:</strong> Cada paciente tem uma história de saúde única. Toda conduta geriátrica é definida após avaliação clínica presencial, com metas realistas e foco em segurança e qualidade de vida — sem promessas irreais ou resultados assegurados.
+      <div>
+        <img src="assets/photos/fisioterapia-geriatrica.jpg" alt="Treinamento de equilíbrio e autonomia na Fisioterapia Geriátrica domiciliar" width="1200" height="896" />
       </div>
     </div>
   </section>
 
-  <!-- Segurança Clínica em Cada Sessão -->
-  <section class="section section-olive">
-    <div class="container">
-      <div class="split-grid">
-        <div class="framed-photo" style="border-color: rgba(212,191,153,0.35);">
-          <img src="assets/photos/estrutura-equipamentos.jpg" alt="Aparelho de pressão arterial, estetoscópio, oxímetro, maca portátil e materiais de equilíbrio levados ao domicílio" style="aspect-ratio: 4/3;" />
+  <main class="ts-flow">
+    <section class="band band-paper">
+      <div class="flow-grid piece-7">
+        <div class="heading-col">
+          <h2 class="flow-heading">Por que treinar autonomia dentro de casa</h2>
         </div>
 
-        <div>
-          <div class="section-kicker">Monitoramento &amp; Estrutura Inclusa</div>
-          <h2 class="section-title">Segurança clínica antes, durante e após cada exercício</h2>
-          <p class="section-lead" style="margin-bottom: 24px;">
-            A família não precisa adquirir equipamentos nem se preocupar com infraestrutura. Levamos todo o kit de avaliação clínica e treino higienizado até a residência:
+        <div class="records-col">
+          <dl style="margin: 0; border-top: 1px solid var(--rule);">
+            <div class="ledger-row">
+              <dt>Mobilidade e independência</dt>
+              <dd>Estímulo funcional progressivo para levantar-se com facilidade, caminhar com firmeza e preservar a disposição física para atividades cotidianas, sociais e familiares.</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Treinamento de equilíbrio e prevenção de quedas</dt>
+              <dd>Exercícios de propriocepção, coordenação e marcha aplicados diretamente aos percursos reais da residência, acompanhados de orientações discretas sobre tapetes, iluminação e apoios.</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Manutenção da capacidade funcional</dt>
+              <dd>Fortalecimento muscular dosado individualmente para prevenção de perda de força (sarcopenia), flexibilidade articular e resistência nas tarefas diárias.</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Recuperação pós-internação</dt>
+              <dd>Retomada gradual da mobilidade após períodos hospitalares, fraturas ou repouso prolongado, em diálogo claro com familiares, cuidadores e médico geriatra.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-deep">
+      <div class="flow-grid piece-2">
+        <div class="work">
+          <img src="assets/photos/estrutura-equipamentos.jpg" alt="Aparelho de pressão arterial, estetoscópio, oxímetro, maca portátil e materiais de equilíbrio levados ao domicílio" width="1200" height="896" />
+        </div>
+
+        <div class="heading-col">
+          <h2 class="flow-heading">Segurança clínica antes, durante e após o exercício</h2>
+          <p class="flow-prose" style="margin-top: 1rem;">
+            A família não precisa adquirir equipamentos. Levamos esfigmomanômetro para aferição de pressão arterial, estetoscópio, oxímetro de pulso para monitorar SpO₂ e frequência cardíaca, maca portátil ergonômica com enxoval higienizado e materiais de equilíbrio e fortalecimento leve.
           </p>
-          <ul class="check-list" style="margin-bottom: 28px;">
-            <li><strong>Aferição de pressão arterial (esfigmomanômetro)</strong> e ausculta com estetoscópio para acompanhamento seguro de pacientes hipertensos ou cardiopatas.</li>
-            <li><strong>Oxímetro de pulso</strong> para monitorar oxigenação (SpO₂) e frequência cardíaca durante os estímulos de movimento.</li>
-            <li><strong>Maca portátil ergonômica</strong> com enxoval exclusivo higienizado para alongamentos, mobilizações e terapia manual confortável.</li>
-            <li><strong>Equipamentos de equilíbrio e força</strong>: discos proprioceptivos, faixas elásticas de baixa a moderada resistência, halteres leves e tapete antiderrapante.</li>
-          </ul>
-          <a href="estrutura.html" class="btn btn-light">Ver Detalhes dos Equipamentos →</a>
+          <a class="text-link" href="estrutura.html">Ver detalhes dos equipamentos</a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Parceria com a Família -->
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-kicker">Tranquilidade para os Familiares</div>
-        <h2 class="section-title">Comunicação transparente com filhos, cuidadores e médicos</h2>
-        <p class="section-lead">
-          Muitas vezes quem busca a fisioterapia geriátrica são filhos ou familiares atentos ao bem-estar dos pais. Nosso protocolo de acompanhamento foi estruturado para oferecer clareza e confiança contínua.
-        </p>
-      </div>
-
-      <div class="grid-3">
-        <div class="editorial-card">
-          <h3>Vínculo Respeitoso</h3>
-          <p>Comunicação madura, paciente e acolhedora — tratando o paciente idoso sempre com autonomia, escuta ativa e dignidade.</p>
+    <section class="band band-paper">
+      <div class="flow-grid piece-6">
+        <div class="heading-col">
+          <h2 class="flow-heading">Cuidado respeitoso, relatórios claros e compromisso ético.</h2>
         </div>
-        <div class="editorial-card">
-          <h3>Relatórios para Família e Geriatra</h3>
-          <p>Atualizações objetivas sobre parâmetros vitais, adesão aos exercícios e evolução funcional sempre que solicitadas.</p>
-        </div>
-        <div class="editorial-card">
-          <h3>Pontualidade &amp; Constância</h3>
-          <p>Rotina previsível de dias e horários no próprio condomínio, favorecendo adesão ao tratamento sem o cansaço de deslocamentos.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Formulário Direto Geriatria -->
-  <section id="agendar-geriatria" class="section section-sand">
-    <div class="container">
-      <div class="split-grid" style="align-items: start;">
-        <div>
-          <div class="section-kicker">Atendimento Particular · São Paulo</div>
-          <h2 class="section-title">Converse sobre o acompanhamento para você ou seu familiar</h2>
-          <p class="section-lead" style="margin-bottom: 22px;">
-            Atendimento domiciliar particular nos bairros <strong>Jardins, Vila Nova Conceição, Moema, Higienópolis e Morumbi</strong>, com estrutura completa levada até a residência e emissão de recibo para reembolso ou IRPF.
+        <div class="context-col">
+          <p class="flow-prose">
+            Cada paciente possui uma história de saúde singular. Toda conduta geriátrica é estabelecida após avaliação clínica presencial, com objetivos realistas voltados à segurança e à qualidade de vida — sem promessas irreais ou resultados assegurados.
           </p>
-          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-            <a href="ortopedia.html" class="btn btn-outline">Ver Fisioterapia Ortopédica</a>
-            <a href="para-medicos.html" class="btn btn-outline">Para Médicos &amp; Condomínios</a>
-          </div>
+          <p class="flow-prose" style="margin-top: 1rem;">
+            Sempre que desejado, compartilhamos relatórios objetivos sobre parâmetros vitais, adesão e evolução funcional com filhos, familiares e o médico geriatra.
+          </p>
         </div>
+      </div>
+    </section>
 
-        <div class="booking-card">
-          <h3>Conversar sobre Fisioterapia Geriátrica</h3>
-          <p>Preencha brevemente e abra a conversa diretamente em nosso canal oficial de WhatsApp.</p>
-          <form onsubmit="sendWhatsApp(event)">
-            <div class="form-grid">
-              <div class="form-field">
-                <label for="g-nome">Seu nome</label>
-                <input id="g-nome" name="nome" type="text" placeholder="Paciente ou familiar responsável" required />
-              </div>
-              <div class="form-field">
-                <label for="g-bairro">Bairro em São Paulo</label>
-                <input id="g-bairro" name="bairro" type="text" placeholder="Ex.: Higienópolis, Jardins, Morumbi..." required />
-              </div>
-              <div class="form-field">
-                <label for="g-area">Objetivo principal</label>
-                <select id="g-area" name="area">
-                  <option value="Fisioterapia Geriátrica — Equilíbrio e Prevenção de Quedas">Equilíbrio e Prevenção de Quedas</option>
-                  <option value="Fisioterapia Geriátrica — Mobilidade e Manutenção Funcional">Mobilidade e Manutenção Funcional</option>
-                  <option value="Fisioterapia Geriátrica — Recuperação Pós-Internação">Recuperação Pós-Internação</option>
-                </select>
-              </div>
-              <div class="form-field">
-                <label for="g-periodo">Período preferido</label>
-                <select id="g-periodo" name="periodo">
-                  <option value="Manhã">Manhã</option>
-                  <option value="Tarde">Tarde</option>
-                  <option value="Flexível">Flexível</option>
-                </select>
-              </div>
-              <div class="form-field full">
-                <label for="g-detalhes">Breve relato (opcional)</label>
-                <textarea id="g-detalhes" name="detalhes" placeholder="Se desejar, compartilhe a idade aproximada ou o objetivo do acompanhamento."></textarea>
-              </div>
-              <div class="form-field full">
-                <button type="submit" class="btn btn-primary" style="width: 100%;">Iniciar Conversa no WhatsApp →</button>
-              </div>
+    <section class="band band-sand" id="agendar-geriatria">
+      <div class="flow-grid piece-8">
+        <div class="form-col">
+          <h2 class="flow-heading">Solicite a avaliação geriátrica</h2>
+          <p class="flow-prose" style="margin-top: 0.75rem;">
+            Atendimento domiciliar particular em Jardins, Vila Nova Conceição, Moema, Higienópolis e Morumbi, com emissão de recibo para reembolso ou IRPF.
+          </p>
+
+          <form class="clean-form" onsubmit="sendWhatsApp(event)">
+            <div class="clean-field">
+              <label for="g-nome">Seu nome</label>
+              <input id="g-nome" name="nome" type="text" placeholder="Paciente ou familiar responsável" required />
+            </div>
+            <div class="clean-field">
+              <label for="g-bairro">Bairro em São Paulo</label>
+              <input id="g-bairro" name="bairro" type="text" placeholder="Ex.: Higienópolis, Jardins, Morumbi" required />
+            </div>
+            <div class="clean-field">
+              <label for="g-area">Objetivo principal</label>
+              <select id="g-area" name="area">
+                <option value="Fisioterapia Geriátrica — Equilíbrio e Prevenção de Quedas">Equilíbrio e prevenção de quedas</option>
+                <option value="Fisioterapia Geriátrica — Mobilidade e Manutenção Funcional">Mobilidade e manutenção funcional</option>
+                <option value="Fisioterapia Geriátrica — Recuperação Pós-Internação">Recuperação pós-internação</option>
+              </select>
+            </div>
+            <div class="clean-field">
+              <label for="g-periodo">Período preferido</label>
+              <select id="g-periodo" name="periodo">
+                <option value="Manhã">Manhã</option>
+                <option value="Tarde">Tarde</option>
+                <option value="Flexível">Flexível</option>
+              </select>
+            </div>
+            <div class="clean-field span-2">
+              <label for="g-detalhes">Breve relato (opcional)</label>
+              <textarea id="g-detalhes" name="detalhes" placeholder="Se desejar, compartilhe a idade aproximada ou o objetivo do acompanhamento."></textarea>
+            </div>
+            <div class="clean-field span-2">
+              <button type="submit" class="ts-button">Abrir conversa no WhatsApp</button>
+              <p class="form-note">Sua mensagem será preparada localmente e aberta no canal oficial de WhatsApp.</p>
             </div>
           </form>
         </div>
+
+        <aside class="aside-col">
+          <ul class="direct-list">
+            <li><span>WhatsApp</span><strong data-clara-phone>(11) 99999-0000</strong></li>
+            <li><span>Instagram</span><strong data-clara-instagram>@clara.fisiodomiciliar</strong></li>
+            <li><span>E-mail</span><strong data-clara-email>contato@clarafisioterapia.com.br</strong></li>
+            <li><span>Registro</span><strong data-clara-crefito>CREFITO-3/000000-F</strong></li>
+          </ul>
+          <p style="margin-top: 1.25rem;">
+            <a class="text-link" href="ortopedia.html" style="margin-top: 0;">Ver Fisioterapia Ortopédica</a>
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="editorial-footer">
+    <div class="footer-grid">
+      <div>
+        <img src="assets/logos/clara-logo-horizontal-light.svg" alt="CLARA | FISIOTERAPIA DOMICILIAR" style="height: 38px; width: auto; margin-bottom: 0.9rem; display: block;" />
+        <p style="margin: 0; font-size: 0.95rem; line-height: 1.65; max-inline-size: 36ch;">
+          Cuidado individualizado em cada etapa da vida. Fisioterapia Ortopédica e Geriátrica particular em São Paulo.
+        </p>
+      </div>
+      <div>
+        <h3>Páginas</h3>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="estrutura.html">Estrutura no lar</a></li>
+          <li><a href="ortopedia.html">Fisioterapia Ortopédica</a></li>
+          <li><a href="para-medicos.html">Médicos e condomínios</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Materiais</h3>
+        <ul>
+          <li><a href="cartao-digital.html">Cartão de visita digital</a></li>
+          <li><a href="assets/pdf/Clara-Apresentacao-Profissional.pdf" target="_blank" rel="noopener">Apresentação (PDF)</a></li>
+          <li><a href="assets/pdf/Clara-Folder-Condominios.pdf" target="_blank" rel="noopener">Folder condomínios (PDF)</a></li>
+          <li><a href="brand-book.html">Manual de identidade visual</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contato</h3>
+        <ul>
+          <li><span data-clara-phone>(11) 99999-0000</span></li>
+          <li><span data-clara-instagram>@clara.fisiodomiciliar</span></li>
+          <li><span data-clara-email>contato@clarafisioterapia.com.br</span></li>
+          <li><a href="politica-de-privacidade.html">Privacidade e LGPD</a></li>
+        </ul>
       </div>
     </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-top">
-        <div>
-          <img src="assets/logos/clara-logo-horizontal-light.svg" alt="CLARA | FISIOTERAPIA DOMICILIAR" />
-          <p style="margin: 0; font-size: 13.5px; line-height: 1.7;">
-            Cuidado individualizado em cada etapa da vida. Fisioterapia Ortopédica e Geriátrica particular em São Paulo.
-          </p>
-        </div>
-        <div class="footer-col">
-          <h4>Especialidades</h4>
-          <ul>
-            <li><a href="ortopedia.html">Fisioterapia Ortopédica</a></li>
-            <li><a href="geriatria.html">Fisioterapia Geriátrica</a></li>
-            <li><a href="estrutura.html">Estrutura Levada até Você</a></li>
-            <li><a href="para-medicos.html">Para Médicos &amp; Condomínios</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Materiais</h4>
-          <ul>
-            <li><a href="cartao-digital.html">Cartão de Visita Digital</a></li>
-            <li><a href="assets/pdf/Clara-Apresentacao-Profissional.pdf" target="_blank">Apresentação (PDF)</a></li>
-            <li><a href="assets/pdf/Clara-Folder-Condominios.pdf" target="_blank">Folder Condomínios (PDF)</a></li>
-            <li><a href="brand-book.html">Brand Book</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Contato</h4>
-          <ul>
-            <li><span data-clara-phone>(11) 99999-0000</span></li>
-            <li><span data-clara-instagram>@clara.fisiodomiciliar</span></li>
-            <li><span data-clara-email>contato@clarafisioterapia.com.br</span></li>
-            <li><a href="politica-de-privacidade.html">Privacidade &amp; LGPD</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 CLARA | Fisioterapia Domiciliar · <span data-clara-crefito>CREFITO-3/000000-F</span> · São Paulo, SP</span>
-        <span><a href="politica-de-privacidade.html">Política de Privacidade</a> · <a href="brand-book.html">Identidade Visual</a></span>
-      </div>
+    <div class="footer-base">
+      <span>CLARA | Fisioterapia Domiciliar · <span data-clara-crefito>CREFITO-3/000000-F</span></span>
+      <span>São Paulo, SP</span>
     </div>
   </footer>
 
-  <a class="wa-float" data-wa-message="Olá! Gostaria de informações sobre Fisioterapia Geriátrica domiciliar particular." href="https://wa.me/5511999990000" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-    <span>WhatsApp</span>
-  </a>
-
+  <script src="assets/taste/menu.js" defer></script>
   <script src="assets/scripts/site.js"></script>
 </body>
 </html>
