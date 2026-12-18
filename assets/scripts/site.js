@@ -48,13 +48,13 @@ function sendWhatsApp(e) {
   const detalhes = (form.querySelector('[name="detalhes"]')?.value || "").trim();
   const origem = form.dataset.origin || "";
 
-  let msg = `Olá, Clara! Meu nome é ${nome}.\n`;
+  let msg = `Olá! Meu nome é ${nome}.\n`;
   if (origem === "medico") {
     msg += `Sou médico(a) / representante clínico e gostaria de encaminhar ou alinhar um acompanhamento domiciliar particular em *${bairro}*.\n`;
   } else if (origem === "condominio") {
     msg += `Entro em contato pelo condomínio em *${bairro}* sobre atendimento domiciliar particular.\n`;
   } else {
-    msg += `Gostaria de informações sobre atendimento domiciliar particular em *${bairro}*.\n`;
+    msg += `Gostaria de informações sobre atendimento domiciliar particular da CLARA Fisioterapia em *${bairro}*.\n`;
   }
   msg += `• Interesse: ${area}\n`;
   msg += `• Período preferido: ${periodo}`;

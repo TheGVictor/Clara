@@ -9,7 +9,7 @@ Identidade visual completa, sofisticada e clinicamente confiável desenvolvida p
 ## Direção de Marca
 
 - **Posicionamento:** Estética *quiet luxury* de saúde e bem-estar — elegância atemporal, discrição, credibilidade técnica e cuidado humanizado, sem ostentação nem visual genérico hospitalar.
-- **Diferencial Estrutural:** A comunicação evidencia em todos os pontos de contato que **a Clara leva toda a estrutura clínica até a residência do paciente** (maca portátil ergonômica com enxoval higienizado, monitoramento de sinais vitais com aparelho de pressão arterial, oxímetro e estetoscópio, materiais de cinesioterapia e equilíbrio e recursos terapêuticos portáteis quando indicados).
+- **Diferencial Estrutural:** A comunicação evidencia em todos os pontos de contato que **toda a estrutura clínica é levada até a residência do paciente** (maca portátil ergonômica com enxoval higienizado, monitoramento de sinais vitais com aparelho de pressão arterial, oxímetro e estetoscópio, materiais de cinesioterapia e equilíbrio e recursos terapêuticos portáteis quando indicados).
 - **Ética Clínica (COFFITO):** Comunicação responsável e transparente, sem promessas de cura definitiva ou resultados garantidos.
 
 ### Paleta de Cores
@@ -51,14 +51,14 @@ Identidade visual completa, sofisticada e clinicamente confiável desenvolvida p
 Todas as fotografias conceituais em [`assets/photos/`](assets/photos/) seguem a mesma paleta natural e iluminação difusa:
 - `hero-atendimento-domiciliar.jpg` — Sessão domiciliar ortopédica em residência paulistana iluminada.
 - `fisioterapia-geriatrica.jpg` — Fisioterapia geriátrica ativa com foco em equilíbrio e dignidade.
-- `estrutura-equipamentos.jpg` — Maca portátil, aparelho de pressão, estetoscópio, oxímetro e materiais levados pela Clara.
-- `retrato-clara.jpg` — Retrato editorial institucional com vestimenta minimalista.
+- `estrutura-equipamentos.jpg` — Maca portátil, aparelho de pressão, estetoscópio, oxímetro e materiais clínicos portáteis.
+- `retrato-clara.jpg` — Fotografia editorial institucional com vestimenta clínica minimalista.
 
 ---
 
-## Como Personalizar Dados Reais da Clara
+## Como Personalizar Dados Institucionais
 
-Antes de publicar ou enviar para gráfica, basta substituir os dados ilustrativos nos arquivos HTML e em `clara-fisioterapia.vcf`:
+Antes de publicar ou enviar para gráfica, basta substituir os dados ilustrativos em `assets/scripts/site.js`, nos documentos HTML e em `clara-fisioterapia.vcf`:
 - **CREFITO:** `CREFITO-3/000000-F`
 - **WhatsApp:** `(11) 99999-0000` / `5511999990000`
 - **E-mail:** `contato@clarafisioterapia.com.br`
