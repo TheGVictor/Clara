@@ -29,9 +29,9 @@ html, body {
   border-bottom: 1px solid var(--clara-border);
 }
 .header-inner {
-  max-width: 1240px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 15px 32px;
+  padding: 16px 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -123,7 +123,7 @@ html, body {
 
 /* Containers & Sections */
 .container {
-  max-width: 1240px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 32px;
 }
@@ -148,14 +148,14 @@ html, body {
 }
 .section-kicker {
   font-size: 11px;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--clara-champagne);
+  color: #78603B;
   display: inline-flex;
   align-items: center;
   gap: 12px;
   margin-bottom: 14px;
-  font-weight: 500;
+  font-weight: 600;
 }
 .section-kicker::after {
   content: "";
@@ -311,6 +311,12 @@ html, body {
   border-radius: var(--radius-md);
   padding: 32px;
   box-shadow: var(--shadow-subtle);
+  transition: transform 0.28s var(--ease-luxury), box-shadow 0.28s var(--ease-luxury), border-color 0.28s;
+}
+.editorial-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+  border-color: rgba(184, 155, 106, 0.45);
 }
 .editorial-card h3 {
   font-size: 26px;
