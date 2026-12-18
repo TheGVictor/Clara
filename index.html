@@ -5,6 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CLARA | Fisioterapia Domiciliar Particular em São Paulo</title>
   <meta name="description" content="Fisioterapia Ortopédica e Geriátrica domiciliar particular em São Paulo (Jardins, Moema, Morumbi, Higienópolis e Vila Nova Conceição). Clara leva toda a estrutura clínica até a sua residência: maca portátil, aferição de pressão arterial, oxímetro e materiais higienizados." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="CLARA | Fisioterapia Domiciliar Particular em São Paulo" />
+  <meta property="og:description" content="Cuidado especializado, no conforto do seu lar. Fisioterapia Ortopédica e Geriátrica particular com toda a estrutura clínica levada até você." />
+  <meta property="og:image" content="assets/photos/hero-atendimento-domiciliar.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalBusiness",
+    "name": "CLARA | Fisioterapia Domiciliar",
+    "description": "Atendimento domiciliar particular de Fisioterapia Ortopédica e Geriátrica em São Paulo, levando maca portátil, monitoramento de sinais vitais e equipamentos higienizados até a residência do paciente.",
+    "medicalSpecialty": ["Orthopedic", "Geriatric", "Physiotherapy"],
+    "areaServed": [
+      "Jardins, São Paulo",
+      "Vila Nova Conceição, São Paulo",
+      "Moema, São Paulo",
+      "Higienópolis, São Paulo",
+      "Morumbi, São Paulo"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "São Paulo",
+      "addressRegion": "SP",
+      "addressCountry": "BR"
+    }
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -783,8 +810,8 @@
     }
     .footer-top {
       display: grid;
-      grid-template-columns: 1.3fr 1fr 1fr;
-      gap: 40px;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr;
+      gap: 36px;
       padding-bottom: 42px;
       border-bottom: 1px solid rgba(212, 191, 153, 0.2);
     }
@@ -917,10 +944,10 @@
       </a>
 
       <nav class="nav-links" aria-label="Menu principal">
-        <a href="#estrutura">Estrutura</a>
-        <a href="#especialidades">Especialidades</a>
-        <a href="#sobre">Sobre Clara</a>
-        <a href="#como-funciona">Como Funciona</a>
+        <a href="estrutura.html">Estrutura</a>
+        <a href="ortopedia.html">Ortopedia</a>
+        <a href="geriatria.html">Geriatria</a>
+        <a href="para-medicos.html">Médicos &amp; Condomínios</a>
         <a href="#regioes">Regiões</a>
         <a href="#duvidas">Dúvidas</a>
         <a href="#contato" class="nav-cta">Agendar Avaliação</a>
@@ -932,10 +959,10 @@
     </div>
 
     <nav id="mobileDrawer" class="mobile-drawer" aria-label="Menu móvel">
-      <a href="#estrutura" onclick="closeMenu()">Estrutura Completa</a>
-      <a href="#especialidades" onclick="closeMenu()">Especialidades</a>
-      <a href="#sobre" onclick="closeMenu()">Sobre a Clara</a>
-      <a href="#como-funciona" onclick="closeMenu()">Como Funciona</a>
+      <a href="estrutura.html" onclick="closeMenu()">Estrutura Completa</a>
+      <a href="ortopedia.html" onclick="closeMenu()">Fisioterapia Ortopédica</a>
+      <a href="geriatria.html" onclick="closeMenu()">Fisioterapia Geriátrica</a>
+      <a href="para-medicos.html" onclick="closeMenu()">Médicos &amp; Condomínios</a>
       <a href="#regioes" onclick="closeMenu()">Regiões Atendidas</a>
       <a href="#duvidas" onclick="closeMenu()">Perguntas Frequentes</a>
       <a href="#contato" onclick="closeMenu()" style="color: var(--clara-olive-deep); font-weight: 600;">Agendar Avaliação →</a>
@@ -1049,6 +1076,10 @@
           <div class="equip-note">
             <strong>Protocolo de Biossegurança:</strong> todos os materiais passam por higienização cuidadosa entre um atendimento e outro. Basta um pequeno espaço confortável na sala ou dormitório.
           </div>
+
+          <div style="margin-top: 24px;">
+            <a href="estrutura.html" class="btn btn-light">Ver Inventário &amp; Biossegurança →</a>
+          </div>
         </div>
       </div>
     </div>
@@ -1082,7 +1113,10 @@
                 <li><strong>Acompanhamento individualizado</strong> com reavaliação contínua e diálogo com o ortopedista.</li>
               </ul>
             </div>
-            <a href="#contato" class="btn btn-outline" onclick="presetArea('Fisioterapia Ortopédica')">Consultar para Ortopedia</a>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <a href="ortopedia.html" class="btn btn-primary">Ver Página de Ortopedia</a>
+              <a href="#contato" class="btn btn-outline" onclick="presetArea('Fisioterapia Ortopédica')">Agendar</a>
+            </div>
           </div>
         </article>
 
@@ -1102,7 +1136,10 @@
                 <li><strong>Qualidade de vida no envelhecimento</strong> com escuta, dignidade e parceria com a família.</li>
               </ul>
             </div>
-            <a href="#contato" class="btn btn-outline" onclick="presetArea('Fisioterapia Geriátrica')">Consultar para Geriatria</a>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <a href="geriatria.html" class="btn btn-primary">Ver Página de Geriatria</a>
+              <a href="#contato" class="btn btn-outline" onclick="presetArea('Fisioterapia Geriátrica')">Agendar</a>
+            </div>
           </div>
         </article>
       </div>
@@ -1323,15 +1360,15 @@
           <div class="contact-info-list">
             <div class="contact-info-item">
               <span>WhatsApp Business</span>
-              <strong>(11) 99999-0000</strong>
+              <strong data-clara-phone>(11) 99999-0000</strong>
             </div>
             <div class="contact-info-item">
               <span>Instagram</span>
-              <strong>@clara.fisiodomiciliar</strong>
+              <strong data-clara-instagram>@clara.fisiodomiciliar</strong>
             </div>
             <div class="contact-info-item">
               <span>E-mail Profissional</span>
-              <strong>contato@clarafisioterapia.com.br</strong>
+              <strong data-clara-email>contato@clarafisioterapia.com.br</strong>
             </div>
             <div class="contact-info-item">
               <span>Horário de Atendimento</span>
@@ -1408,30 +1445,39 @@
         </div>
 
         <div class="footer-col">
-          <h4>Navegação</h4>
+          <h4>Páginas</h4>
           <ul>
-            <li><a href="#estrutura">Estrutura Levada até Você</a></li>
-            <li><a href="#especialidades">Ortopedia &amp; Geriatria</a></li>
-            <li><a href="#sobre">Sobre a Clara</a></li>
-            <li><a href="#regioes">Regiões Atendidas</a></li>
-            <li><a href="#duvidas">Perguntas Frequentes</a></li>
+            <li><a href="estrutura.html">Estrutura Levada até Você</a></li>
+            <li><a href="ortopedia.html">Fisioterapia Ortopédica</a></li>
+            <li><a href="geriatria.html">Fisioterapia Geriátrica</a></li>
+            <li><a href="para-medicos.html">Para Médicos &amp; Condomínios</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Materiais &amp; Contato</h4>
+          <h4>Materiais</h4>
           <ul>
             <li><a href="cartao-digital.html">Cartão de Visita Digital</a></li>
-            <li><a href="assets/pdf/Clara-Apresentacao-Profissional.pdf" target="_blank">Apresentação Profissional (PDF)</a></li>
-            <li><a href="assets/pdf/Clara-Folder-Condominios.pdf" target="_blank">Folder para Condomínios (PDF)</a></li>
+            <li><a href="assets/pdf/Clara-Apresentacao-Profissional.pdf" target="_blank">Apresentação (PDF)</a></li>
+            <li><a href="assets/pdf/Clara-Folder-Condominios.pdf" target="_blank">Folder Condomínios (PDF)</a></li>
             <li><a href="brand-book.html">Identidade Visual &amp; Brand Book</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contato &amp; Ética</h4>
+          <ul>
+            <li><span data-clara-phone>(11) 99999-0000</span></li>
+            <li><span data-clara-instagram>@clara.fisiodomiciliar</span></li>
+            <li><span data-clara-email>contato@clarafisioterapia.com.br</span></li>
+            <li><a href="politica-de-privacidade.html">Privacidade &amp; LGPD</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 CLARA | Fisioterapia Domiciliar · CREFITO-3/000000-F · São Paulo, SP</span>
-        <span>Atendimento ético e individualizado · <a href="brand-book.html">Acessar Brand Book</a></span>
+        <span>© 2026 CLARA | Fisioterapia Domiciliar · <span data-clara-crefito>CREFITO-3/000000-F</span> · São Paulo, SP</span>
+        <span>Atendimento ético e individualizado · <a href="politica-de-privacidade.html">Privacidade &amp; LGPD</a> · <a href="brand-book.html">Brand Book</a></span>
       </div>
     </div>
   </footer>
@@ -1439,6 +1485,7 @@
   <!-- Floating Discreet WhatsApp Button -->
   <a
     class="wa-float"
+    data-wa-message="Olá Clara, gostaria de mais informações sobre fisioterapia domiciliar particular."
     href="https://wa.me/5511999990000?text=Ol%C3%A1%20Clara%2C%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20fisioterapia%20domiciliar%20particular."
     target="_blank"
     rel="noopener"
@@ -1450,39 +1497,6 @@
     <span>WhatsApp</span>
   </a>
 
-  <script>
-    function toggleMenu(btn) {
-      const drawer = document.getElementById('mobileDrawer');
-      const isOpen = drawer.classList.toggle('open');
-      btn.setAttribute('aria-expanded', String(isOpen));
-    }
-    function closeMenu() {
-      const drawer = document.getElementById('mobileDrawer');
-      drawer.classList.remove('open');
-    }
-    function presetArea(val) {
-      const select = document.getElementById('area');
-      if (select) select.value = val;
-    }
-    function sendWhatsApp(e) {
-      e.preventDefault();
-      const nome = document.getElementById('nome').value.trim();
-      const bairro = document.getElementById('bairro').value.trim();
-      const area = document.getElementById('area').value;
-      const periodo = document.getElementById('periodo').value;
-      const detalhes = document.getElementById('detalhes').value.trim();
-
-      let msg = `Olá, Clara! Meu nome é ${nome}.\n`;
-      msg += `Gostaria de informações sobre atendimento domiciliar particular em *${bairro}*.\n`;
-      msg += `• Interesse: ${area}\n`;
-      msg += `• Período preferido: ${periodo}`;
-      if (detalhes) {
-        msg += `\n• Observações: ${detalhes}`;
-      }
-
-      const url = `https://wa.me/5511999990000?text=${encodeURIComponent(msg)}`;
-      window.open(url, '_blank', 'noopener');
-    }
-  </script>
+  <script src="assets/scripts/site.js"></script>
 </body>
 </html>

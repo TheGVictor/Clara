@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /telegram-bot/
+
+Sitemap: https://thegvictor.github.io/Clara/sitemap.xml

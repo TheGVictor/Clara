@@ -31,11 +31,12 @@ Identidade visual completa, sofisticada e clinicamente confiável desenvolvida p
 
 ---
 
-## Estrutura do Projeto & 8 Aplicações Prontas
+## Estrutura do Projeto — Site Multi-Páginas & 8 Aplicações Prontas
 
-| # | Aplicação | Arquivos |
+| # | Entrega | Arquivos |
 |---|---|---|
-| **Site** | **Site Oficial Responsivo (Clara Fisioterapia Domiciliar)** | [`index.html`](index.html) |
+| **Site** | **Site Oficial Completo (Home + 5 Páginas Dedicadas)** | [`index.html`](index.html) · [`estrutura.html`](estrutura.html) · [`ortopedia.html`](ortopedia.html) · [`geriatria.html`](geriatria.html) · [`para-medicos.html`](para-medicos.html) · [`politica-de-privacidade.html`](politica-de-privacidade.html) |
+| **Config** | **Configuração Centralizada & SEO** | [`assets/scripts/site.js`](assets/scripts/site.js) · [`assets/styles/site.css`](assets/styles/site.css) · [`sitemap.xml`](sitemap.xml) · [`robots.txt`](robots.txt) |
 | **Hub** | **Brand Book Interativo Completo** | [`brand-book.html`](brand-book.html) |
 | **01** | **Logotipo Principal & Versão Reduzida (7 SVGs)** | [`assets/logos/`](assets/logos/) |
 | **02** | **Cartão de Visita Digital Interativo + vCard** | [`cartao-digital.html`](cartao-digital.html) · [`clara-fisioterapia.vcf`](clara-fisioterapia.vcf) |
