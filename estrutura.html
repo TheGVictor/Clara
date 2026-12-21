@@ -8,16 +8,24 @@
   <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/styles/tokens.css" />
   <link rel="stylesheet" href="assets/styles/site.css" />
 </head>
 <body>
-
   <header class="site-header">
     <div class="header-inner">
       <a href="index.html" class="brand-link" aria-label="CLARA | Fisioterapia Domiciliar">
-        <img src="assets/logos/clara-logo-horizontal-dark.svg" alt="CLARA | FISIOTERAPIA DOMICILIAR" />
+        <svg class="brand-monogram" viewBox="0 0 112 112" fill="none" aria-hidden="true">
+          <path d="M 86 24.5 C 76.5 15.5, 63.5 12.5, 50.5 14.5 C 29.5 17.8, 17 35.8, 17 57 C 17 78.2, 29.5 96.2, 50.5 99.5 C 63.5 101.5, 76.5 98.5, 86 89.5" stroke="#223125" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M 52 86 C 52 64, 53 44.5, 61.5 34.5 C 69 26, 80.5 26.5, 93 30.5" stroke="#223125" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M 41 58 C 54.5 54.5, 68.5 54.5, 82 57.5" stroke="#B89B6A" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-lockup">
+          <span class="brand-name">CLARA</span>
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-sub"><span>Fisioterapia</span><span>Domiciliar</span></span>
+        </span>
       </a>
       <nav class="nav-links" aria-label="Menu principal">
         <a href="index.html#sobre">Sobre Clara</a>
@@ -27,7 +35,11 @@
         <a href="para-medicos.html">Médicos assistentes</a>
         <a href="index.html#contato" class="nav-cta">Falar no WhatsApp</a>
       </nav>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMenu(this)">Menu</button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Abrir menu" onclick="toggleMenu(this)">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        <span>Menu</span>
+      </button>
     </div>
     <nav id="mobileDrawer" class="mobile-drawer" aria-label="Menu móvel">
       <a href="index.html" onclick="closeMenu()">Início</a>
@@ -35,121 +47,134 @@
       <a href="geriatria.html" onclick="closeMenu()">Fisioterapia Geriátrica</a>
       <a href="estrutura.html" onclick="closeMenu()">Estrutura domiciliar</a>
       <a href="para-medicos.html" onclick="closeMenu()">Médicos assistentes</a>
-      <a href="index.html#contato" onclick="closeMenu()" style="font-weight: 600; color: var(--clara-olive-deep);">Falar no WhatsApp</a>
+      <a href="index.html#contato" onclick="closeMenu()">Falar no WhatsApp</a>
     </nav>
   </header>
 
-  <section class="page-hero-dark">
-    <div class="container">
-      <div class="split-grid">
-        <div>
-          <div class="breadcrumb"><a href="index.html">Início</a><span>·</span><span>Estrutura domiciliar</span></div>
-          <h1 class="page-hero-title">Os materiais necessários levados até a sua casa</h1>
-          <p class="section-lead" style="margin-bottom: 26px;">
-            O atendimento domiciliar não exige que o paciente ou a família compre equipamentos. Levo os materiais adequados a cada fase do tratamento, todos higienizados entre uma sessão e outra.
-          </p>
-          <a
-            class="btn btn-light"
-            data-wa-message="Olá, Clara! Vi a página sobre a estrutura domiciliar e gostaria de conversar sobre um atendimento."
-            href="https://wa.me/5511999990000"
-            target="_blank"
-            rel="noopener"
-          >
-            Conversar pelo WhatsApp
-          </a>
-        </div>
+  <main>
+    <section class="page-hero-dark">
+      <div class="container">
+        <div class="split-grid">
+          <div>
+            <div class="breadcrumb"><a href="index.html">Início</a><span>·</span><span>Estrutura domiciliar</span></div>
+            <h1 class="page-hero-title">Os materiais necessários levados até a sua casa</h1>
+            <p class="section-lead" style="margin-bottom: 28px;">
+              O atendimento domiciliar não exige que o paciente ou a família compre equipamentos. Levo os materiais adequados a cada fase do tratamento, todos higienizados entre uma sessão e outra.
+            </p>
+            <a
+              class="btn btn-light"
+              data-wa-message="Olá, Clara! Vi a página sobre a estrutura domiciliar e gostaria de conversar sobre um atendimento."
+              href="https://wa.me/5511999990000"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              Conversar pelo WhatsApp
+            </a>
+          </div>
 
-        <div class="framed-photo">
-          <img src="assets/photos/estrutura-equipamentos.jpg" alt="Maca portátil, aparelho de pressão, estetoscópio, oxímetro e materiais de fisioterapia domiciliar" style="aspect-ratio: 4/3;" />
+          <div class="framed-photo">
+            <img src="assets/photos/estrutura-equipamentos.jpg" alt="Maca portátil, aparelho de pressão, estetoscópio, oxímetro e materiais de fisioterapia domiciliar" style="aspect-ratio: 4 / 3;" />
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section section-offwhite">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-label">O que acompanha cada visita</span>
-        <h2 class="section-title">Equipamentos e cuidados de higiene</h2>
-        <p class="section-lead">
-          O atendimento em casa tem vantagens próprias — como praticar no ambiente real onde o paciente vive — e conta com os materiais portáteis adequados para cada caso.
-        </p>
-      </div>
-
-      <dl class="facts-dl" style="margin-top: 0;">
-        <div class="facts-row">
-          <dt>Maca portátil</dt>
-          <dd>Estrutura firme e confortável, montada em poucos minutos na sala ou no quarto, sempre com revestimento higienizado e lençol exclusivo para cada paciente.</dd>
-        </div>
-        <div class="facts-row">
-          <dt>Sinais vitais</dt>
-          <dd>Aparelho de pressão arterial, estetoscópio e oxímetro de pulso para acompanhar pressão, batimentos e oxigenação antes, durante e após os exercícios quando indicado.</dd>
-        </div>
-        <div class="facts-row">
-          <dt>Exercícios e equilíbrio</dt>
-          <dd>Faixas elásticas de diferentes resistências, halteres leves, discos de equilíbrio, bolas e tapete antiderrapante, escolhidos conforme o plano de cada paciente.</dd>
-        </div>
-        <div class="facts-row">
-          <dt>Recursos complementares</dt>
-          <dd>Aparelhos portáteis de eletroterapia para alívio de dor ou estímulo muscular e recursos de liberação miofascial, utilizados somente quando indicados na avaliação.</dd>
-        </div>
-        <div class="facts-row">
-          <dt>Higienização</dt>
-          <dd>Limpeza cuidadosa das mãos, da maca e dos acessórios antes e depois de cada atendimento, com troca completa do lençol entre pacientes.</dd>
-        </div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- Simulador movido da Home para cá (para quem deseja aprofundar por objetivo) -->
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-label">Detalhamento por objetivo</span>
-        <h2 class="section-title">O que costuma ser utilizado em cada situação</h2>
-        <p class="section-lead">
-          Selecione abaixo um objetivo comum para ver exemplos do que levo e do espaço recomendado na residência. A definição final é sempre feita na avaliação presencial.
-        </p>
-      </div>
-
-      <div class="sim-tabs" role="group" aria-label="Selecionar objetivo">
-        <button type="button" class="sim-tab" data-session="posop" aria-pressed="true">Pós-operatório ortopédico</button>
-        <button type="button" class="sim-tab" data-session="geriatria" aria-pressed="false">Equilíbrio e geriatria</button>
-        <button type="button" class="sim-tab" data-session="coluna" aria-pressed="false">Dores na coluna e articulações</button>
-      </div>
-
-      <div class="sim-panel" aria-live="polite">
-        <div>
-          <h3 id="simTitle">Pós-operatório ortopédico</h3>
-          <p class="section-lead" id="simSummary" style="font-size: 15.5px;">
-            Indicado após cirurgias de joelho, quadril, ombro ou coluna, quando evitar deslocamentos nas primeiras semanas traz mais conforto e segurança.
+    <section class="section section-offwhite">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">O que acompanha cada visita</span>
+          <h2 class="section-title">Equipamentos e cuidados de higiene</h2>
+          <p class="section-lead">
+            O atendimento em casa tem vantagens próprias — como praticar no ambiente real onde o paciente vive — e conta com os materiais portáteis adequados para cada caso.
           </p>
         </div>
 
         <dl class="facts-dl" style="margin-top: 0;">
           <div class="facts-row">
-            <dt>Materiais levados</dt>
-            <dd id="simEquip">Maca portátil com lençol higienizado, recursos portáteis de apoio para alívio de dor quando indicados e acessórios de ganho gradual de mobilidade.</dd>
+            <dt>Maca portátil</dt>
+            <dd>Estrutura firme e confortável, montada em poucos minutos na sala ou no quarto, sempre com revestimento higienizado e lençol exclusivo para cada paciente.</dd>
           </div>
           <div class="facts-row">
-            <dt>Acompanhamento</dt>
-            <dd id="simVitals">Verificação de sinais vitais quando indicado, controle de inchaço, dor e amplitude de movimento seguindo rigorosamente as orientações do cirurgião.</dd>
+            <dt>Sinais vitais</dt>
+            <dd>Aparelho de pressão arterial, estetoscópio e oxímetro de pulso para acompanhar pressão, batimentos e oxigenação antes, durante e após os exercícios quando indicado.</dd>
           </div>
           <div class="facts-row">
-            <dt>Em casa</dt>
-            <dd id="simPrep">Espaço livre de cerca de 2 m × 2 m, roupas confortáveis e resumo de alta ou exames recentes na primeira visita.</dd>
+            <dt>Exercícios e equilíbrio</dt>
+            <dd>Faixas elásticas de diferentes resistências, halteres leves, discos de equilíbrio, bolas e tapete antiderrapante, escolhidos conforme o plano de cada paciente.</dd>
+          </div>
+          <div class="facts-row">
+            <dt>Recursos complementares</dt>
+            <dd>Aparelhos portáteis de eletroterapia para alívio de dor ou estímulo muscular e recursos de liberação miofascial, utilizados somente quando indicados na avaliação.</dd>
+          </div>
+          <div class="facts-row">
+            <dt>Higienização</dt>
+            <dd>Limpeza cuidadosa das mãos, da maca e dos acessórios antes e depois de cada atendimento, com troca completa do lençol entre pacientes.</dd>
           </div>
         </dl>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Detalhamento por objetivo</span>
+          <h2 class="section-title">O que costuma ser utilizado em cada situação</h2>
+          <p class="section-lead">
+            Selecione abaixo um objetivo comum para ver exemplos do que levo e do espaço recomendado na residência. A definição final é sempre feita na avaliação presencial.
+          </p>
+        </div>
+
+        <div class="sim-tabs" role="group" aria-label="Selecionar objetivo">
+          <button type="button" class="sim-tab" data-session="posop" aria-pressed="true">Pós-operatório ortopédico</button>
+          <button type="button" class="sim-tab" data-session="geriatria" aria-pressed="false">Equilíbrio e geriatria</button>
+          <button type="button" class="sim-tab" data-session="coluna" aria-pressed="false">Dores na coluna e articulações</button>
+        </div>
+
+        <div class="sim-panel" aria-live="polite">
+          <div>
+            <h3 id="simTitle">Pós-operatório ortopédico</h3>
+            <p class="section-lead" id="simSummary" style="font-size: 15.5px;">
+              Indicado após cirurgias de joelho, quadril, ombro ou coluna, quando evitar deslocamentos nas primeiras semanas traz mais conforto e segurança.
+            </p>
+          </div>
+
+          <dl class="facts-dl" style="margin-top: 0;">
+            <div class="facts-row">
+              <dt>Materiais levados</dt>
+              <dd id="simEquip">Maca portátil com lençol higienizado, recursos portáteis de apoio para alívio de dor quando indicados e acessórios de ganho gradual de mobilidade.</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Acompanhamento</dt>
+              <dd id="simVitals">Verificação de sinais vitais quando indicado, controle de inchaço, dor e amplitude de movimento seguindo rigorosamente as orientações do cirurgião.</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Em casa</dt>
+              <dd id="simPrep">Espaço livre de cerca de 2 m × 2 m, roupas confortáveis e resumo de alta ou exames recentes na primeira visita.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
         <div>
-          <img src="assets/logos/clara-logo-horizontal-light.svg" alt="CLARA | FISIOTERAPIA DOMICILIAR" />
-          <p style="margin: 0; font-size: 14px; line-height: 1.7;">Cuidado especializado, no conforto do seu lar. Atendimento domiciliar particular em São Paulo.</p>
+          <a href="index.html" class="brand-link brand-link--light" aria-label="CLARA | Fisioterapia Domiciliar">
+            <svg class="brand-monogram" viewBox="0 0 112 112" fill="none" aria-hidden="true">
+              <path d="M 86 24.5 C 76.5 15.5, 63.5 12.5, 50.5 14.5 C 29.5 17.8, 17 35.8, 17 57 C 17 78.2, 29.5 96.2, 50.5 99.5 C 63.5 101.5, 76.5 98.5, 86 89.5" stroke="#F7F4EF" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M 52 86 C 52 64, 53 44.5, 61.5 34.5 C 69 26, 80.5 26.5, 93 30.5" stroke="#F7F4EF" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M 41 58 C 54.5 54.5, 68.5 54.5, 82 57.5" stroke="#DFCA9F" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-lockup">
+              <span class="brand-name">CLARA</span>
+              <span class="brand-divider" aria-hidden="true"></span>
+              <span class="brand-sub"><span>Fisioterapia</span><span>Domiciliar</span></span>
+            </span>
+          </a>
+          <p class="footer-brand-copy">Cuidado especializado, no conforto do seu lar. Fisioterapia ortopédica e geriátrica particular realizada pessoalmente em domicílio em São Paulo.</p>
         </div>
         <div class="footer-col">
           <h4>Páginas</h4>
@@ -157,7 +182,7 @@
             <li><a href="index.html">Início</a></li>
             <li><a href="ortopedia.html">Fisioterapia Ortopédica</a></li>
             <li><a href="geriatria.html">Fisioterapia Geriátrica</a></li>
-            <li><a href="para-medicos.html">Médicos assistentes</a></li>
+            <li><a href="para-medicos.html">Médicos assistentes e condomínios</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -172,19 +197,24 @@
         <div class="footer-col">
           <h4>Contato</h4>
           <ul>
-            <li><span data-clara-phone>(11) 99999-0000</span></li>
-            <li><span data-clara-instagram>@clara.fisiodomiciliar</span></li>
-            <li><span data-clara-email>contato@clarafisioterapia.com.br</span></li>
+            <li><a data-wa-message="Olá, Clara! Gostaria de falar sobre fisioterapia domiciliar." href="https://wa.me/5511999990000" target="_blank" rel="noopener"><span data-clara-phone>(11) 99999-0000</span></a></li>
+            <li><a data-clara-instagram-link href="https://instagram.com/clara.fisiodomiciliar" target="_blank" rel="noopener"><span data-clara-instagram>@clara.fisiodomiciliar</span></a></li>
+            <li><a data-clara-email-link href="mailto:contato@clarafisioterapia.com.br"><span data-clara-email>contato@clarafisioterapia.com.br</span></a></li>
             <li><a href="politica-de-privacidade.html">Privacidade e LGPD</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>CLARA | Fisioterapia Domiciliar · <span data-clara-crefito>CREFITO-3/[inserir número]</span> · São Paulo, SP</span>
+        <span>CLARA | Fisioterapia Domiciliar · <span data-clara-crefito>CREFITO-3 · São Paulo</span></span>
         <span><a href="politica-de-privacidade.html">Política de Privacidade</a></span>
       </div>
     </div>
   </footer>
+
+  <a class="wa-float" data-wa-message="Olá, Clara! Vi a página de estrutura domiciliar e gostaria de tirar uma dúvida." href="https://wa.me/5511999990000" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span>Falar no WhatsApp</span>
+  </a>
 
   <script src="assets/scripts/site.js"></script>
   <script>

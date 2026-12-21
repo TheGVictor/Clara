@@ -4,47 +4,48 @@
    ========================================================================== */
 
 :root {
-  /* Paleta Principal - Bases */
-  --clara-ivory: #F7F4EF;          /* Marfim Mineral - fundo principal */
-  --clara-offwhite: #FDFBF7;       /* Off-White Puro - cartões e superfícies */
-  --clara-sand: #E8DFD3;           /* Bege Areia - blocos editoriais */
-  --clara-linen: #D6C9B8;          /* Linho Suave - bordas e superfícies neutras */
-  --clara-nude: #CBBBA6;           /* Nude Sofisticado - detalhes neutros */
+  /* Paleta Principal — Bases */
+  --clara-ivory: #F7F4EF;           /* Marfim Mineral — fundo principal */
+  --clara-offwhite: #FDFBF7;        /* Off-White Puro — superfícies elevadas */
+  --clara-sand: #EFE9DF;            /* Bege Areia Suave — seções de destaque */
+  --clara-linen: #DDD2C3;           /* Linho Suave — bordas estruturais */
+  --clara-nude: #CBBBA6;            /* Nude Sofisticado — detalhes discretos */
 
-  /* Paleta Secundária - Institucional */
-  --clara-olive-deep: #243327;     /* Verde Oliva Profundo - maior contraste institucional */
-  --clara-olive-dark: #19241B;     /* Verde Folha Escuro - hover / rodapé */
-  --clara-sage: #445646;           /* Verde Sálvia Escuro - subtítulos legíveis */
-  --clara-sage-mist: #E7EBE5;      /* Névoa Sálvia - avisos éticos */
+  /* Paleta Secundária — Institucional */
+  --clara-olive-deep: #223125;      /* Verde Oliva Profundo — autoridade clínica */
+  --clara-olive-dark: #162118;      /* Verde Folha Escuro — hover / rodapé */
+  --clara-sage: #445747;            /* Verde Sálvia Escuro — rótulos legíveis */
+  --clara-sage-mist: #E7ECE6;       /* Névoa Sálvia — destaques sutis */
 
   /* Acento Precioso (uso controlado <= 5%) */
-  --clara-champagne: #B89B6A;      /* Dourado Champanhe - filetes e monograma */
-  --clara-champagne-ink: #6D5632;  /* Bronze Escuro - contraste WCAG AA para rótulos */
-  --clara-champagne-light: #E2CFA8;/* Champanhe Luminoso (em fundos escuros) */
+  --clara-champagne: #B89B6A;       /* Dourado Champanhe — filetes e monograma */
+  --clara-champagne-ink: #7D6339;   /* Bronze Sóbrio — numerais e detalhes legíveis */
+  --clara-champagne-light: #DFCA9F; /* Champanhe Claro — uso em fundo escuro */
 
   /* Tipografia e Neutros */
-  --clara-heading: #162219;        /* Verde-Grafite Profundo - alto contraste para títulos */
-  --clara-graphite: #22211F;       /* Grafite Denso - textos principais */
-  --clara-stone: #45423D;          /* Pedra Escura - textos secundários com alta nitidez */
-  --clara-stone-light: #6B665F;    /* Pedra Média - metadados */
-  --clara-border: rgba(43, 42, 40, 0.10);
-  --clara-border-strong: rgba(52, 68, 55, 0.22);
+  --clara-heading: #162219;         /* Verde-Grafite Profundo — contraste AAA para títulos */
+  --clara-graphite: #242320;        /* Grafite Denso — leitura principal */
+  --clara-stone: #4A4640;           /* Pedra Escura — textos secundários nítidos */
+  --clara-stone-light: #6E6860;     /* Pedra Média — metadados e legendas */
+  --clara-border: rgba(22, 34, 25, 0.10);
+  --clara-border-strong: rgba(34, 49, 37, 0.22);
 
   /* Tipografia */
   --font-serif: 'Cormorant Garamond', 'Didot', 'Baskerville', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', 'Avenir Next', -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Espaçamento e Grid */
+  /* Raios e Ritmo */
   --radius-xs: 4px;
   --radius-sm: 8px;
   --radius-md: 14px;
-  --radius-lg: 22px;
+  --radius-lg: 20px;
   --radius-pill: 999px;
 
-  /* Sombras Sutis (Quiet Luxury) */
-  --shadow-subtle: 0 10px 30px rgba(43, 42, 40, 0.045);
-  --shadow-card: 0 18px 46px rgba(43, 42, 40, 0.065);
-  --shadow-deep: 0 24px 64px rgba(38, 51, 41, 0.14);
+  /* Sombras Editoriais Sutis */
+  --shadow-subtle: 0 8px 26px rgba(22, 34, 25, 0.045);
+  --shadow-card: 0 18px 46px rgba(22, 34, 25, 0.075);
+  --shadow-photo: 0 24px 58px rgba(22, 34, 25, 0.11);
+  --shadow-float: 0 14px 36px rgba(22, 34, 25, 0.22);
 
   /* Transições */
   --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
@@ -60,6 +61,7 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
@@ -70,22 +72,33 @@ body {
   font-weight: 400;
   line-height: 1.7;
   font-size: 15.5px;
+  font-feature-settings: "kern" 1, "liga" 1;
 }
 
 h1, h2, h3, h4, .font-serif {
   font-family: var(--font-serif);
   font-weight: 600;
   color: var(--clara-heading);
-  letter-spacing: -0.015em;
-  line-height: 1.14;
+  letter-spacing: -0.018em;
+  line-height: 1.12;
   margin-top: 0;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--clara-olive-deep);
+  outline-offset: 2px;
 }
 
 .eyebrow {
   font-family: var(--font-sans);
   font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.24em;
+  font-weight: 600;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--clara-sage);
 }
@@ -98,9 +111,21 @@ h1, h2, h3, h4, .font-serif {
 }
 
 .hairline-left {
-  width: 48px;
-  height: 1px;
+  width: 44px;
+  height: 1.5px;
   background: var(--clara-champagne);
   border: 0;
   margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

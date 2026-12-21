@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CLARA | Fisioterapia Domiciliar Particular em São Paulo</title>
-  <meta name="description" content="Fisioterapia ortopédica e geriátrica particular realizada em domicílio em São Paulo (Jardins, Moema, Morumbi, Higienópolis e Vila Nova Conceição). Atendimento individual conduzido pessoalmente por Clara, com os materiais necessários levados até a residência." />
+  <meta name="description" content="Fisioterapia ortopédica e geriátrica particular realizada em domicílio em São Paulo (Jardins, Moema, Morumbi, Higienópolis e Vila Nova Conceição). Atendimento individual conduzido pessoalmente por Clara, com maca portátil e materiais levados até a residência." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:title" content="CLARA | Fisioterapia Domiciliar Particular em São Paulo" />
@@ -35,55 +35,90 @@
   <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/styles/tokens.css" />
   <link rel="stylesheet" href="assets/styles/site.css" />
   <style>
-    /* Home-specific balanced proportions */
+    /* Home-specific editorial composition (centered 1160px max-width) */
     .hero-home {
-      padding: 68px 0 80px;
-      background: var(--clara-offwhite);
+      padding: 72px 0 60px;
+      background: linear-gradient(180deg, var(--clara-offwhite) 0%, var(--clara-ivory) 100%);
       border-bottom: 1px solid var(--clara-border);
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1fr 1.08fr;
-      gap: 56px;
+      grid-template-columns: 0.96fr 1.04fr;
+      gap: 58px;
       align-items: center;
     }
     .hero-title {
-      font-size: clamp(38px, 4.6vw, 58px);
+      font-size: clamp(38px, 4.35vw, 55px);
       font-weight: 600;
       line-height: 1.07;
       color: var(--clara-heading);
-      margin: 0 0 20px;
+      margin: 0 0 22px;
+      letter-spacing: -0.02em;
+    }
+    .hero-title em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--clara-olive-deep);
     }
     .hero-text {
       font-size: 17px;
-      line-height: 1.75;
+      line-height: 1.76;
       color: var(--clara-stone);
-      margin: 0 0 28px;
-      max-width: 52ch;
+      margin: 0 0 30px;
+      max-width: 50ch;
     }
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
     .hero-next-step {
       font-size: 13.8px;
-      color: var(--clara-stone);
-      line-height: 1.6;
+      color: var(--clara-stone-light);
+      line-height: 1.62;
       margin: 0;
       max-width: 48ch;
+    }
+
+    /* Editorial Trust Strip anchored directly under the Hero */
+    .trust-strip {
+      margin-top: 56px;
+      padding-top: 28px;
+      border-top: 1px solid var(--clara-border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+    .trust-item {
+      padding-left: 16px;
+      border-left: 1.5px solid rgba(184, 155, 106, 0.55);
+    }
+    .trust-item strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--clara-heading);
+      margin-bottom: 4px;
+    }
+    .trust-item span {
+      display: block;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--clara-stone);
     }
 
     /* Conheça Clara */
     .about-grid {
       display: grid;
       grid-template-columns: 0.78fr 1.22fr;
-      gap: 60px;
+      gap: 64px;
       align-items: start;
     }
     .about-portrait img {
@@ -97,45 +132,98 @@
       margin: 0 0 16px;
       max-width: 60ch;
     }
+    .about-prose p strong {
+      color: var(--clara-heading);
+      font-weight: 600;
+    }
 
-    /* Especialidades (clean editorial columns, no heavy nested cards) */
+    /* Especialidades (Refined airy surfaces with unique photography per specialty) */
     .spec-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 48px;
+      gap: 36px;
     }
-    .spec-col img {
+    .spec-card {
+      background: var(--clara-offwhite);
+      border: 1px solid rgba(22, 34, 25, 0.09);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-subtle);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s var(--ease-luxury), box-shadow 0.3s var(--ease-luxury);
+    }
+    .spec-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-card);
+    }
+    .spec-media {
+      overflow: hidden;
+      background: var(--clara-sand);
+    }
+    .spec-media img {
       width: 100%;
       aspect-ratio: 16 / 10;
       object-fit: cover;
       object-position: center 18%;
-      border-radius: 12px;
       display: block;
-      margin-bottom: 24px;
+      transition: transform 0.55s var(--ease-luxury);
     }
-    .spec-col h3 {
-      font-size: 32px;
+    .spec-card:hover .spec-media img {
+      transform: scale(1.025);
+    }
+    .spec-body {
+      padding: 32px 34px 34px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .spec-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--clara-champagne-ink);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .spec-card h3 {
+      font-size: 33px;
       font-weight: 600;
       color: var(--clara-heading);
-      margin: 0 0 10px;
+      margin: 0 0 12px;
     }
-    .spec-col > p {
-      font-size: 15.5px;
+    .spec-card .spec-intro {
+      font-size: 15.2px;
       line-height: 1.72;
       color: var(--clara-stone);
-      margin: 0 0 20px;
+      margin: 0 0 22px;
+    }
+    .spec-foot {
+      margin-top: auto;
+      padding-top: 22px;
     }
 
-    /* Como Funciona (4 clean top-ruled columns, zero card boxes) */
+    /* Como Funciona (4 clean top-ruled editorial columns with serif numerals) */
     .steps-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 32px;
-      margin-bottom: 36px;
+      margin-bottom: 40px;
     }
     .step-col {
-      padding-top: 20px;
+      padding-top: 22px;
       border-top: 1.5px solid var(--clara-olive-deep);
+    }
+    .step-num {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 36px;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--clara-champagne-ink);
+      margin-bottom: 14px;
+      font-variant-numeric: tabular-nums;
     }
     .step-col h3 {
       font-size: 24px;
@@ -150,51 +238,84 @@
       margin: 0;
     }
     .commercial-note {
-      padding-top: 24px;
-      border-top: 1px solid var(--clara-border);
+      background: #F2ECE2;
+      border: 1px solid rgba(22, 34, 25, 0.10);
+      border-radius: 16px;
+      padding: 28px 32px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 20px;
+      gap: 24px;
     }
     .commercial-note p {
       margin: 0;
       font-size: 15px;
       color: var(--clara-graphite);
       line-height: 1.7;
-      max-width: 68ch;
+      max-width: 66ch;
+    }
+    .commercial-note strong {
+      color: var(--clara-heading);
     }
 
-    /* Regiões (clean horizontal list, no box grid) */
-    .regions-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 32px;
-      padding: 24px 0;
-      border-top: 1px solid var(--clara-border);
-      border-bottom: 1px solid var(--clara-border);
-      margin-bottom: 28px;
+    /* Regiões (5-column refined architectural neighborhood index) */
+    .regions-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-bottom: 34px;
     }
-    .regions-bar span {
-      font-family: var(--font-serif);
-      font-size: 28px;
+    .region-item {
+      background: var(--clara-ivory);
+      border: 1px solid var(--clara-border);
+      border-top: 2px solid var(--clara-champagne);
+      border-radius: 12px;
+      padding: 20px 18px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .region-item:hover {
+      border-top-color: var(--clara-olive-deep);
+      background: #FFFFFF;
+    }
+    .region-num {
+      display: block;
+      font-size: 11px;
       font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--clara-champagne-ink);
+      margin-bottom: 8px;
+    }
+    .region-item strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.18;
       color: var(--clara-heading);
+      margin-bottom: 6px;
+    }
+    .region-item span {
+      display: block;
+      font-size: 12.8px;
+      color: var(--clara-stone-light);
+      line-height: 1.45;
     }
     .regions-meta {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 36px;
+      padding-top: 26px;
+      border-top: 1px solid var(--clara-border);
     }
     .regions-meta p {
       margin: 0;
       font-size: 15px;
       color: var(--clara-stone);
-      line-height: 1.72;
+      line-height: 1.74;
     }
 
-    @media (max-width: 980px) {
+    @media (max-width: 1020px) {
       .hero-grid,
       .about-grid,
       .spec-grid,
@@ -202,24 +323,45 @@
         grid-template-columns: 1fr;
         gap: 36px;
       }
+      .trust-strip,
       .steps-row {
         grid-template-columns: 1fr 1fr;
       }
+      .regions-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
     }
     @media (max-width: 680px) {
-      .hero-home { padding: 40px 0 56px; }
-      .steps-row { grid-template-columns: 1fr; gap: 24px; }
-      .regions-bar span { font-size: 24px; }
+      .hero-home { padding: 44px 0 48px; }
+      .trust-strip {
+        margin-top: 40px;
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .steps-row { grid-template-columns: 1fr; gap: 26px; }
+      .regions-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .spec-body { padding: 24px 22px 26px; }
+      .commercial-note { padding: 22px 20px; }
     }
   </style>
 </head>
 <body>
+  <a href="#inicio" class="skip-link">Pular para o conteúdo principal</a>
 
   <!-- Header -->
   <header class="site-header">
     <div class="header-inner">
       <a href="#inicio" class="brand-link" aria-label="CLARA | Fisioterapia Domiciliar">
-        <img src="assets/logos/clara-logo-horizontal-dark.svg" alt="CLARA | FISIOTERAPIA DOMICILIAR" />
+        <svg class="brand-monogram" viewBox="0 0 112 112" fill="none" aria-hidden="true">
+          <path d="M 86 24.5 C 76.5 15.5, 63.5 12.5, 50.5 14.5 C 29.5 17.8, 17 35.8, 17 57 C 17 78.2, 29.5 96.2, 50.5 99.5 C 63.5 101.5, 76.5 98.5, 86 89.5" stroke="#223125" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M 52 86 C 52 64, 53 44.5, 61.5 34.5 C 69 26, 80.5 26.5, 93 30.5" stroke="#223125" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M 41 58 C 54.5 54.5, 68.5 54.5, 82 57.5" stroke="#B89B6A" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-lockup">
+          <span class="brand-name">CLARA</span>
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-sub"><span>Fisioterapia</span><span>Domiciliar</span></span>
+        </span>
       </a>
 
       <nav class="nav-links" aria-label="Menu principal">
@@ -229,11 +371,16 @@
         <a href="#estrutura">Estrutura</a>
         <a href="#regioes">Regiões</a>
         <a href="#duvidas">Dúvidas</a>
-        <a href="#contato" class="nav-cta">Falar no WhatsApp</a>
+        <a href="#contato" class="nav-cta">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Falar no WhatsApp
+        </a>
       </nav>
 
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleMenu(this)">
-        Menu
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Abrir menu de navegação" onclick="toggleMenu(this)">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        <span>Menu</span>
       </button>
     </div>
 
@@ -244,410 +391,531 @@
       <a href="#estrutura" onclick="closeMenu()">Estrutura domiciliar</a>
       <a href="#regioes" onclick="closeMenu()">Regiões atendidas</a>
       <a href="#duvidas" onclick="closeMenu()">Perguntas frequentes</a>
-      <a href="#contato" onclick="closeMenu()" style="font-weight: 600; color: var(--clara-olive-deep);">Falar no WhatsApp</a>
+      <a href="#contato" onclick="closeMenu()">Falar no WhatsApp</a>
     </nav>
   </header>
 
-  <!-- 01 — APRESENTAÇÃO -->
-  <section id="inicio" class="hero-home">
-    <div class="container">
-      <div class="hero-grid">
-        <div>
-          <span class="section-label">Fisioterapia Domiciliar Particular · São Paulo</span>
-          <h1 class="hero-title">Cuidado especializado, no conforto do seu lar.</h1>
-          <p class="hero-text">
-            Atendimento individual de fisioterapia ortopédica e geriátrica realizado pessoalmente na residência do paciente, com maca portátil e os materiais necessários levados para cada sessão.
+  <main>
+    <!-- 01 — APRESENTAÇÃO -->
+    <section id="inicio" class="hero-home">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="section-label">Fisioterapia Domiciliar Particular · São Paulo</span>
+            <h1 class="hero-title">Cuidado especializado,<br /><em>no conforto do seu lar.</em></h1>
+            <p class="hero-text">
+              Atendimento individual de fisioterapia ortopédica e geriátrica realizado pessoalmente na residência do paciente, com maca portátil e os materiais necessários levados para cada sessão.
+            </p>
+            <div class="hero-actions">
+              <a
+                class="btn btn-primary"
+                data-wa-message="Olá, Clara! Gostaria de conversar sobre atendimento de fisioterapia domiciliar."
+                href="https://wa.me/5511999990000"
+                target="_blank"
+                rel="noopener"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                Conversar pelo WhatsApp
+              </a>
+              <a href="#como-funciona" class="btn btn-outline">Como funciona</a>
+            </div>
+            <p class="hero-next-step">
+              Envie uma mensagem contando brevemente a necessidade e o bairro. Conversamos sobre a rotina do paciente, verificamos disponibilidade e combinamos a avaliação em casa.
+            </p>
+          </div>
+
+          <div class="framed-photo">
+            <img
+              src="assets/photos/hero-atendimento-domiciliar.jpg"
+              alt="Clara conduzindo sessão particular de fisioterapia domiciliar em residência iluminada em São Paulo"
+              style="aspect-ratio: 16 / 11; object-position: center 20%;"
+            />
+          </div>
+        </div>
+
+        <div class="trust-strip" aria-label="Diferenciais do atendimento">
+          <div class="trust-item">
+            <strong>Atendimento pessoal</strong>
+            <span>Todas as sessões conduzidas diretamente por Clara, sem rodízio de profissionais.</span>
+          </div>
+          <div class="trust-item">
+            <strong>Estrutura levada até você</strong>
+            <span>Maca portátil, aferição de sinais vitais e acessórios higienizados a cada visita.</span>
+          </div>
+          <div class="trust-item">
+            <strong>Ortopedia e Geriatria</strong>
+            <span>Planos individuais adaptados à condição clínica e ao ambiente real da casa.</span>
+          </div>
+          <div class="trust-item">
+            <strong>5 regiões de São Paulo</strong>
+            <span>Jardins, Vila Nova Conceição, Moema, Higienópolis e Morumbi com hora marcada.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 — CONHEÇA CLARA -->
+    <section id="sobre" class="section">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <div class="portrait-frame about-portrait">
+              <img src="assets/photos/retrato-clara.jpg" alt="Clara — Fisioterapeuta responsável pelos atendimentos domiciliares particulares em São Paulo" />
+            </div>
+            <p class="photo-caption">Atendimento domiciliar particular conduzido pessoalmente em São Paulo.</p>
+          </div>
+
+          <div class="about-prose">
+            <span class="section-label">Conheça a fisioterapeuta</span>
+            <h2 class="section-title">Quem entra na sua casa para cuidar da sua família</h2>
+
+            <p>
+              Sou <strong data-clara-name>Clara</strong>, fisioterapeuta, e realizo pessoalmente os atendimentos domiciliares em São Paulo. Meu trabalho é voltado à reabilitação ortopédica e à preservação da mobilidade e autonomia de adultos e idosos.
+            </p>
+            <p>
+              Cada atendimento começa com uma avaliação individualizada em casa, considerando a condição clínica, os exames, a rotina e o ambiente real em que o paciente vive. Acredito em um cuidado calmo, pontual e claro — mantendo sempre diálogo aberto com os familiares e os médicos assistentes.
+            </p>
+
+            <blockquote class="editorial-quote">
+              “Cuidar dentro de casa exige rigor técnico, escuta atenta e respeito profundo pela rotina de cada paciente.”
+            </blockquote>
+
+            <dl class="facts-dl">
+              <div class="facts-row">
+                <dt>Profissional</dt>
+                <dd><span data-clara-name>Clara</span> — atendimentos realizados pessoalmente</dd>
+              </div>
+              <div class="facts-row">
+                <dt>Registro profissional</dt>
+                <dd data-clara-crefito>CREFITO-3 · São Paulo</dd>
+              </div>
+              <div class="facts-row">
+                <dt>Formação</dt>
+                <dd data-clara-education>Bacharelado em Fisioterapia</dd>
+              </div>
+              <div class="facts-row">
+                <dt>Atuação</dt>
+                <dd data-clara-experience>Atendimento particular em fisioterapia ortopédica e geriátrica domiciliar</dd>
+              </div>
+            </dl>
+
+            <p style="margin-top: 24px; margin-bottom: 0;">
+              <a href="assets/pdf/Clara-Apresentacao-Profissional.pdf" target="_blank" rel="noopener" class="inline-link">Ver apresentação profissional (PDF)</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 — ESPECIALIDADES -->
+    <section id="especialidades" class="section section-offwhite">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Especialidades</span>
+          <h2 class="section-title">Fisioterapia ortopédica e geriátrica em casa</h2>
+          <p class="section-lead">
+            Cada plano de tratamento é definido após a avaliação presencial, respeitando as condições de saúde, o ritmo e os objetivos reais de cada paciente.
           </p>
-          <div class="hero-actions">
+        </div>
+
+        <div class="spec-grid">
+          <article class="spec-card">
+            <div class="spec-media">
+              <img src="assets/photos/fisioterapia-ortopedica.jpg" alt="Clara conduzindo reabilitação ortopédica de joelho em residência em São Paulo" />
+            </div>
+            <div class="spec-body">
+              <span class="spec-tag">01 · Ortopedia</span>
+              <h3>Fisioterapia Ortopédica</h3>
+              <p class="spec-intro">
+                Acompanhamento individual para recuperação após cirurgias ortopédicas, tratamento de dores na coluna e nas articulações e retomada gradual dos movimentos sem o desgaste de deslocamentos.
+              </p>
+              <ul class="line-list">
+                <li>Pós-operatório de joelho, quadril, ombro, tornozelo e coluna</li>
+                <li>Dores musculares, lombares, cervicais e articulares</li>
+                <li>Recuperação de força, mobilidade e segurança nos movimentos</li>
+                <li>Alinhamento contínuo com o médico ortopedista assistente</li>
+              </ul>
+              <div class="spec-foot">
+                <a href="ortopedia.html" class="inline-link">Saiba mais sobre fisioterapia ortopédica</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="spec-card">
+            <div class="spec-media">
+              <img src="assets/photos/fisioterapia-geriatrica.jpg" alt="Clara orientando treino de equilíbrio e mobilidade geriátrica em apartamento em São Paulo" />
+            </div>
+            <div class="spec-body">
+              <span class="spec-tag">02 · Geriatria</span>
+              <h3>Fisioterapia Geriátrica</h3>
+              <p class="spec-intro">
+                Cuidado voltado à independência, ao equilíbrio e à confiança ao caminhar durante o envelhecimento, utilizando o próprio ambiente da residência como apoio prático para o dia a dia.
+              </p>
+              <ul class="line-list">
+                <li>Preservação da mobilidade e da autonomia nas tarefas diárias</li>
+                <li>Treino de equilíbrio, marcha e orientações para prevenção de quedas</li>
+                <li>Fortalecimento adaptado após internações ou períodos de repouso</li>
+                <li>Acompanhamento de sinais vitais quando indicado e retorno aos familiares</li>
+              </ul>
+              <div class="spec-foot">
+                <a href="geriatria.html" class="inline-link">Saiba mais sobre fisioterapia geriátrica</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="quiet-note">
+          <strong>Compromisso ético (COFFITO):</strong> a evolução do tratamento depende das condições individuais de cada paciente. Não fazemos promessas de cura definitiva ou resultados garantidos; todo acompanhamento é baseado em avaliação presencial e reavaliações periódicas.
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 — COMO FUNCIONA O ATENDIMENTO -->
+    <section id="como-funciona" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Passo a passo</span>
+          <h2 class="section-title">Como funciona o atendimento e a contratação</h2>
+          <p class="section-lead">
+            Do primeiro contato no WhatsApp ao acompanhamento regular, cada etapa é combinada com clareza e sem surpresas.
+          </p>
+        </div>
+
+        <div class="steps-row">
+          <div class="step-col">
+            <span class="step-num">01</span>
+            <h3>Mensagem no WhatsApp</h3>
+            <p>Você envia o bairro, para quem é o atendimento e o motivo principal em uma mensagem curta.</p>
+          </div>
+
+          <div class="step-col">
+            <span class="step-num">02</span>
+            <h3>Conversa inicial</h3>
+            <p>Alinhamos a necessidade do paciente, verificamos os horários disponíveis e explicamos as condições de atendimento.</p>
+          </div>
+
+          <div class="step-col">
+            <span class="step-num">03</span>
+            <h3>Avaliação em casa</h3>
+            <p>Na primeira visita, avalio o histórico clínico, os exames, a mobilidade e o espaço da residência para planejar as sessões.</p>
+          </div>
+
+          <div class="step-col">
+            <span class="step-num">04</span>
+            <h3>Acompanhamento</h3>
+            <p>Seguimos com a frequência definida em conjunto, ajustando os exercícios à evolução e mantendo familiares e médicos informados.</p>
+          </div>
+        </div>
+
+        <div class="commercial-note">
+          <p>
+            <strong>Sobre contratação, valores e reagendamentos:</strong> como o atendimento domiciliar considera a região e a frequência semanal necessária, os valores, a forma de acompanhamento e as regras de reagendamento são apresentados claramente já na conversa inicial pelo WhatsApp, antes de qualquer compromisso.
+          </p>
+          <a
+            class="btn btn-primary"
+            data-wa-message="Olá, Clara! Gostaria de entender como funciona a avaliação inicial e a disponibilidade na minha região."
+            href="https://wa.me/5511999990000"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            Tirar dúvidas no WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 — ESTRUTURA DOMICILIAR -->
+    <section id="estrutura" class="section section-olive">
+      <div class="container">
+        <div class="split-grid">
+          <div>
+            <div class="framed-photo">
+              <img
+                src="assets/photos/estrutura-equipamentos.jpg"
+                alt="Maca portátil, aparelho de pressão arterial, estetoscópio, oxímetro e acessórios levados para a sessão domiciliar"
+                style="aspect-ratio: 4 / 3;"
+              />
+            </div>
+            <p class="photo-caption">Espaço livre recomendado em casa: cerca de 2 m × 2 m · Higienização completa entre atendimentos.</p>
+          </div>
+
+          <div>
+            <span class="section-label">Estrutura levada até você</span>
+            <h2 class="section-title">Você não precisa ter equipamentos em casa</h2>
+            <p class="section-lead" style="margin-bottom: 24px;">
+              Levo os materiais adequados a cada sessão, higienizados entre um atendimento e outro. O objetivo é unir o conforto de estar em casa aos recursos necessários para conduzir o tratamento com segurança.
+            </p>
+
+            <ul class="line-list" style="margin-bottom: 28px;">
+              <li>Maca portátil estável com lençol higienizado exclusivo a cada sessão</li>
+              <li>Aparelho de pressão arterial, estetoscópio e oxímetro para acompanhamento de sinais vitais quando indicado</li>
+              <li>Faixas elásticas, halteres, discos de equilíbrio e acessórios selecionados para o plano do paciente</li>
+              <li>Recursos portáteis complementares (como eletroterapia) apenas quando há indicação clínica</li>
+            </ul>
+
+            <a href="estrutura.html" class="inline-link">Ver detalhes dos materiais e preparo por objetivo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 — REGIÕES ATENDIDAS -->
+    <section id="regioes" class="section section-offwhite">
+      <div class="container">
+        <div class="section-head" style="margin-bottom: 36px;">
+          <span class="section-label">Onde atendo</span>
+          <h2 class="section-title">Regiões atendidas em São Paulo</h2>
+          <p class="section-lead">
+            Atendimento particular com hora marcada em residências e condomínios das principais regiões da capital.
+          </p>
+        </div>
+
+        <div class="regions-grid" aria-label="Principais bairros atendidos">
+          <div class="region-item">
+            <span class="region-num">01</span>
+            <strong>Jardins</strong>
+            <span>Jardim Paulista, América e Europa</span>
+          </div>
+          <div class="region-item">
+            <span class="region-num">02</span>
+            <strong>Vila Nova Conceição</strong>
+            <span>Entorno do Parque Ibirapuera</span>
+          </div>
+          <div class="region-item">
+            <span class="region-num">03</span>
+            <strong>Moema</strong>
+            <span>Moema Índios e Pássaros</span>
+          </div>
+          <div class="region-item">
+            <span class="region-num">04</span>
+            <strong>Higienópolis</strong>
+            <span>Higienópolis e Pacaembu</span>
+          </div>
+          <div class="region-item">
+            <span class="region-num">05</span>
+            <strong>Morumbi</strong>
+            <span>Condomínios residenciais</span>
+          </div>
+        </div>
+
+        <div class="regions-meta">
+          <p>
+            <strong>Bairros próximos:</strong> atendimentos em regiões vizinhas — como Itaim Bibi, Pinheiros, Brooklin, Campo Belo e Alto de Pinheiros — podem ser verificados conforme a disponibilidade de agenda e deslocamento.
+          </p>
+          <p>
+            <strong>Condomínios e médicos assistentes:</strong> para condomínios com cadastro prévio na portaria, envio minha identificação profissional antecipadamente. Médicos que desejarem encaminhar pacientes podem acessar a página dedicada de <a href="para-medicos.html" class="inline-link">parceria médica e condomínios</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 — PERGUNTAS FREQUENTES -->
+    <section id="duvidas" class="section">
+      <div class="container">
+        <div class="faq-layout">
+          <div class="faq-sticky">
+            <span class="section-label">Dúvidas comuns</span>
+            <h2 class="section-title">Perguntas frequentes</h2>
+            <p class="section-lead" style="margin-bottom: 24px;">
+              Respostas diretas sobre como funciona o atendimento em casa, materiais, recibos e acompanhamento com o médico assistente.
+            </p>
             <a
-              class="btn btn-primary"
-              data-wa-message="Olá, Clara! Gostaria de conversar sobre atendimento de fisioterapia domiciliar."
+              class="inline-link"
+              data-wa-message="Olá, Clara! Tenho uma dúvida sobre o atendimento de fisioterapia domiciliar."
               href="https://wa.me/5511999990000"
               target="_blank"
               rel="noopener"
             >
-              Conversar pelo WhatsApp
-            </a>
-            <a href="#como-funciona" class="btn btn-outline">Como funciona</a>
-          </div>
-          <p class="hero-next-step">
-            Você envia uma mensagem contando brevemente a necessidade e o bairro. Conversamos sobre a rotina do paciente, verificamos disponibilidade e combinamos a avaliação em casa.
-          </p>
-        </div>
-
-        <div class="framed-photo">
-          <img
-            src="assets/photos/hero-atendimento-domiciliar.jpg"
-            alt="Sessão particular de fisioterapia domiciliar em residência iluminada em São Paulo"
-            style="aspect-ratio: 16 / 11;"
-          />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02 — CONHEÇA CLARA -->
-  <section id="sobre" class="section">
-    <div class="container">
-      <div class="about-grid">
-        <div class="framed-photo about-portrait">
-          <img src="assets/photos/retrato-clara.jpg" alt="Clara — Fisioterapeuta responsável pelos atendimentos domiciliares" />
-        </div>
-
-        <div class="about-prose">
-          <span class="section-label">Conheça a fisioterapeuta</span>
-          <h2 class="section-title">Quem entra na sua casa para cuidar da sua família</h2>
-
-          <p>
-            Sou <strong data-clara-name>Clara [Sobrenome]</strong>, fisioterapeuta, e realizo pessoalmente os atendimentos domiciliares em São Paulo. Meu trabalho é voltado à reabilitação ortopédica e à preservação da mobilidade e autonomia de adultos e idosos.
-          </p>
-          <p>
-            Cada atendimento começa com uma avaliação individualizada em casa, considerando a condição clínica, os exames, a rotina e o ambiente real em que o paciente vive. Acredito em um cuidado calmo, pontual e claro — mantendo sempre diálogo aberto com os familiares e os médicos assistentes.
-          </p>
-
-          <dl class="facts-dl">
-            <div class="facts-row">
-              <dt>Profissional</dt>
-              <dd><span data-clara-name>Clara [Sobrenome]</span> — atendimentos realizados pessoalmente</dd>
-            </div>
-            <div class="facts-row">
-              <dt>Registro profissional</dt>
-              <dd data-clara-crefito>CREFITO-3/[inserir número]</dd>
-            </div>
-            <div class="facts-row">
-              <dt>Formação</dt>
-              <dd data-clara-education>Fisioterapia — [Instituição de formação]</dd>
-            </div>
-            <div class="facts-row">
-              <dt>Atuação</dt>
-              <dd data-clara-experience>Atuação em fisioterapia ortopédica e geriátrica domiciliar particular</dd>
-            </div>
-          </dl>
-
-          <p style="margin-top: 22px; margin-bottom: 0;">
-            <a href="assets/pdf/Clara-Apresentacao-Profissional.pdf" target="_blank" rel="noopener" class="inline-link">Ver apresentação profissional (PDF)</a>
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 — ESPECIALIDADES -->
-  <section id="especialidades" class="section section-offwhite">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-label">Especialidades</span>
-        <h2 class="section-title">Fisioterapia ortopédica e geriátrica em casa</h2>
-        <p class="section-lead">
-          Cada plano de tratamento é definido após a avaliação presencial, respeitando as condições de saúde, o ritmo e os objetivos reais de cada paciente.
-        </p>
-      </div>
-
-      <div class="spec-grid">
-        <article class="spec-col">
-          <img src="assets/photos/hero-atendimento-domiciliar.jpg" alt="Atendimento domiciliar de fisioterapia ortopédica" />
-          <h3>Fisioterapia Ortopédica</h3>
-          <p>
-            Acompanhamento individual para recuperação após cirurgias ortopédicas, tratamento de dores na coluna e nas articulações e retomada gradual dos movimentos sem o desgaste de deslocamentos.
-          </p>
-          <ul class="line-list" style="margin-bottom: 20px;">
-            <li>Pós-operatório de joelho, quadril, ombro, tornozelo e coluna</li>
-            <li>Dores musculares, lombares, cervicais e articulares</li>
-            <li>Recuperação de força, mobilidade e segurança nos movimentos</li>
-            <li>Alinhamento com as orientações do médico assistente</li>
-          </ul>
-          <a href="ortopedia.html" class="inline-link">Saiba mais sobre fisioterapia ortopédica</a>
-        </article>
-
-        <article class="spec-col">
-          <img src="assets/photos/fisioterapia-geriatrica.jpg" alt="Atendimento domiciliar de fisioterapia geriátrica focado em equilíbrio e autonomia" />
-          <h3>Fisioterapia Geriátrica</h3>
-          <p>
-            Cuidado voltado à independência, ao equilíbrio e à confiança ao caminhar durante o envelhecimento, utilizando o próprio ambiente da residência como apoio prático para o dia a dia.
-          </p>
-          <ul class="line-list" style="margin-bottom: 20px;">
-            <li>Preservação da mobilidade e da autonomia nas tarefas diárias</li>
-            <li>Treino de equilíbrio, marcha e orientações para prevenção de quedas</li>
-            <li>Fortalecimento adaptado após internações ou períodos de repouso</li>
-            <li>Acompanhamento dos sinais vitais quando indicado e retorno aos familiares</li>
-          </ul>
-          <a href="geriatria.html" class="inline-link">Saiba mais sobre fisioterapia geriátrica</a>
-        </article>
-      </div>
-
-      <div class="quiet-note">
-        <strong>Compromisso ético (COFFITO):</strong> a evolução do tratamento depende das condições individuais de cada paciente. Não fazemos promessas de cura definitiva ou resultados garantidos; todo acompanhamento é baseado em avaliação presencial e reavaliações periódicas.
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 — COMO FUNCIONA O ATENDIMENTO -->
-  <section id="como-funciona" class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-label">Passo a passo</span>
-        <h2 class="section-title">Como funciona o atendimento e a contratação</h2>
-        <p class="section-lead">
-          Do primeiro contato no WhatsApp ao acompanhamento regular, tudo é combinado de forma direta e transparente.
-        </p>
-      </div>
-
-      <div class="steps-row">
-        <div class="step-col">
-          <h3>1. Mensagem no WhatsApp</h3>
-          <p>Você entra em contato informando o bairro, para quem é o atendimento e o motivo principal.</p>
-        </div>
-
-        <div class="step-col">
-          <h3>2. Conversa inicial</h3>
-          <p>Alinhamos a necessidade do paciente, verificamos os horários disponíveis e explicamos as condições de atendimento.</p>
-        </div>
-
-        <div class="step-col">
-          <h3>3. Avaliação em casa</h3>
-          <p>Na primeira visita, avalio o histórico clínico, os exames, a mobilidade e o espaço da residência para planejar as sessões.</p>
-        </div>
-
-        <div class="step-col">
-          <h3>4. Acompanhamento</h3>
-          <p>Seguimos com a frequência definida em conjunto, ajustando os exercícios à evolução e mantendo familiares e médicos informados.</p>
-        </div>
-      </div>
-
-      <div class="commercial-note">
-        <p>
-          <strong>Sobre contratação, valores e reagendamentos:</strong> como o atendimento domiciliar considera a região e a frequência semanal necessária, os valores, a forma de acompanhamento e as regras de reagendamento são apresentados claramente já na conversa inicial pelo WhatsApp, antes de qualquer compromisso.
-        </p>
-        <a
-          class="btn btn-primary"
-          data-wa-message="Olá, Clara! Gostaria de entender como funciona a avaliação inicial e a disponibilidade na minha região."
-          href="https://wa.me/5511999990000"
-          target="_blank"
-          rel="noopener"
-        >
-          Tirar dúvidas no WhatsApp
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 05 — ESTRUTURA DOMICILIAR -->
-  <section id="estrutura" class="section section-olive">
-    <div class="container">
-      <div class="split-grid">
-        <div class="framed-photo">
-          <img
-            src="assets/photos/estrutura-equipamentos.jpg"
-            alt="Maca portátil, aparelho de pressão arterial, estetoscópio, oxímetro e acessórios levados para a sessão domiciliar"
-            style="aspect-ratio: 4 / 3;"
-          />
-        </div>
-
-        <div>
-          <span class="section-label">Estrutura levada até você</span>
-          <h2 class="section-title">Você não precisa ter equipamentos em casa</h2>
-          <p class="section-lead" style="margin-bottom: 22px;">
-            Levo os materiais adequados a cada sessão, higienizados entre um atendimento e outro. O objetivo é unir a praticidade de estar em casa aos recursos necessários para conduzir o tratamento com segurança e conforto.
-          </p>
-
-          <ul class="line-list" style="margin-bottom: 24px;">
-            <li>Maca portátil estável com lençol higienizado a cada sessão</li>
-            <li>Aparelho de pressão arterial, estetoscópio e oxímetro para acompanhamento dos sinais vitais quando indicado</li>
-            <li>Faixas elásticas, halteres, discos de equilíbrio e acessórios selecionados para o plano do paciente</li>
-            <li>Recursos portáteis complementares (como eletroterapia) apenas quando há indicação clínica</li>
-          </ul>
-
-          <p style="font-size: 14.5px; color: rgba(253, 251, 247, 0.82); margin: 0 0 22px;">
-            Na residência, basta um espaço livre de aproximadamente 2 m × 2 m na sala ou no quarto.
-          </p>
-
-          <a href="estrutura.html" class="inline-link">Ver detalhes dos materiais e preparo por objetivo</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 06 — REGIÕES ATENDIDAS -->
-  <section id="regioes" class="section section-offwhite">
-    <div class="container">
-      <div class="section-head" style="margin-bottom: 28px;">
-        <span class="section-label">Onde atendo</span>
-        <h2 class="section-title">Regiões atendidas em São Paulo</h2>
-      </div>
-
-      <div class="regions-bar" aria-label="Principais bairros atendidos">
-        <span>Jardins</span>
-        <span>Vila Nova Conceição</span>
-        <span>Moema</span>
-        <span>Higienópolis</span>
-        <span>Morumbi</span>
-      </div>
-
-      <div class="regions-meta">
-        <p>
-          Os atendimentos acontecem com hora marcada em apartamentos, casas e condomínios dessas regiões. Bairros próximos — como Itaim Bibi, Pinheiros, Brooklin e Campo Belo — podem ser verificados conforme a disponibilidade da agenda.
-        </p>
-        <p>
-          Para condomínios com cadastro prévio na portaria, envio minha identificação profissional antecipadamente. Médicos assistentes que desejarem encaminhar pacientes podem acessar a página dedicada de <a href="para-medicos.html" class="inline-link">parceria médica e condomínios</a>.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 07 — PERGUNTAS FREQUENTES -->
-  <section id="duvidas" class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-label">Dúvidas comuns</span>
-        <h2 class="section-title">Perguntas frequentes</h2>
-      </div>
-
-      <div class="faq-list">
-        <details class="faq-item" open>
-          <summary>Quem realiza os atendimentos na minha casa?</summary>
-          <div class="faq-answer">
-            Todos os atendimentos são realizados pessoalmente por Clara, desde a avaliação inicial até o acompanhamento contínuo, garantindo constância e vínculo de confiança com o paciente e a família.
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>Preciso comprar maca, aparelho de pressão ou algum material?</summary>
-          <div class="faq-answer">
-            Não. Levo a maca portátil com lençol higienizado, aparelho de pressão, oxímetro e os acessórios de exercício e equilíbrio necessários para cada sessão. Basta separar um espaço livre de cerca de 2 m × 2 m.
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>Como funcionam valores, avaliação inicial e reagendamentos?</summary>
-          <div class="faq-answer">
-            Os valores, a forma de contratação (avaliação inicial, frequência semanal e acompanhamento) e o prazo para cancelamento ou reagendamento são informados de maneira transparente logo na conversa inicial pelo WhatsApp, considerando a região de São Paulo e a necessidade do paciente.
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>Atende convênios ou emite recibo particular?</summary>
-          <div class="faq-answer">
-            O atendimento é particular. Emito recibo profissional com meu registro no CREFITO referente às sessões realizadas. A eventual cobertura e o valor de reembolso dependem exclusivamente das condições do plano de saúde de cada paciente, assim como a declaração fiscal segue as regras vigentes da Receita Federal.
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>Você conversa com o médico ortopedista ou geriatra do paciente?</summary>
-          <div class="faq-answer">
-            Sim. Sempre que o paciente ou a família autorizam, envio relatórios objetivos sobre a evolução funcional e sigo rigorosamente as recomendações do médico assistente, especialmente em pós-operatórios e acompanhamentos geriátricos.
-          </div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- 08 — CONTATO -->
-  <section id="contato" class="section section-sand">
-    <div class="container">
-      <div class="contact-grid">
-        <div>
-          <span class="section-label">Contato direto</span>
-          <h2 class="section-title">Vamos conversar sobre o que o paciente precisa</h2>
-          <p class="section-lead" style="margin-bottom: 26px;">
-            O canal mais rápido é o WhatsApp. Você pode clicar diretamente no botão abaixo ou preencher o formulário ao lado para já iniciar a conversa com as informações principais.
-          </p>
-
-          <div style="margin-bottom: 28px;">
-            <a
-              class="btn btn-primary"
-              data-wa-message="Olá, Clara! Gostaria de verificar disponibilidade para fisioterapia domiciliar."
-              href="https://wa.me/5511999990000"
-              target="_blank"
-              rel="noopener"
-            >
-              Chamar no WhatsApp · <span data-clara-phone>(11) 99999-0000</span>
+              Tem outra dúvida? Pergunte no WhatsApp
             </a>
           </div>
 
-          <dl class="facts-dl" style="margin-top: 0;">
-            <div class="facts-row">
-              <dt>E-mail</dt>
-              <dd data-clara-email>contato@clarafisioterapia.com.br</dd>
-            </div>
-            <div class="facts-row">
-              <dt>Instagram</dt>
-              <dd data-clara-instagram>@clara.fisiodomiciliar</dd>
-            </div>
-            <div class="facts-row">
-              <dt>Horários</dt>
-              <dd>Segunda a sexta, 07h30 às 19h (com hora marcada)</dd>
-            </div>
-          </dl>
-
-          <p style="margin-top: 22px; margin-bottom: 0; font-size: 14.5px;">
-            <a href="cartao-digital.html" class="inline-link">Abrir cartão digital</a>
-            &nbsp;&nbsp;·&nbsp;&nbsp;
-            <a href="clara-fisioterapia.vcf" download class="inline-link">Salvar contato na agenda (.vcf)</a>
-          </p>
-        </div>
-
-        <div class="booking-box">
-          <h3>Enviar mensagem pelo WhatsApp</h3>
-          <p>Preencha os campos abaixo para abrir sua mensagem já organizada no WhatsApp.</p>
-
-          <form id="whatsappForm" onsubmit="sendWhatsApp(event)">
-            <div class="form-grid">
-              <div class="form-field">
-                <label for="nome">Seu nome</label>
-                <input id="nome" name="nome" type="text" placeholder="Paciente ou familiar" required />
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>
+                <span>Quem realiza os atendimentos na minha casa?</span>
+                <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+              </summary>
+              <div class="faq-answer">
+                Todos os atendimentos são realizados pessoalmente por Clara, desde a avaliação inicial até o acompanhamento contínuo, garantindo constância e vínculo de confiança com o paciente e a família.
               </div>
+            </details>
 
-              <div class="form-field">
-                <label for="bairro">Bairro em São Paulo</label>
-                <input id="bairro" name="bairro" type="text" placeholder="Ex.: Jardins, Moema, Morumbi" required />
+            <details class="faq-item">
+              <summary>
+                <span>Preciso comprar maca, aparelho de pressão ou algum material?</span>
+                <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+              </summary>
+              <div class="faq-answer">
+                Não. Levo a maca portátil com lençol higienizado, aparelho de pressão, oxímetro e os acessórios de exercício e equilíbrio necessários para cada sessão. Basta separar um espaço livre de cerca de 2 m × 2 m.
               </div>
+            </details>
 
-              <div class="form-field">
-                <label for="area">Área de interesse</label>
-                <select id="area" name="area">
-                  <option value="Fisioterapia Ortopédica">Fisioterapia Ortopédica</option>
-                  <option value="Fisioterapia Geriátrica">Fisioterapia Geriátrica</option>
-                  <option value="Ainda não tenho certeza">Ainda não tenho certeza</option>
-                </select>
+            <details class="faq-item">
+              <summary>
+                <span>Como funcionam valores, avaliação inicial e reagendamentos?</span>
+                <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+              </summary>
+              <div class="faq-answer">
+                Os valores, a forma de contratação (avaliação inicial, frequência semanal e acompanhamento) e o prazo para cancelamento ou reagendamento são informados de maneira transparente logo na conversa inicial pelo WhatsApp, considerando a região de São Paulo e a necessidade do paciente.
               </div>
+            </details>
 
-              <div class="form-field">
-                <label for="periodo">Período preferido</label>
-                <select id="periodo" name="periodo">
-                  <option value="Manhã">Manhã</option>
-                  <option value="Tarde">Tarde</option>
-                  <option value="Flexível">Flexível</option>
-                </select>
+            <details class="faq-item">
+              <summary>
+                <span>Atende convênios ou emite recibo particular?</span>
+                <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+              </summary>
+              <div class="faq-answer">
+                O atendimento é particular. Emito recibo profissional com meu registro no CREFITO referente às sessões realizadas. A eventual cobertura e o valor de reembolso dependem exclusivamente das condições do plano de saúde de cada paciente, assim como a declaração fiscal segue as regras vigentes da Receita Federal.
               </div>
+            </details>
 
-              <div class="form-field full">
-                <label for="detalhes">Como posso ajudar? (opcional)</label>
-                <textarea id="detalhes" name="detalhes" placeholder="Se desejar, conte brevemente sobre o paciente ou o objetivo do atendimento."></textarea>
+            <details class="faq-item">
+              <summary>
+                <span>Você conversa com o médico ortopedista ou geriatra do paciente?</span>
+                <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+              </summary>
+              <div class="faq-answer">
+                Sim. Sempre que o paciente ou a família autorizam, envio relatórios objetivos sobre a evolução funcional e sigo rigorosamente as recomendações do médico assistente, especialmente em pós-operatórios e acompanhamentos geriátricos.
               </div>
-
-              <div class="form-field full">
-                <button type="submit" class="btn btn-primary" style="width: 100%;">
-                  Iniciar conversa no WhatsApp
-                </button>
-                <p class="form-disclosure">
-                  Ao clicar, seu navegador apenas abre o aplicativo ou site oficial do WhatsApp com o texto preenchido. Este site não possui banco de dados próprio para armazenar suas mensagens.
-                </p>
-              </div>
-            </div>
-          </form>
+            </details>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- 08 — CONTATO -->
+    <section id="contato" class="section section-sand">
+      <div class="container">
+        <div class="contact-grid">
+          <div>
+            <span class="section-label">Contato direto</span>
+            <h2 class="section-title">Vamos conversar sobre o que o paciente precisa</h2>
+            <p class="section-lead" style="margin-bottom: 28px;">
+              O canal mais rápido é o WhatsApp. Você pode clicar diretamente no botão abaixo ou preencher o formulário ao lado para iniciar a conversa já com as informações organizadas.
+            </p>
+
+            <div style="margin-bottom: 28px;">
+              <a
+                class="btn btn-primary"
+                data-wa-message="Olá, Clara! Gostaria de verificar disponibilidade para fisioterapia domiciliar."
+                href="https://wa.me/5511999990000"
+                target="_blank"
+                rel="noopener"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                Chamar no WhatsApp · <span data-clara-phone>(11) 99999-0000</span>
+              </a>
+            </div>
+
+            <dl class="facts-dl" style="margin-top: 0;">
+              <div class="facts-row">
+                <dt>E-mail</dt>
+                <dd><a data-clara-email-link href="mailto:contato@clarafisioterapia.com.br"><span data-clara-email>contato@clarafisioterapia.com.br</span></a></dd>
+              </div>
+              <div class="facts-row">
+                <dt>Instagram</dt>
+                <dd><a data-clara-instagram-link href="https://instagram.com/clara.fisiodomiciliar" target="_blank" rel="noopener"><span data-clara-instagram>@clara.fisiodomiciliar</span></a></dd>
+              </div>
+              <div class="facts-row">
+                <dt>Horários</dt>
+                <dd>Segunda a sexta, 07h30 às 19h (com hora marcada)</dd>
+              </div>
+            </dl>
+
+            <p style="margin-top: 24px; margin-bottom: 0; display: flex; flex-wrap: wrap; gap: 18px; align-items: center;">
+              <a href="cartao-digital.html" class="inline-link">Abrir cartão digital</a>
+              <a href="clara-fisioterapia.vcf" download class="inline-link">Salvar contato (.vcf)</a>
+            </p>
+          </div>
+
+          <div class="booking-box">
+            <h3>Enviar mensagem pelo WhatsApp</h3>
+            <p>Preencha os campos abaixo para abrir sua mensagem já organizada no WhatsApp oficial.</p>
+
+            <form id="whatsappForm" onsubmit="sendWhatsApp(event)">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="nome">Seu nome</label>
+                  <input id="nome" name="nome" type="text" placeholder="Paciente ou familiar" autocomplete="name" required />
+                </div>
+
+                <div class="form-field">
+                  <label for="bairro">Bairro em São Paulo</label>
+                  <input id="bairro" name="bairro" type="text" placeholder="Ex.: Jardins, Moema, Morumbi" required />
+                </div>
+
+                <div class="form-field full" style="margin-top: -6px;">
+                  <div class="quick-chips" data-target-input="bairro" aria-label="Selecionar bairro rapidamente">
+                    <button type="button" class="quick-chip" onclick="pickNeighborhood(this, 'bairro')">Jardins</button>
+                    <button type="button" class="quick-chip" onclick="pickNeighborhood(this, 'bairro')">Vila Nova Conceição</button>
+                    <button type="button" class="quick-chip" onclick="pickNeighborhood(this, 'bairro')">Moema</button>
+                    <button type="button" class="quick-chip" onclick="pickNeighborhood(this, 'bairro')">Higienópolis</button>
+                    <button type="button" class="quick-chip" onclick="pickNeighborhood(this, 'bairro')">Morumbi</button>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="area">Área de interesse</label>
+                  <select id="area" name="area">
+                    <option value="Fisioterapia Ortopédica">Fisioterapia Ortopédica</option>
+                    <option value="Fisioterapia Geriátrica">Fisioterapia Geriátrica</option>
+                    <option value="Ainda não tenho certeza">Ainda não tenho certeza</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="periodo">Período preferido</label>
+                  <select id="periodo" name="periodo">
+                    <option value="Manhã">Manhã</option>
+                    <option value="Tarde">Tarde</option>
+                    <option value="Flexível">Flexível</option>
+                  </select>
+                </div>
+
+                <div class="form-field full">
+                  <label for="detalhes">Como posso ajudar? (opcional)</label>
+                  <textarea id="detalhes" name="detalhes" placeholder="Se desejar, conte brevemente sobre o paciente ou o objetivo do atendimento."></textarea>
+                </div>
+
+                <div class="form-field full">
+                  <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                    Iniciar conversa no WhatsApp
+                  </button>
+                  <p class="form-disclosure">
+                    Ao clicar, seu navegador apenas abre o aplicativo ou site oficial do WhatsApp com o texto preenchido. Este site não possui banco de dados próprio para armazenar suas mensagens.
+                  </p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
         <div>
-          <img src="assets/logos/clara-logo-horizontal-light.svg" alt="CLARA | FISIOTERAPIA DOMICILIAR" />
-          <p style="margin: 0; font-size: 14px; line-height: 1.7; max-width: 34ch;">
-            Movimento, autonomia e qualidade de vida. Fisioterapia ortopédica e geriátrica particular realizada em domicílio em São Paulo.
+          <a href="#inicio" class="brand-link brand-link--light" aria-label="CLARA | Fisioterapia Domiciliar">
+            <svg class="brand-monogram" viewBox="0 0 112 112" fill="none" aria-hidden="true">
+              <path d="M 86 24.5 C 76.5 15.5, 63.5 12.5, 50.5 14.5 C 29.5 17.8, 17 35.8, 17 57 C 17 78.2, 29.5 96.2, 50.5 99.5 C 63.5 101.5, 76.5 98.5, 86 89.5" stroke="#F7F4EF" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M 52 86 C 52 64, 53 44.5, 61.5 34.5 C 69 26, 80.5 26.5, 93 30.5" stroke="#F7F4EF" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M 41 58 C 54.5 54.5, 68.5 54.5, 82 57.5" stroke="#DFCA9F" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-lockup">
+              <span class="brand-name">CLARA</span>
+              <span class="brand-divider" aria-hidden="true"></span>
+              <span class="brand-sub"><span>Fisioterapia</span><span>Domiciliar</span></span>
+            </span>
+          </a>
+          <p class="footer-brand-copy">
+            Movimento, autonomia e qualidade de vida. Fisioterapia ortopédica e geriátrica particular realizada pessoalmente em domicílio em São Paulo.
           </p>
         </div>
 
@@ -674,20 +942,33 @@
         <div class="footer-col">
           <h4>Contato</h4>
           <ul>
-            <li><span data-clara-phone>(11) 99999-0000</span></li>
-            <li><span data-clara-instagram>@clara.fisiodomiciliar</span></li>
-            <li><span data-clara-email>contato@clarafisioterapia.com.br</span></li>
+            <li><a data-wa-message="Olá, Clara! Gostaria de falar sobre fisioterapia domiciliar." href="https://wa.me/5511999990000" target="_blank" rel="noopener"><span data-clara-phone>(11) 99999-0000</span></a></li>
+            <li><a data-clara-instagram-link href="https://instagram.com/clara.fisiodomiciliar" target="_blank" rel="noopener"><span data-clara-instagram>@clara.fisiodomiciliar</span></a></li>
+            <li><a data-clara-email-link href="mailto:contato@clarafisioterapia.com.br"><span data-clara-email>contato@clarafisioterapia.com.br</span></a></li>
             <li><a href="politica-de-privacidade.html">Privacidade e LGPD</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>CLARA | Fisioterapia Domiciliar · <span data-clara-crefito>CREFITO-3/[inserir número]</span> · São Paulo, SP</span>
+        <span>CLARA | Fisioterapia Domiciliar · <span data-clara-crefito>CREFITO-3 · São Paulo</span></span>
         <span><a href="politica-de-privacidade.html">Política de Privacidade</a></span>
       </div>
     </div>
   </footer>
+
+  <!-- Discreet Floating WhatsApp Quick-Action -->
+  <a
+    class="wa-float"
+    data-wa-message="Olá, Clara! Gostaria de conversar sobre fisioterapia domiciliar."
+    href="https://wa.me/5511999990000"
+    target="_blank"
+    rel="noopener"
+    aria-label="Conversar pelo WhatsApp com Clara"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span>Falar no WhatsApp</span>
+  </a>
 
   <script src="assets/scripts/site.js"></script>
 </body>
