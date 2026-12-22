@@ -69,9 +69,9 @@ function sendWhatsApp(e) {
 
   let msg = `Olá! Contato de ${nome}.\n`;
   if (origem === "medico") {
-    msg += `Solicitação de informações sobre acompanhamento domiciliar da CLARA em ${bairro} (${area}).\n`;
+    msg += `Solicitação de informações sobre acompanhamento domiciliar em ${bairro} (${area}).\n`;
   } else {
-    msg += `Solicitação de informações sobre disponibilidade para fisioterapia domiciliar da CLARA em ${bairro}.\n`;
+    msg += `Solicitação de informações sobre disponibilidade para fisioterapia domiciliar em ${bairro}.\n`;
     msg += `• Área: ${area}\n`;
   }
   msg += `• Período preferido: ${periodo}`;
