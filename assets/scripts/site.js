@@ -1,21 +1,17 @@
 /* ==========================================================================
    CLARA | FISIOTERAPIA DOMICILIAR
-   Configuração Centralizada dos Dados Reais da Profissional
+   Configuração Centralizada dos Dados Institucionais
    --------------------------------------------------------------------------
    ANTES DA PUBLICAÇÃO COMERCIAL:
-   Preencha abaixo o sobrenome (se desejar), o número exato do CREFITO-3
-   e os canais oficiais (WhatsApp, e-mail e Instagram).
+   Preencha abaixo o número de registro/responsável técnico (CREFITO-3) e os
+   canais oficiais de contato (WhatsApp, e-mail e Instagram).
    Todos os elementos com atributos data-clara-* são atualizados
    automaticamente em todas as páginas do site.
    ========================================================================== */
 
 window.CLARA_CONFIG = {
   brandName: "CLARA | Fisioterapia Domiciliar",
-  professionalName: "Clara",
   crefito: "CREFITO-3 · São Paulo",
-  education: "Bacharelado em Fisioterapia — UNICID (2018–2022)",
-  experience: "8 anos de experiência prática nas diversas áreas da fisioterapia",
-  kungfu: "Desde 2015 ministrando aulas de Kung Fu para crianças e idosos",
   whatsappNumber: "5511999990000",
   whatsappDisplay: "(11) 99999-0000",
   instagramHandle: "@clara.fisiodomiciliar",
@@ -73,9 +69,9 @@ function sendWhatsApp(e) {
 
   let msg = `Olá! Contato de ${nome}.\n`;
   if (origem === "medico") {
-    msg += `Solicitação de informações sobre acompanhamento domiciliar em ${bairro} (${area}).\n`;
+    msg += `Solicitação de informações sobre acompanhamento domiciliar da CLARA em ${bairro} (${area}).\n`;
   } else {
-    msg += `Solicitação de informações sobre disponibilidade para fisioterapia domiciliar em ${bairro}.\n`;
+    msg += `Solicitação de informações sobre disponibilidade para fisioterapia domiciliar da CLARA em ${bairro}.\n`;
     msg += `• Área: ${area}\n`;
   }
   msg += `• Período preferido: ${periodo}`;
@@ -90,11 +86,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const cfg = window.CLARA_CONFIG;
   if (cfg) {
     const map = [
-      ["[data-clara-name]", cfg.professionalName],
       ["[data-clara-crefito]", cfg.crefito],
-      ["[data-clara-education]", cfg.education],
-      ["[data-clara-experience]", cfg.experience],
-      ["[data-clara-kungfu]", cfg.kungfu],
       ["[data-clara-phone]", cfg.whatsappDisplay],
       ["[data-clara-email]", cfg.email],
       ["[data-clara-instagram]", cfg.instagramHandle],

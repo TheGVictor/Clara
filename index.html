@@ -4,18 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CLARA | Fisioterapia Domiciliar Particular em São Paulo</title>
-  <meta name="description" content="Fisioterapia ortopédica e geriátrica particular realizada em domicílio em São Paulo (Jardins, Moema, Morumbi, Higienópolis e Vila Nova Conceição). Atendimento conduzido pessoalmente por Clara — graduada pela UNICID (2018–2022), 8 anos de experiência prática e ensino de Kung Fu desde 2015." />
+  <meta name="description" content="CLARA | Fisioterapia Domiciliar Particular em São Paulo (Jardins, Moema, Morumbi, Higienópolis e Vila Nova Conceição). Atendimento individual de fisioterapia ortopédica e geriátrica com maca portátil e materiais higienizados levados até a residência." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:title" content="CLARA | Fisioterapia Domiciliar Particular em São Paulo" />
-  <meta property="og:description" content="Fisioterapia ortopédica e geriátrica particular realizada pessoalmente na residência do paciente em São Paulo." />
+  <meta property="og:description" content="Serviço particular de fisioterapia ortopédica e geriátrica em domicílio em São Paulo, com estrutura completa levada até a residência." />
   <meta property="og:image" content="assets/photos/hero-atendimento-domiciliar.jpg" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "MedicalBusiness",
     "name": "CLARA | Fisioterapia Domiciliar",
-    "description": "Atendimento domiciliar particular de fisioterapia ortopédica e geriátrica em São Paulo, conduzido por Clara (graduada em Fisioterapia pela UNICID, 2018–2022, 8 anos de experiência prática), com maca portátil, sinais vitais e materiais higienizados levados à residência.",
+    "description": "Empresa especializada em atendimento domiciliar particular de fisioterapia ortopédica e geriátrica em São Paulo, com maca portátil, aferição de sinais vitais quando indicado e materiais higienizados levados à residência.",
     "medicalSpecialty": ["Orthopedic", "Geriatric", "Physiotherapy"],
     "areaServed": [
       "Jardins, São Paulo",
@@ -112,108 +112,6 @@
       font-size: 13.5px;
       line-height: 1.55;
       color: var(--clara-stone);
-    }
-
-    /* Apresentação da Profissional — Elevated Biographical Layout */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 0.78fr 1.22fr;
-      gap: 64px;
-      align-items: start;
-    }
-    .about-aside {
-      position: sticky;
-      top: 104px;
-    }
-    .about-portrait img {
-      aspect-ratio: 4 / 5;
-      object-position: center 16%;
-    }
-    .about-highlights {
-      margin-top: 18px;
-      background: var(--clara-offwhite);
-      border: 1px solid var(--clara-border);
-      border-radius: 16px;
-      padding: 20px 22px;
-      display: grid;
-      gap: 16px;
-      box-shadow: var(--shadow-subtle);
-    }
-    .about-hl-item {
-      display: flex;
-      align-items: baseline;
-      gap: 14px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--clara-border);
-    }
-    .about-hl-item:last-child {
-      padding-bottom: 0;
-      border-bottom: 0;
-    }
-    .about-hl-num {
-      font-family: var(--font-serif);
-      font-size: 22px;
-      font-weight: 600;
-      line-height: 1.1;
-      color: var(--clara-champagne-ink);
-      min-width: 110px;
-      flex-shrink: 0;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-    .about-hl-text {
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: var(--clara-graphite);
-    }
-
-    .about-prose p {
-      font-size: 16px;
-      line-height: 1.82;
-      color: var(--clara-stone);
-      margin: 0 0 16px;
-      max-width: 62ch;
-    }
-    .about-prose p strong {
-      color: var(--clara-heading);
-      font-weight: 600;
-    }
-
-    /* Chronological Trajectory Strip inside Presentation Section */
-    .trajectory-grid {
-      margin: 28px 0 6px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-    .trajectory-card {
-      background: var(--clara-offwhite);
-      border: 1px solid var(--clara-border);
-      border-top: 2px solid var(--clara-olive-deep);
-      border-radius: 12px;
-      padding: 18px 18px 20px;
-    }
-    .trajectory-year {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--clara-champagne-ink);
-      margin-bottom: 8px;
-    }
-    .trajectory-card h3 {
-      font-size: 20px;
-      font-weight: 600;
-      line-height: 1.22;
-      color: var(--clara-heading);
-      margin: 0 0 8px;
-    }
-    .trajectory-card p {
-      font-size: 13.5px !important;
-      line-height: 1.6 !important;
-      color: var(--clara-stone) !important;
-      margin: 0 !important;
     }
 
     /* Especialidades (Refined airy surfaces with unique photography per specialty) */
@@ -396,21 +294,14 @@
 
     @media (max-width: 1020px) {
       .hero-grid,
-      .about-grid,
       .spec-grid,
       .regions-meta {
         grid-template-columns: 1fr;
         gap: 36px;
       }
-      .about-aside {
-        position: static;
-      }
       .trust-strip,
       .steps-row {
         grid-template-columns: 1fr 1fr;
-      }
-      .trajectory-grid {
-        grid-template-columns: 1fr;
       }
       .regions-grid {
         grid-template-columns: repeat(3, 1fr);
@@ -427,7 +318,6 @@
       .regions-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
       .spec-body { padding: 24px 22px 26px; }
       .commercial-note { padding: 22px 20px; }
-      .about-hl-item { flex-direction: column; gap: 4px; }
     }
   </style>
 </head>
@@ -451,7 +341,6 @@
       </a>
 
       <nav class="nav-links" aria-label="Menu principal">
-        <a href="#sobre">Sobre Clara</a>
         <a href="#especialidades">Especialidades</a>
         <a href="#como-funciona">Como funciona</a>
         <a href="#estrutura">Estrutura</a>
@@ -471,7 +360,6 @@
     </div>
 
     <nav id="mobileDrawer" class="mobile-drawer" aria-label="Menu móvel">
-      <a href="#sobre" onclick="closeMenu()">Sobre Clara</a>
       <a href="#especialidades" onclick="closeMenu()">Especialidades</a>
       <a href="#como-funciona" onclick="closeMenu()">Como funciona</a>
       <a href="#estrutura" onclick="closeMenu()">Estrutura domiciliar</a>
@@ -482,7 +370,7 @@
   </header>
 
   <main>
-    <!-- 01 — APRESENTAÇÃO -->
+    <!-- 01 — APRESENTAÇÃO INSTITUCIONAL -->
     <section id="inicio" class="hero-home">
       <div class="container">
         <div class="hero-grid">
@@ -490,12 +378,12 @@
             <span class="section-label">Fisioterapia Domiciliar Particular · São Paulo</span>
             <h1 class="hero-title">Cuidado especializado,<br /><em>no conforto do seu lar.</em></h1>
             <p class="hero-text">
-              Atendimento individual de fisioterapia ortopédica e geriátrica realizado pessoalmente na residência do paciente, com maca portátil e os materiais necessários levados para cada sessão.
+              Atendimento individual de fisioterapia ortopédica e geriátrica realizado na residência do paciente, com maca portátil e todos os materiais necessários levados para cada sessão.
             </p>
             <div class="hero-actions">
               <a
                 class="btn btn-primary"
-                data-wa-message="Olá! Gostaria de receber informações sobre atendimento de fisioterapia domiciliar."
+                data-wa-message="Olá! Gostaria de receber informações sobre atendimento de fisioterapia domiciliar da CLARA."
                 href="https://wa.me/5511999990000"
                 target="_blank"
                 rel="noopener"
@@ -513,125 +401,48 @@
           <div class="framed-photo">
             <img
               src="assets/photos/hero-atendimento-domiciliar.jpg"
-              alt="Clara conduzindo sessão particular de fisioterapia domiciliar em residência iluminada em São Paulo"
+              alt="Sessão particular de fisioterapia domiciliar da CLARA em residência iluminada em São Paulo"
               style="aspect-ratio: 16 / 11; object-position: center 20%;"
             />
           </div>
         </div>
 
-        <div class="trust-strip" aria-label="Diferenciais do atendimento">
+        <div class="trust-strip" aria-label="Pilares do atendimento CLARA">
           <div class="trust-item">
-            <strong>8 anos de prática clínica</strong>
-            <span>Vivência prática consolidada em todas as áreas da fisioterapia, com foco domiciliar.</span>
+            <strong>Atendimento individual</strong>
+            <span>Sessões exclusivas com hora marcada, planejamento clínico sob medida e continuidade.</span>
           </div>
           <div class="trust-item">
             <strong>Estrutura levada ao lar</strong>
             <span>Maca portátil, aferição de sinais vitais e acessórios higienizados a cada visita.</span>
           </div>
           <div class="trust-item">
-            <strong>Atendimento pessoal</strong>
-            <span>Todas as sessões conduzidas diretamente por Clara, sem rodízio de profissionais.</span>
+            <strong>Ortopedia e Geriatria</strong>
+            <span>Planos adaptados à condição clínica, aos exames e ao ambiente real da residência.</span>
           </div>
           <div class="trust-item">
             <strong>5 regiões de São Paulo</strong>
-            <span>Jardins, Vila Nova Conceição, Moema, Higienópolis e Morumbi com hora marcada.</span>
+            <span>Jardins, Vila Nova Conceição, Moema, Higienópolis e Morumbi com pontualidade.</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 02 — APRESENTAÇÃO DA PROFISSIONAL -->
-    <section id="sobre" class="section">
-      <div class="container">
-        <div class="about-grid">
-          <div class="about-aside">
-            <div class="portrait-frame about-portrait">
-              <img src="assets/photos/retrato-clara.jpg" alt="Clara — Fisioterapeuta graduada pela UNICID responsável pelos atendimentos domiciliares em São Paulo" />
-            </div>
-
-            <div class="about-highlights" aria-label="Destaques da formação e experiência">
-              <div class="about-hl-item">
-                <span class="about-hl-num">8 anos</span>
-                <span class="about-hl-text">Experiência prática acumulada em todas as áreas da fisioterapia</span>
-              </div>
-              <div class="about-hl-item">
-                <span class="about-hl-num">2018–2022</span>
-                <span class="about-hl-text">Graduação em Fisioterapia pela UNICID (Universidade Cidade de São Paulo)</span>
-              </div>
-              <div class="about-hl-item">
-                <span class="about-hl-num">Desde 2015</span>
-                <span class="about-hl-text">Aulas de Kung Fu para crianças e idosos, com domínio de equilíbrio e postura</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="about-prose">
-            <span class="section-label">Apresentação da profissional</span>
-            <h2 class="section-title">Formação sólida, prática clínica ampla e cuidado conduzido pessoalmente</h2>
-
-            <p>
-              Graduada em Fisioterapia pela <strong>UNICID (2018–2022)</strong>, <strong data-clara-name>Clara</strong> reúne <strong>8 anos de experiência prática</strong> atuando nos mais diversos ramos da fisioterapia — repertório que sustenta um raciocínio clínico seguro e completo no atendimento domiciliar particular em São Paulo.
-            </p>
-            <p>
-              Além da atuação fisioterapêutica, ministra <strong>desde 2015 aulas de Kung Fu para crianças e idosos</strong>. Mais de uma década dedicada ao ensino do movimento consolidou sensibilidade pedagógica, escuta paciente e domínio técnico sobre equilíbrio, coordenação motora, respiração e consciência corporal — diferenciais diretamente aplicados à reabilitação ortopédica e à fisioterapia geriátrica em casa.
-            </p>
-
-            <blockquote class="editorial-quote">
-              “Cada acompanhamento parte de uma avaliação individualizada na própria residência, integrando rigor técnico, clareza na orientação e respeito à rotina do paciente e da família.”
-            </blockquote>
-
-            <div class="trajectory-grid" aria-label="Linha do tempo profissional">
-              <div class="trajectory-card">
-                <span class="trajectory-year">Desde 2015</span>
-                <h3>Ensino de Kung Fu</h3>
-                <p>Aulas regulares para crianças e idosos, unindo equilíbrio, coordenação, disciplina corporal e didática paciente.</p>
-              </div>
-              <div class="trajectory-card">
-                <span class="trajectory-year">2018 – 2022</span>
-                <h3>Fisioterapia — UNICID</h3>
-                <p>Formação acadêmica em Fisioterapia na Universidade Cidade de São Paulo, aliando base científica e prática supervisionada.</p>
-              </div>
-              <div class="trajectory-card">
-                <span class="trajectory-year">8 anos de prática</span>
-                <h3>Vivência clínica ampla</h3>
-                <p>Experiência prática em todas as áreas da fisioterapia, hoje concentrada em atendimentos domiciliares particulares.</p>
-              </div>
-            </div>
-
-            <dl class="facts-dl">
-              <div class="facts-row">
-                <dt>Atendimento</dt>
-                <dd><span data-clara-name>Clara</span> — sessões conduzidas pessoalmente em domicílio</dd>
-              </div>
-              <div class="facts-row">
-                <dt>Registro profissional</dt>
-                <dd data-clara-crefito>CREFITO-3 · São Paulo</dd>
-              </div>
-            </dl>
-
-            <p style="margin-top: 24px; margin-bottom: 0;">
-              <a href="assets/pdf/Clara-Apresentacao-Profissional.pdf" target="_blank" rel="noopener" class="inline-link">Visualizar apresentação profissional (PDF)</a>
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 — ESPECIALIDADES -->
+    <!-- 02 — ESPECIALIDADES -->
     <section id="especialidades" class="section section-offwhite">
       <div class="container">
         <div class="section-head">
           <span class="section-label">Especialidades</span>
           <h2 class="section-title">Fisioterapia ortopédica e geriátrica em casa</h2>
           <p class="section-lead">
-            Cada plano terapêutico é definido após avaliação presencial, respeitando as condições de saúde, o ritmo e os objetivos reais de cada paciente.
+            Cada plano terapêutico é definido após avaliação presencial em domicílio, respeitando as condições de saúde, o ritmo e os objetivos reais de cada paciente.
           </p>
         </div>
 
         <div class="spec-grid">
           <article class="spec-card">
             <div class="spec-media">
-              <img src="assets/photos/fisioterapia-ortopedica.jpg" alt="Clara conduzindo reabilitação ortopédica de joelho em residência em São Paulo" />
+              <img src="assets/photos/fisioterapia-ortopedica.jpg" alt="Atendimento domiciliar de fisioterapia ortopédica conduzido pela CLARA em São Paulo" />
             </div>
             <div class="spec-body">
               <span class="spec-tag">01 · Ortopedia</span>
@@ -653,7 +464,7 @@
 
           <article class="spec-card">
             <div class="spec-media">
-              <img src="assets/photos/fisioterapia-geriatrica.jpg" alt="Clara orientando treino de equilíbrio e mobilidade geriátrica em apartamento em São Paulo" />
+              <img src="assets/photos/fisioterapia-geriatrica.jpg" alt="Atendimento domiciliar de fisioterapia geriátrica da CLARA focado em equilíbrio e autonomia" />
             </div>
             <div class="spec-body">
               <span class="spec-tag">02 · Geriatria</span>
@@ -680,7 +491,7 @@
       </div>
     </section>
 
-    <!-- 04 — COMO FUNCIONA O ATENDIMENTO -->
+    <!-- 03 — COMO FUNCIONA O ATENDIMENTO -->
     <section id="como-funciona" class="section">
       <div class="container">
         <div class="section-head">
@@ -719,7 +530,7 @@
 
         <div class="commercial-note">
           <p>
-            <strong>Sobre contratação, valores e reagendamentos:</strong> como o atendimento domiciliar considera a região e a frequência semanal necessária, os valores, a forma de acompanhamento e as regras de reagendamento são apresentados claramente logo na conversa inicial pelo WhatsApp, antes de qualquer compromisso.
+            <strong>Sobre contratação, valores e reagendamentos:</strong> como o atendimento domiciliar considera a região e a frequência semanal necessária, os valores, a forma de acompanhamento e as regras de reagendamento são apresentados claramente logo no primeiro contato pelo WhatsApp, antes de qualquer compromisso.
           </p>
           <a
             class="btn btn-primary"
@@ -735,7 +546,7 @@
       </div>
     </section>
 
-    <!-- 05 — ESTRUTURA DOMICILIAR -->
+    <!-- 04 — ESTRUTURA DOMICILIAR -->
     <section id="estrutura" class="section section-olive">
       <div class="container">
         <div class="split-grid">
@@ -743,7 +554,7 @@
             <div class="framed-photo">
               <img
                 src="assets/photos/estrutura-equipamentos.jpg"
-                alt="Maca portátil, aparelho de pressão arterial, estetoscópio, oxímetro e acessórios levados para a sessão domiciliar"
+                alt="Maca portátil, aparelho de pressão arterial, estetoscópio, oxímetro e acessórios levados pela CLARA para a sessão domiciliar"
                 style="aspect-ratio: 4 / 3;"
               />
             </div>
@@ -754,7 +565,7 @@
             <span class="section-label">Estrutura levada ao domicílio</span>
             <h2 class="section-title">Não é necessário ter equipamentos em casa</h2>
             <p class="section-lead" style="margin-bottom: 24px;">
-              Os materiais adequados são levados a cada sessão, higienizados entre um atendimento e outro. O objetivo é unir o conforto de estar em casa aos recursos necessários para conduzir o tratamento com segurança.
+              A CLARA leva todos os materiais adequados a cada sessão, higienizados entre um atendimento e outro. O objetivo é unir o conforto de estar em casa aos recursos necessários para conduzir o tratamento com segurança.
             </p>
 
             <ul class="line-list" style="margin-bottom: 28px;">
@@ -770,7 +581,7 @@
       </div>
     </section>
 
-    <!-- 06 — REGIÕES ATENDIDAS -->
+    <!-- 05 — REGIÕES ATENDIDAS -->
     <section id="regioes" class="section section-offwhite">
       <div class="container">
         <div class="section-head" style="margin-bottom: 36px;">
@@ -820,7 +631,7 @@
       </div>
     </section>
 
-    <!-- 07 — PERGUNTAS FREQUENTES -->
+    <!-- 06 — PERGUNTAS FREQUENTES -->
     <section id="duvidas" class="section">
       <div class="container">
         <div class="faq-layout">
@@ -832,7 +643,7 @@
             </p>
             <a
               class="inline-link"
-              data-wa-message="Olá! Gostaria de esclarecer uma dúvida sobre o atendimento de fisioterapia domiciliar."
+              data-wa-message="Olá! Gostaria de esclarecer uma dúvida sobre o atendimento de fisioterapia domiciliar da CLARA."
               href="https://wa.me/5511999990000"
               target="_blank"
               rel="noopener"
@@ -844,11 +655,11 @@
           <div class="faq-list">
             <details class="faq-item" open>
               <summary>
-                <span>Quem realiza os atendimentos na residência?</span>
+                <span>Como funciona a continuidade do atendimento na residência?</span>
                 <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
               </summary>
               <div class="faq-answer">
-                Todos os atendimentos são realizados pessoalmente por Clara, desde a avaliação inicial até o acompanhamento contínuo, assegurando constância técnica e vínculo de confiança com o paciente e a família.
+                O acompanhamento é individual e contínuo, conduzido por fisioterapeuta habilitado com registro no CREFITO-3, mantendo o mesmo padrão clínico e o vínculo de confiança com o paciente e a família desde a avaliação inicial.
               </div>
             </details>
 
@@ -858,7 +669,7 @@
                 <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
               </summary>
               <div class="faq-answer">
-                Não. A maca portátil com lençol higienizado, o aparelho de pressão arterial, o oxímetro e os acessórios de exercício e equilíbrio necessários são levados para cada sessão. Basta reservar um espaço livre de cerca de 2 m × 2 m.
+                Não. A maca portátil com lençol higienizado, o aparelho de pressão arterial, o oxímetro e os acessórios de exercício e equilíbrio necessários são levados pela CLARA a cada sessão. Basta reservar um espaço livre de cerca de 2 m × 2 m.
               </div>
             </details>
 
@@ -878,7 +689,7 @@
                 <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
               </summary>
               <div class="faq-answer">
-                O atendimento é particular, com emissão de recibo profissional contendo o registro no CREFITO referente às sessões realizadas. A eventual cobertura e o valor de reembolso dependem exclusivamente das condições do plano de saúde de cada paciente, assim como a declaração fiscal segue as regras vigentes da Receita Federal.
+                O atendimento é particular, com emissão de recibo contendo o registro profissional no CREFITO referente às sessões realizadas. A eventual cobertura e o valor de reembolso dependem exclusivamente das condições do plano de saúde de cada paciente, assim como a declaração fiscal segue as regras vigentes da Receita Federal.
               </div>
             </details>
 
@@ -896,7 +707,7 @@
       </div>
     </section>
 
-    <!-- 08 — CONTATO -->
+    <!-- 07 — CONTATO -->
     <section id="contato" class="section section-sand">
       <div class="container">
         <div class="contact-grid">
@@ -910,7 +721,7 @@
             <div style="margin-bottom: 28px;">
               <a
                 class="btn btn-primary"
-                data-wa-message="Olá! Gostaria de verificar disponibilidade para fisioterapia domiciliar."
+                data-wa-message="Olá! Gostaria de verificar disponibilidade para fisioterapia domiciliar da CLARA."
                 href="https://wa.me/5511999990000"
                 target="_blank"
                 rel="noopener"
@@ -938,6 +749,7 @@
             <p style="margin-top: 24px; margin-bottom: 0; display: flex; flex-wrap: wrap; gap: 18px; align-items: center;">
               <a href="cartao-digital.html" class="inline-link">Abrir cartão digital</a>
               <a href="clara-fisioterapia.vcf" download class="inline-link">Salvar contato (.vcf)</a>
+              <a href="assets/pdf/Clara-Apresentacao-Profissional.pdf" target="_blank" rel="noopener" class="inline-link">Apresentação (PDF)</a>
             </p>
           </div>
 
@@ -1025,7 +837,7 @@
             </span>
           </a>
           <p class="footer-brand-copy">
-            Movimento, autonomia e qualidade de vida. Fisioterapia ortopédica e geriátrica particular realizada pessoalmente em domicílio em São Paulo.
+            Movimento, autonomia e qualidade de vida. Serviço particular de fisioterapia ortopédica e geriátrica em domicílio em São Paulo.
           </p>
         </div>
 
@@ -1052,7 +864,7 @@
         <div class="footer-col">
           <h4>Contato</h4>
           <ul>
-            <li><a data-wa-message="Olá! Gostaria de falar sobre fisioterapia domiciliar." href="https://wa.me/5511999990000" target="_blank" rel="noopener"><span data-clara-phone>(11) 99999-0000</span></a></li>
+            <li><a data-wa-message="Olá! Gostaria de falar sobre fisioterapia domiciliar da CLARA." href="https://wa.me/5511999990000" target="_blank" rel="noopener"><span data-clara-phone>(11) 99999-0000</span></a></li>
             <li><a data-clara-instagram-link href="https://instagram.com/clara.fisiodomiciliar" target="_blank" rel="noopener"><span data-clara-instagram>@clara.fisiodomiciliar</span></a></li>
             <li><a data-clara-email-link href="mailto:contato@clarafisioterapia.com.br"><span data-clara-email>contato@clarafisioterapia.com.br</span></a></li>
             <li><a href="politica-de-privacidade.html">Privacidade e LGPD</a></li>
@@ -1070,7 +882,7 @@
   <!-- Discreet Floating WhatsApp Quick-Action -->
   <a
     class="wa-float"
-    data-wa-message="Olá! Gostaria de receber informações sobre fisioterapia domiciliar."
+    data-wa-message="Olá! Gostaria de receber informações sobre fisioterapia domiciliar da CLARA."
     href="https://wa.me/5511999990000"
     target="_blank"
     rel="noopener"
