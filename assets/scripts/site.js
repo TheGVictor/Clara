@@ -3,19 +3,20 @@
    Configuração Centralizada dos Dados Reais da Profissional
    --------------------------------------------------------------------------
    ANTES DA PUBLICAÇÃO COMERCIAL:
-   Preencha abaixo o sobrenome, o número exato do CREFITO-3, a instituição de
-   formação e os canais oficiais (WhatsApp, e-mail e Instagram).
+   Preencha abaixo o sobrenome (se desejar), o número exato do CREFITO-3
+   e os canais oficiais (WhatsApp, e-mail e Instagram).
    Todos os elementos com atributos data-clara-* são atualizados
    automaticamente em todas as páginas do site.
    ========================================================================== */
 
 window.CLARA_CONFIG = {
   brandName: "CLARA | Fisioterapia Domiciliar",
-  professionalName: "Clara",                                // Ex.: "Clara Mendes"
-  crefito: "CREFITO-3 · São Paulo",                         // Ex.: "CREFITO-3/123456-F"
-  education: "Bacharelado em Fisioterapia",                 // Ex.: "Fisioterapia — Universidade de São Paulo"
-  experience: "Atendimento particular em fisioterapia ortopédica e geriátrica domiciliar",
-  whatsappNumber: "5511999990000",                          // Somente números com DDI + DDD
+  professionalName: "Clara",
+  crefito: "CREFITO-3 · São Paulo",
+  education: "Bacharelado em Fisioterapia — UNICID (2018–2022)",
+  experience: "8 anos de experiência prática nas diversas áreas da fisioterapia",
+  kungfu: "Desde 2015 ministrando aulas de Kung Fu para crianças e idosos",
+  whatsappNumber: "5511999990000",
   whatsappDisplay: "(11) 99999-0000",
   instagramHandle: "@clara.fisiodomiciliar",
   instagramUrl: "https://instagram.com/clara.fisiodomiciliar",
@@ -70,16 +71,16 @@ function sendWhatsApp(e) {
   const detalhes = (form.querySelector('[name="detalhes"]')?.value || "").trim();
   const origem = form.dataset.origin || "";
 
-  let msg = `Olá, Clara! Meu nome é ${nome}.\n`;
+  let msg = `Olá! Contato de ${nome}.\n`;
   if (origem === "medico") {
-    msg += `Entro em contato sobre acompanhamento domiciliar em ${bairro} (${area}).\n`;
+    msg += `Solicitação de informações sobre acompanhamento domiciliar em ${bairro} (${area}).\n`;
   } else {
-    msg += `Gostaria de saber sobre disponibilidade para fisioterapia domiciliar em ${bairro}.\n`;
+    msg += `Solicitação de informações sobre disponibilidade para fisioterapia domiciliar em ${bairro}.\n`;
     msg += `• Área: ${area}\n`;
   }
   msg += `• Período preferido: ${periodo}`;
   if (detalhes) {
-    msg += `\n• Detalhes: ${detalhes}`;
+    msg += `\n• Observações: ${detalhes}`;
   }
 
   window.open(buildWhatsAppUrl(msg), "_blank", "noopener");
@@ -93,6 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ["[data-clara-crefito]", cfg.crefito],
       ["[data-clara-education]", cfg.education],
       ["[data-clara-experience]", cfg.experience],
+      ["[data-clara-kungfu]", cfg.kungfu],
       ["[data-clara-phone]", cfg.whatsappDisplay],
       ["[data-clara-email]", cfg.email],
       ["[data-clara-instagram]", cfg.instagramHandle],
